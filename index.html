@@ -2010,29 +2010,88 @@ async function loadInitialState() {
 3. SPEECH SYNTHESIS & VOICE NORMALIZATION
    ========================================================= */
 function stopSpeech() {
+  if (typeof pendingSpeechTimer !== `undefined` && pendingSpeechTimer) {
+    clearTimeout(pendingSpeechTimer);
+    pendingSpeechTimer = null;
+  }
   if (`speechSynthesis` in window) {
     window.speechSynthesis.cancel();
   }
 }
 
+let pendingSpeechTimer = null;
+
+function cleanTextForSpeech(text) {
+  return String(text || ``)
+    .replace(/\([^)]*\)/g, ` `)
+    .replace(/（[^）]*）/g, ` `)
+    .replace(/[\/|]/g, `, `)
+    .replace(/\s+/g, ` `)
+    .trim();
+}
+
+function pickNaturalEnglishVoice(enVoices, genderPref) {
+  if (!enVoices || !enVoices.length) return null;
+  const preferredFemale = [/samantha/i, /ava/i, /nicky/i, /allison/i, /victoria/i, /karen/i, /moira/i, /fiona/i, /zira/i, /aria/i, /jenny/i, /female/i];
+  const preferredMale = [/daniel/i, /aaron/i, /evan/i, /alex/i, /fred/i, /david/i, /guy/i, /ryan/i, /male/i];
+  const preferredAny = [/samantha/i, /ava/i, /nicky/i, /daniel/i, /aaron/i, /allison/i, /victoria/i, /karen/i, /enhanced|premium|natural/i];
+
+  const pool = genderPref === `female`
+    ? preferredFemale
+    : (genderPref === `male` ? preferredMale : preferredAny);
+
+  for (const pat of pool) {
+    const found = enVoices.find(v => pat.test(v.name || ``));
+    if (found) return found;
+  }
+  const usVoice = enVoices.find(v => /en[-_]us/i.test(v.lang || ``));
+  return usVoice || enVoices[0];
+}
+
 function speakEnglish(text, overrideRate) {
   if (!(`speechSynthesis` in window) || !text) return;
+  const cleaned = cleanTextForSpeech(text);
+  if (!cleaned) return;
   stopSpeech();
-  const uttr = new SpeechSynthesisUtterance(text);
-  uttr.lang = `en-US`;
-  uttr.rate = overrideRate || appState.voiceRate || 1.0;
-  const voices = window.speechSynthesis.getVoices() || [];
-  const enVoices = voices.filter(v => (v.lang || ``).toLowerCase().startsWith(`en`));
-  if (enVoices.length > 0) {
-    if (appState.voiceGender === `female`) {
-      const fv = enVoices.find(v => /samantha|victoria|karen|zira|female|ava|allison/i.test(v.name));
-      if (fv) uttr.voice = fv;
-    } else if (appState.voiceGender === `male`) {
-      const mv = enVoices.find(v => /daniel|alex|fred|david|male|tom|aaron/i.test(v.name));
-      if (mv) uttr.voice = mv;
-    }
+  if (pendingSpeechTimer) {
+    clearTimeout(pendingSpeechTimer);
+    pendingSpeechTimer = null;
   }
-  window.speechSynthesis.speak(uttr);
+
+  const dispatchUtterance = () => {
+    const uttr = new SpeechSynthesisUtterance(cleaned);
+    uttr.lang = `en-US`;
+    const baseRate = overrideRate || appState.voiceRate || 1.0;
+    // Slight natural pacing adjustment while respecting 1.0x / 0.8x / 0.6x buttons
+    uttr.rate = Math.max(0.5, Math.min(1.3, Number((baseRate * 0.96).toFixed(2))));
+    uttr.pitch = 1.0;
+
+    const voices = window.speechSynthesis.getVoices() || [];
+    const enVoices = voices.filter(v => (v.lang || ``).toLowerCase().startsWith(`en`));
+    const chosen = pickNaturalEnglishVoice(enVoices, appState.voiceGender);
+    if (chosen) uttr.voice = chosen;
+
+    uttr.onerror = () => {};
+    window.speechSynthesis.speak(uttr);
+  };
+
+  const currentVoices = window.speechSynthesis.getVoices() || [];
+  if (currentVoices.length === 0) {
+    let spoken = false;
+    const onVoicesReady = () => {
+      if (spoken) return;
+      spoken = true;
+      if (pendingSpeechTimer) {
+        clearTimeout(pendingSpeechTimer);
+        pendingSpeechTimer = null;
+      }
+      dispatchUtterance();
+    };
+    window.speechSynthesis.addEventListener(`voiceschanged`, onVoicesReady, { once: true });
+    pendingSpeechTimer = setTimeout(onVoicesReady, 180);
+  } else {
+    pendingSpeechTimer = setTimeout(dispatchUtterance, 30);
+  }
 }
 
 function setSpeed(rate) {
