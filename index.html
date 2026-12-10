@@ -1667,6 +1667,24 @@ function buildMasterQuestions() {
         choices = [enText, fake1, fake2, fake3];
       }
 
+      const unitJaPool = cores.map(x => x[3]).filter((v, idx, arr) => v && v !== jaText && arr.indexOf(v) === idx);
+      const fallbackJaPool = [
+        `私はその本を昨日読みました。`,
+        `彼はその質問に正しく答えました。`,
+        `私たちは公園で楽しく遊びました。`,
+        `その先生はとても親切です。`
+      ];
+      const dJa = [];
+      for (let d = 0; d < unitJaPool.length && dJa.length < 3; d++) {
+        const cand = unitJaPool[(i + d + 1) % unitJaPool.length];
+        if (cand && cand !== jaText && !dJa.includes(cand)) dJa.push(cand);
+      }
+      for (let f = 0; f < fallbackJaPool.length && dJa.length < 3; f++) {
+        const cand = fallbackJaPool[f];
+        if (cand !== jaText && !dJa.includes(cand)) dJa.push(cand);
+      }
+      const en2jaChoices = [jaText, ...dJa.slice(0, 3)];
+
       list.push({
         id: padId(qNum++),
         unit: uKey,
@@ -1676,7 +1694,10 @@ function buildMasterQuestions() {
         kind: isOrder ? `order` : `pattern`,
         dir: isJa ? `en2ja` : `ja2en`,
         ja: promptJa,
+        rawJa: jaText,
         en: enText,
+        rawEn: enText,
+        en2jaChoices,
         blankEn,
         words,
         ans,
@@ -1698,6 +1719,15 @@ function buildMasterQuestions() {
       words.slice(0, Math.max(2, words.length - 1)).join(` `) + `.`,
       enText.replace(/\b(is|was|were|made|let|could|had)\b/i, `are`)
     ];
+    const cleanWJa = jaText.replace(/^「|」を英語にしなさい。$/g, ``);
+    const wJaPool = WRITING_CORES.map(x => x[3].replace(/^「|」を英語にしなさい。$/g, ``)).filter((v, idx, arr) => v && v !== cleanWJa && arr.indexOf(v) === idx);
+    const wDistractors = [];
+    for (let d = 0; d < wJaPool.length && wDistractors.length < 3; d++) {
+      const cand = wJaPool[(i + d + 1) % wJaPool.length];
+      if (cand && cand !== cleanWJa && !wDistractors.includes(cand)) wDistractors.push(cand);
+    }
+    const wEn2JaChoices = [cleanWJa, ...wDistractors.slice(0, 3)];
+
     list.push({
       id: padId(qNum++),
       unit: `U8`,
@@ -1707,7 +1737,10 @@ function buildMasterQuestions() {
       kind: `writing`,
       dir: `ja2en`,
       ja: round === 0 ? jaText : `[類題] ${jaText}`,
+      rawJa: cleanWJa,
       en: enText,
+      rawEn: enText,
+      en2jaChoices: wEn2JaChoices,
       words,
       ans: enText,
       choices: altChoices,
@@ -2365,6 +2398,45 @@ function playCurrentCarAudio() {
   speakEnglish(textToSpeak, appState.voiceRate);
 }
 
+function getEffectiveQuizData(q, dir, ansType) {
+  if (!q || q.isListening || q.unit === `U1`) {
+    return {
+      promptHtml: q && q.isListening
+        ? `<p class="quiz-prompt-ja">${escapeHtml(q.promptText)}</p>`
+        : (q && q.dir === `en2ja`
+          ? `<p class="quiz-prompt-ja">${escapeHtml(q.ja)}</p>`
+          : `<p class="quiz-prompt-ja">${escapeHtml(q.ja)}</p>`),
+      ans: q ? q.ans : ``,
+      choices: q ? q.choices : [],
+      speakText: q ? (q.isListening ? q.script : q.en) : ``,
+      isEn2JaGrammar: false
+    };
+  }
+
+  // Grammar / Pattern / Writing questions (U2 - U8)
+  if (dir === `en2ja`) {
+    const jaAns = q.rawJa || q.ja;
+    const jaChoices = (q.en2jaChoices && q.en2jaChoices.length === 4)
+      ? q.en2jaChoices
+      : [jaAns, `私はその本を昨日読みました。`, `彼はその質問に正しく答えました。`, `私たちは公園で楽しく遊びました。`];
+    return {
+      promptHtml: `<p class="quiz-prompt-en">${escapeHtml(q.en)}</p>`,
+      ans: jaAns,
+      choices: jaChoices,
+      speakText: q.en,
+      isEn2JaGrammar: true
+    };
+  }
+
+  return {
+    promptHtml: `<p class="quiz-prompt-ja">${escapeHtml(q.ja)}</p>`,
+    ans: q.ans,
+    choices: q.choices,
+    speakText: q.en,
+    isEn2JaGrammar: false
+  };
+}
+
 function renderCarQuestion() {
   clearInterval(carSession.timerId);
   const box = document.getElementById(`car-question-area`);
@@ -2394,18 +2466,17 @@ function renderCarQuestion() {
   carSession.startMs = Date.now();
 
   const dir = document.getElementById(`car-direction`).value;
-  let promptMain = ``;
+  const eff = getEffectiveQuizData(q, dir, `choice`);
+  let promptMain = eff.promptHtml;
   if (q.isListening) {
-    promptMain = `<p class="quiz-prompt-ja">${q.promptText}</p>`;
-  } else if (dir === `en2ja` && q.unit !== `U1`) {
-    promptMain = `<p class="quiz-prompt-en">${q.en}</p>`;
-  } else {
-    promptMain = `<p class="quiz-prompt-ja">${q.ja}</p>`;
+    promptMain = `<p class="quiz-prompt-ja">${escapeHtml(q.promptText)}</p>`;
+  } else if (q.unit === `U1` && dir === `en2ja`) {
+    promptMain = `<p class="quiz-prompt-ja">${escapeHtml(q.ja)}</p>`;
   }
 
   const mInfo = masteryMap[q.id] || { level: 0 };
   const starBadge = q.isListening ? `リスニング` : `現在 ★${mInfo.level}`;
-  const shuffledChoices = shuffleArray(q.choices);
+  const shuffledChoices = shuffleArray(eff.choices);
 
   // Listening script/translation toggles (strictly hidden initially)
   const listeningTools = q.isListening ? `
@@ -2473,8 +2544,10 @@ function submitCarChoice(btnEl, _idx) {
   clearInterval(carSession.timerId);
   const sec = (Date.now() - carSession.startMs) / 1000;
   const picked = btnEl.dataset.ans;
-  const ok = picked === q.ans;
-  finalizeCarAnswer(ok, picked, sec, btnEl);
+  const dir = document.getElementById(`car-direction`).value;
+  const eff = getEffectiveQuizData(q, dir, `choice`);
+  const ok = picked === eff.ans;
+  finalizeCarAnswer(ok, picked, sec, btnEl, eff.ans);
 }
 
 function submitCarDontKnow() {
@@ -2487,24 +2560,28 @@ function submitCarDontKnow() {
   finalizeCarAnswer(false, `(わからない)`, sec, null);
 }
 
-function finalizeCarAnswer(ok, userAns, sec, clickedBtn) {
+function finalizeCarAnswer(ok, userAns, sec, clickedBtn, explicitAns) {
   const q = carSession.list[carSession.idx];
   if (!q) return;
+  const dir = document.getElementById(`car-direction`).value;
+  const eff = getEffectiveQuizData(q, dir, `choice`);
+  const targetAns = explicitAns !== undefined ? explicitAns : eff.ans;
+
   const btns = document.querySelectorAll(`#car-choices-wrap .choice-btn`);
   btns.forEach(b => {
     b.disabled = true;
-    if (b.dataset.ans === q.ans) b.classList.add(`is-correct`);
+    if (b.dataset.ans === targetAns) b.classList.add(`is-correct`);
     else if (b === clickedBtn && !ok) b.classList.add(`is-wrong`);
   });
   const dk = document.getElementById(`car-dontknow-btn`);
   if (dk) dk.disabled = true;
 
-  const mistag = ok ? `` : detectMistag(q, userAns, q.mistag);
+  const mistag = ok ? `` : detectMistag({ ...q, ans: targetAns }, userAns, q.mistag);
   carSession.results.push({
     qId: q.id,
     ok,
     userAns,
-    correctAns: q.ans,
+    correctAns: targetAns,
     mistag,
     reason: ok ? `` : (q.exp || ``),
     timeSec: Number(sec.toFixed(1)),
@@ -2518,7 +2595,7 @@ function finalizeCarAnswer(ok, userAns, sec, clickedBtn) {
       <div class="result-box ${ok ? `correct` : `wrong`}">
         <strong>${ok ? `正解` : `不正解`}</strong>
         <span>${timeNote}</span>
-        <div><strong>模範解答:</strong> ${escapeHtml(q.ans)}</div>
+        <div><strong>模範解答:</strong> ${escapeHtml(targetAns)}</div>
         <div>${escapeHtml(q.exp)}</div>
         <div class="flex-row">
           <button type="button" class="btn btn-primary" onclick="nextCarQuestion()">次の問題へ</button>
@@ -2679,13 +2756,12 @@ function renderStudyQuestion() {
   studySession.startMs = Date.now();
   studySession.chipsSelected = [];
 
-  const promptHtml = dir === `en2ja` && q.unit !== `U1`
-    ? `<p class="quiz-prompt-en">${escapeHtml(q.en)}</p>`
-    : `<p class="quiz-prompt-ja">${escapeHtml(q.ja)}</p>`;
+  const eff = getEffectiveQuizData(q, dir, ansType);
+  const promptHtml = eff.promptHtml;
 
   let inputAreaHtml = ``;
   if (ansType === `choice`) {
-    const chList = shuffleArray(q.choices);
+    const chList = shuffleArray(eff.choices);
     inputAreaHtml = `
       <div class="timer-bar-outer"><div class="timer-bar-inner" id="study-timer-bar" style="width:100%;"></div></div>
       <div class="flex-between" style="font-size:0.82rem;color:var(--on-surface-variant);">
@@ -2806,16 +2882,18 @@ function submitStudyChoice(btnEl) {
   clearInterval(studySession.timerId);
   const sec = (Date.now() - studySession.startMs) / 1000;
   const q = studySession.list[studySession.idx];
+  const dir = document.getElementById(`study-dir`).value;
+  const eff = getEffectiveQuizData(q, dir, `choice`);
   const picked = btnEl.dataset.ans;
-  const ok = picked === q.ans;
+  const ok = picked === eff.ans;
   document.querySelectorAll(`#study-choices-wrap .choice-btn`).forEach(b => {
     b.disabled = true;
-    if (b.dataset.ans === q.ans) b.classList.add(`is-correct`);
+    if (b.dataset.ans === eff.ans) b.classList.add(`is-correct`);
     else if (b === btnEl && !ok) b.classList.add(`is-wrong`);
   });
   const dk = document.getElementById(`study-dontknow-btn`);
   if (dk) dk.disabled = true;
-  renderStudyFeedback(ok, picked, sec, `choice`);
+  renderStudyFeedback(ok, picked, sec, `choice`, eff.ans);
 }
 
 function submitStudyText() {
@@ -2827,9 +2905,18 @@ function submitStudyText() {
   const sec = (Date.now() - studySession.startMs) / 1000;
   const q = studySession.list[studySession.idx];
   const ansType = document.getElementById(`study-answer-type`).value;
-  const targetStr = q.unit === `U1` && document.getElementById(`study-dir`).value === `en2ja` ? q.ans : q.en;
+  const dir = document.getElementById(`study-dir`).value;
+  if (dir === `en2ja` && q.unit !== `U1`) {
+    const jaTarget = q.rawJa || q.ja;
+    const normR = raw.replace(/[。、！!？?\s]/g, ``);
+    const normT = jaTarget.replace(/[。、！!？?\s]/g, ``);
+    const ok = normR === normT || jaTarget.includes(raw);
+    renderStudyFeedback(ok, raw, sec, ansType, jaTarget);
+    return;
+  }
+  const targetStr = q.unit === `U1` && dir === `en2ja` ? q.ans : q.en;
   const ok = normalizeEnglishForSpeech(raw) === normalizeEnglishForSpeech(targetStr);
-  renderStudyFeedback(ok, raw, sec, ansType);
+  renderStudyFeedback(ok, raw, sec, ansType, targetStr);
 }
 
 function submitStudyDontKnow() {
@@ -2841,15 +2928,19 @@ function submitStudyDontKnow() {
   renderStudyFeedback(false, `(わからない)`, sec, ansType);
 }
 
-function renderStudyFeedback(ok, userAns, sec, ansType) {
+function renderStudyFeedback(ok, userAns, sec, ansType, explicitAns) {
   const q = studySession.list[studySession.idx];
-  const mistag = ok ? `` : detectMistag(q, userAns, q.mistag);
+  const dir = document.getElementById(`study-dir`).value;
+  const eff = getEffectiveQuizData(q, dir, ansType);
+  const displayAns = explicitAns !== undefined ? explicitAns : eff.ans;
+
+  const mistag = ok ? `` : detectMistag({ ...q, ans: displayAns }, userAns, q.mistag);
   const resIdx = studySession.results.length;
   studySession.results.push({
     qId: q.id,
     ok,
     userAns,
-    correctAns: q.ans,
+    correctAns: displayAns,
     mistag,
     reason: ok ? `` : (q.exp || ``),
     timeSec: Number(sec.toFixed(1)),
@@ -2878,9 +2969,9 @@ function renderStudyFeedback(ok, userAns, sec, ansType) {
       ${isSelf ? `
         <div class="compare-block">
           <div><span class="label" style="margin:0;">あなたの入力</span><div style="font-family:var(--font-en);">${escapeHtml(userAns)}</div></div>
-          <div><span class="label" style="margin:0;">模範解答</span><div style="font-family:var(--font-en);font-weight:700;">${escapeHtml(q.ans)}</div></div>
+          <div><span class="label" style="margin:0;">模範解答</span><div style="font-family:var(--font-en);font-weight:700;">${escapeHtml(displayAns)}</div></div>
         </div>
-      ` : `<div><strong>模範解答:</strong> ${escapeHtml(q.ans)}</div>`}
+      ` : `<div><strong>模範解答:</strong> ${escapeHtml(displayAns)}</div>`}
       <div>${escapeHtml(q.exp)}</div>
       <div class="flex-row">
         <button type="button" class="btn btn-primary" onclick="nextStudyQuestion()">次の問題へ</button>
