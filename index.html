@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>中学3年 学年末英語 90点突破 総合学習</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <title>中3学年末英語 90点突破 総合学習アプリ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
 :root {
   color-scheme: light;
@@ -24,11 +24,11 @@
   --tertiary: #5f7c63;
   --error: #a63d32;
   --on-error: #ffffff;
-  --error-container: #f8e9e7;
-  --positive: #3b6e4c;
-  --positive-container: #e4f0e8;
-  --warning: #9a6b2f;
-  --warning-container: #f6efe3;
+  --error-container: #f7e6e4;
+  --positive: #3d6b47;
+  --positive-container: #e4efe6;
+  --warning: #9a6523;
+  --warning-container: #f7efe2;
   --focus: #3c5a6e;
   --data-1: #3c5a6e;
   --data-2: #5f7c63;
@@ -38,22 +38,22 @@
   --font-headline: 'Noto Sans JP', 'Outfit', sans-serif;
   --font-body: 'Noto Sans JP', 'Hanken Grotesk', sans-serif;
   --font-label: 'Noto Sans JP', 'Outfit', sans-serif;
-  --font-en: 'Hanken Grotesk', 'Noto Sans JP', sans-serif;
-  --display-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
-  --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --display-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem);
+  --headline-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
   --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
   --label-size: 0.78rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
   --rounded: 0.375rem;
   --rounded-lg: 0.5rem;
   --rounded-full: 9999px;
   --hairline: 1px solid var(--outline-variant);
   --hairline-control: 1px solid var(--outline);
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-micro: 120ms;
   --dur-short: 220ms;
@@ -64,46 +64,93 @@ html, body {
   overflow-x: clip;
   margin: 0;
   padding: 0;
-  background: var(--background);
+  background-color: var(--background);
   color: var(--on-surface);
   font-family: var(--font-body);
   font-size: var(--body-size);
   line-height: 1.6;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 header { position: static !important; }
-button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
-
-:focus-visible {
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: var(--rounded);
+  border: var(--hairline-control);
+  background: var(--surface-container-low);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+  touch-action: manipulation;
+}
+button:hover:not(:disabled) { background: var(--surface-container-high); }
+button:active:not(:disabled) { opacity: 0.86; }
+button:disabled { opacity: 0.48; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--on-primary-container);
+  border-color: var(--on-primary-container);
+}
+.btn-secondary {
+  background: var(--surface-container);
+  color: var(--secondary);
+  border-color: var(--outline);
+}
+.btn-danger {
+  background: var(--error-container);
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-sm {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--label-size);
+}
+.btn-lg {
+  min-height: 52px;
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
 
 .app-shell {
-  max-width: 1240px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: var(--space-md) var(--space-md) var(--space-xl);
+  padding: var(--space-md);
   display: grid;
   gap: var(--space-md);
 }
 .app-shell * { min-width: 0; }
 
-.top-bar-card {
-  background: var(--surface-container-low);
-  border: var(--hairline);
-  border-radius: var(--rounded-lg);
-  padding: var(--space-md);
+.top-header {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-sm);
 }
 .brand-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: var(--space-sm) var(--space-md);
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
   border-bottom: var(--hairline);
-  padding-bottom: var(--space-sm);
 }
 .brand-title {
   margin: 0;
@@ -113,251 +160,307 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
-.brand-title strong { font-weight: 600; color: var(--primary); }
-.brand-sub {
-  margin: var(--space-xs) 0 0;
-  font-size: var(--label-size);
-  color: var(--secondary);
-  font-weight: 500;
-}
+.brand-title strong { font-weight: 700; color: var(--primary); }
 .status-badges {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-sm);
+  align-items: center;
 }
 .badge {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  gap: var(--space-xs);
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--rounded-full);
-  background: var(--surface-container);
-  color: var(--secondary);
-  font-family: var(--font-label);
   font-size: var(--label-size);
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.badge-primary {
   background: var(--primary-container);
   color: var(--on-primary-container);
+  font-variant-numeric: tabular-nums;
 }
-.badge-warn {
+.badge.badge-warn {
   background: var(--warning-container);
   color: var(--warning);
 }
-.badge-err {
-  background: var(--error-container);
-  color: var(--error);
-}
-.badge-ok {
+.badge.badge-ok {
   background: var(--positive-container);
   color: var(--positive);
 }
 
-.controls-row {
+/* Bar 1: Audio & Global Controls */
+.global-bar {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-sm) var(--space-md);
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
   gap: var(--space-sm) var(--space-md);
+  align-items: end;
 }
 .control-group {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-sm);
+  flex-direction: column;
+  gap: 2px;
 }
-.field-stack {
-  display: grid;
-  gap: var(--space-xs);
-}
-.field-label {
-  font-family: var(--font-label);
+.control-label {
   font-size: var(--label-size);
-  font-weight: 500;
   color: var(--on-surface-variant);
-}
-
-.btn, .seg-btn {
-  min-height: 44px;
-  padding: 0 var(--space-md);
-  border-radius: var(--rounded);
-  border: var(--hairline-control);
-  background: var(--surface-container-low);
-  color: var(--on-surface);
-  font-family: var(--font-label);
-  font-size: 0.9rem;
   font-weight: 500;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  text-decoration: none;
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-  touch-action: manipulation;
 }
-.btn:hover, .seg-btn:hover { background: var(--surface-container-high); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-primary {
-  background: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
-}
-.btn-primary:hover { background: var(--on-primary-container); }
-.btn-danger {
-  color: var(--error);
-  border-color: var(--error);
-}
-.btn-danger.armed {
-  background: var(--error);
-  color: var(--on-error);
-}
-.btn-sm { min-height: 44px; padding: 0 0.75rem; font-size: 0.85rem; }
 .seg-group {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+.seg-btn {
+  min-height: 40px;
+  padding: 0 var(--space-sm);
+  font-size: 0.85rem;
+  background: var(--background);
 }
 .seg-btn.active {
   background: var(--primary);
   color: var(--on-primary);
   border-color: var(--primary);
 }
-.input-ctrl, .select-ctrl, .textarea-ctrl {
+select.compact-select, input.field-input, textarea.field-input {
   min-height: 44px;
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
   border: var(--hairline-control);
+  border-radius: var(--rounded);
   background: var(--surface-container-low);
-  color: var(--on-surface);
-  width: 100%;
 }
-.select-ctrl { padding-right: 2rem; }
-.textarea-ctrl { min-height: 96px; resize: vertical; }
-.voice-input-big {
-  min-height: 64px;
-  font-family: var(--font-en);
-  font-size: 1.15rem;
+select.compact-select {
+  padding-right: 1.75rem;
+}
+.inline-confirm-box {
+  display: none;
+  width: 100%;
+  background: var(--error-container);
+  border: 1px solid var(--error);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.inline-confirm-box.open { display: flex; }
+
+/* Bar 2: Persistent Photo Upload & Auto-Grade Bar */
+.upload-bar {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--rounded-lg);
   padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+}
+.upload-bar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.upload-main-btn {
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+}
+.upload-main-btn:hover { background: var(--on-primary-container); }
+.sr-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.upload-status-panel {
+  display: none;
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  gap: var(--space-md);
+}
+.upload-status-panel.open {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+.upload-preview-img {
+  width: 110px;
+  max-height: 140px;
+  object-fit: cover;
+  border-radius: var(--rounded);
+  border: var(--hairline);
+  background: var(--surface-container-low);
 }
 
-.main-nav {
+/* Bar 3: Two-Row Grouped Main Tabs */
+.tab-nav-wrapper {
   background: var(--surface-container-low);
   border: var(--hairline);
   border-radius: var(--rounded-lg);
-  padding: var(--space-xs);
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 4px;
-  overflow-x: auto;
+  padding: var(--space-sm);
+  display: grid;
+  gap: var(--space-sm);
 }
-.nav-tab {
-  flex: 1 1 auto;
-  min-height: 44px;
-  padding: var(--space-xs) var(--space-sm);
-  border: none;
-  border-radius: var(--rounded);
-  background: transparent;
-  color: var(--on-surface-variant);
-  font-family: var(--font-label);
-  font-size: 0.82rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  display: inline-flex;
+.tab-group-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  gap: var(--space-sm);
 }
-.nav-tab:hover { background: var(--surface-container-high); color: var(--on-surface); }
-.nav-tab.active {
-  background: var(--primary-container);
-  color: var(--on-primary-container);
+.tab-group-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  border-radius: var(--rounded);
+  text-align: center;
+  border: var(--hairline);
+}
+.tab-group-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tab-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--hairline);
+  background: var(--background);
+  color: var(--on-surface);
+  font-weight: 500;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--primary);
-}
-@media (max-width: 980px) {
-  .main-nav {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-    overflow-x: visible;
-  }
-  .nav-tab { white-space: normal; text-align: center; line-height: 1.25; padding: 0.45rem 0.35rem; }
 }
 
-.tab-panel { display: none; gap: var(--space-md); }
-.tab-panel.active { display: grid; }
+/* Panels & Layouts */
 .panel {
   background: var(--surface-container-low);
   border: var(--hairline);
   border-radius: var(--rounded-lg);
   padding: var(--space-lg);
-  display: grid;
-  gap: var(--space-md);
 }
 .panel-muted {
-  background: var(--surface-container);
-  border-color: var(--outline-variant);
-}
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-sm);
-  border-bottom: var(--hairline);
-  padding-bottom: var(--space-sm);
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
 }
 .section-title {
-  margin: 0;
+  margin: 0 0 var(--space-sm) 0;
   font-family: var(--font-headline);
   font-size: var(--headline-size);
-  font-weight: 400;
+  font-weight: 600;
+  line-height: 1.3;
 }
-.section-title strong { font-weight: 600; }
 .subhead {
-  margin: 0;
-  font-family: var(--font-headline);
+  margin: 0 0 var(--space-xs) 0;
   font-size: var(--subhead-size);
   font-weight: 600;
 }
-.muted-text { color: var(--on-surface-variant); font-size: 0.9rem; }
-.sage-caption { color: var(--secondary); font-size: 0.88rem; font-weight: 500; margin: 0; }
-.en-text { font-family: var(--font-en); font-size: 1.05rem; letter-spacing: 0.005em; }
-
+.muted-text {
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+}
+.stack-sm { display: grid; gap: var(--space-sm); }
+.stack-md { display: grid; gap: var(--space-md); }
+.stack-lg { display: grid; gap: var(--space-lg); }
+.row-wrap { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: var(--space-md);
 }
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: var(--space-md);
 }
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  gap: var(--space-sm);
-}
+.tab-pane { display: none; }
+.tab-pane.active { display: grid; gap: var(--space-md); }
+
+/* Calendar Split Layout */
 .calendar-split {
   display: grid;
-  grid-template-columns: minmax(0, 65%) minmax(0, 35%);
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
   gap: var(--space-md);
   align-items: start;
 }
-@media (max-width: 820px) {
-  .grid-2, .calendar-split { grid-template-columns: minmax(0, 1fr); }
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
 }
-@media (max-width: 640px) {
-  .app-shell { padding: var(--space-sm); }
-  .panel { padding: var(--space-md); }
+.cal-head-cell {
+  text-align: center;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  padding: 4px 0;
+}
+.cal-day-btn {
+  min-height: 58px;
+  padding: 4px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 2px;
+  font-size: 0.8rem;
+  background: var(--surface-container-low);
+  border: var(--hairline);
+}
+.cal-day-btn.other-month { opacity: 0.42; }
+.cal-day-btn.selected {
+  border: 2px solid var(--primary);
+  background: var(--primary-container);
+}
+.cal-day-btn.today {
+  box-shadow: inset 0 -3px 0 var(--secondary);
+}
+.cal-day-num { font-weight: 600; text-align: left; }
+.cal-day-badge {
+  font-size: 0.68rem;
+  line-height: 1.15;
+  padding: 2px 3px;
+  border-radius: 3px;
+  background: var(--surface-container);
+  color: var(--secondary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
-.kpi-tile {
+/* Progress & Analytics */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.kpi-card {
   background: var(--surface-container-low);
   border: var(--hairline);
   border-radius: var(--rounded-lg);
@@ -365,19 +468,18 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   display: grid;
   gap: var(--space-xs);
 }
-.kpi-val {
-  font-family: var(--font-headline);
+.kpi-value {
   font-size: 1.75rem;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--primary);
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
-  color: var(--primary);
 }
 .progress-track {
   width: 100%;
-  height: 10px;
+  height: 12px;
+  background: var(--outline-variant);
   border-radius: var(--rounded-full);
-  background: var(--surface-container-high);
   overflow: hidden;
 }
 .progress-fill {
@@ -386,156 +488,180 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   border-radius: var(--rounded-full);
   transition: width var(--dur-short) var(--ease-out);
 }
-.progress-fill.ok { background: var(--positive); }
-.progress-fill.warn { background: var(--warning); }
-.progress-fill.err { background: var(--error); }
+.mastery-chip {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  font-size: var(--label-size);
+  font-weight: 600;
+}
+.mastery-high { background: var(--positive-container); color: var(--positive); }
+.mastery-mid { background: var(--warning-container); color: var(--warning); }
+.mastery-low { background: var(--error-container); color: var(--error); }
 
-.sentence-card {
+.chart-box {
+  width: 100%;
+  min-height: 240px;
   border: var(--hairline);
   border-radius: var(--rounded);
-  padding: var(--space-md);
   background: var(--surface-container-low);
+  padding: var(--space-sm);
+}
+
+/* Quiz & Voice Input */
+.question-card {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-md);
 }
-.sentence-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-xs);
-}
-.id-tag {
-  font-family: var(--font-label);
-  font-size: 0.78rem;
+.qid-tag {
+  font-family: 'Outfit', monospace;
+  font-size: var(--label-size);
   font-weight: 600;
   padding: 2px 8px;
   border-radius: var(--rounded);
   background: var(--primary-container);
   color: var(--on-primary-container);
-  font-variant-numeric: tabular-nums;
 }
 .source-tag {
-  font-size: 0.78rem;
-  color: var(--on-surface-variant);
-}
-.drawer-box {
-  background: var(--background);
-  border: var(--hairline);
+  font-size: var(--label-size);
+  padding: 2px 8px;
   border-radius: var(--rounded);
-  padding: var(--space-sm) var(--space-md);
-  font-size: 0.92rem;
+  background: var(--surface-container);
+  color: var(--secondary);
+  font-weight: 500;
 }
-
 .choice-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: var(--space-sm);
 }
 .choice-btn {
-  min-height: 48px;
-  padding: var(--space-sm) var(--space-md);
-  text-align: left;
   justify-content: flex-start;
-  border: var(--hairline-control);
+  text-align: left;
+  min-height: 50px;
+  padding: var(--space-sm) var(--space-md);
+}
+.voice-input-box {
+  width: 100%;
+  min-height: 64px;
+  font-size: 1.15rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--primary);
   border-radius: var(--rounded);
   background: var(--surface-container-low);
-  cursor: pointer;
 }
-.choice-btn.selected { border-color: var(--primary); background: var(--primary-container); }
-.choice-btn.correct { border-color: var(--positive); background: var(--positive-container); color: var(--positive); }
-.choice-btn.wrong { border-color: var(--error); background: var(--error-container); color: var(--error); }
-
 .compare-box {
-  border: var(--hairline);
-  border-radius: var(--rounded);
-  padding: var(--space-md);
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--hairline);
   background: var(--background);
 }
-.compare-row { display: grid; gap: 2px; }
+.diff-word-ok { color: var(--positive); font-weight: 600; }
+.diff-word-err { color: var(--error); font-weight: 600; text-decoration: underline; }
 
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-}
-.cal-head {
-  text-align: center;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--on-surface-variant);
-  padding: 4px 0;
-}
-.cal-cell {
-  min-height: 60px;
-  padding: 4px;
+/* Tables */
+.table-scroll {
+  overflow-x: auto;
   border: var(--hairline);
   border-radius: var(--rounded);
   background: var(--surface-container-low);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  cursor: pointer;
-  text-align: left;
 }
-.cal-cell:hover { background: var(--surface-container-high); }
-.cal-cell.selected { border-color: var(--primary); background: var(--primary-container); }
-.cal-cell.today { box-shadow: inset 0 0 0 1.5px var(--secondary); }
-.cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
-.cal-day-num { font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.cal-stat {
-  font-size: 0.68rem;
-  line-height: 1.2;
-  padding: 2px 4px;
-  border-radius: 3px;
-  background: var(--surface-container);
-  color: var(--secondary);
-  width: 100%;
-  font-variant-numeric: tabular-nums;
-}
-
-.car-btn {
-  min-height: 76px;
-  font-size: 1.15rem;
-  font-weight: 600;
-  border-radius: var(--rounded-lg);
-}
-
-.table-wrap { overflow-x: auto; }
-.data-table {
+table.data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
 }
-.data-table th, .data-table td {
-  padding: var(--space-sm);
+table.data-table th, table.data-table td {
+  padding: var(--space-sm) var(--space-md);
   border-bottom: var(--hairline);
   text-align: left;
   vertical-align: top;
 }
-.data-table th {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  color: var(--on-surface-variant);
+table.data-table th {
+  background: var(--background);
   font-weight: 600;
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  white-space: nowrap;
 }
-.data-table tr:hover td { background: var(--surface-container-high); }
-.blur-ans { filter: blur(5px); transition: filter var(--dur-micro) var(--ease-out); cursor: pointer; }
-.blur-ans.revealed { filter: none; }
+.blur-answer {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter var(--dur-micro) var(--ease-out);
+}
+.blur-answer.revealed { filter: none; user-select: text; }
 
-.inline-msg {
-  padding: var(--space-sm) var(--space-md);
-  border-radius: var(--rounded);
-  background: var(--primary-container);
-  color: var(--on-primary-container);
-  font-size: 0.88rem;
+/* Car Mode */
+.car-mode-panel {
+  background: var(--surface-container-low);
+  border: 2px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+  text-align: center;
 }
-.inline-msg.err { background: var(--error-container); color: var(--error); }
-.inline-msg.ok { background: var(--positive-container); color: var(--positive); }
-.hidden { display: none !important; }
+.car-big-btn {
+  min-height: 68px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Reading sentences */
+.sentence-card {
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  background: var(--background);
+  display: grid;
+  gap: var(--space-sm);
+}
+.sentence-en {
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+.sentence-extra {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--rounded);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .app-shell { padding: var(--space-sm); gap: var(--space-sm); }
+  .panel { padding: var(--space-md); }
+  .tab-group-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .tab-group-label { text-align: left; }
+  .tab-group-btns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: 6px;
+  }
+  .tab-btn {
+    white-space: normal;
+    text-align: center;
+    padding: var(--space-xs) var(--space-xs);
+    font-size: 0.84rem;
+    line-height: 1.25;
+  }
+  .calendar-split {
+    grid-template-columns: 1fr;
+  }
+  .upload-status-panel.open {
+    grid-template-columns: 1fr;
+  }
+  .cal-day-btn { min-height: 48px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -548,2745 +674,19 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 </head>
 <body>
 <div class="app-shell">
-  <!-- Top Audio & Global Controls -->
-  <header class="top-bar-card">
+  <header class="top-header">
     <div class="brand-row">
-      <div>
-        <h1 class="brand-title">中学3年 学年末英語 <strong>90点突破 総合学習</strong></h1>
-        <p class="brand-sub">New Horizon 3 準拠（Unit 6 / Stage Activity 2・3 / Let's Read 2・3 / Further Reading）</p>
-      </div>
+      <h1 class="brand-title">中学3年 学年末英語 <strong>90点突破</strong> 総合学習システム</h1>
       <div class="status-badges">
         <span class="badge badge-warn" id="badge-weak-count">苦手: 0問</span>
-        <span class="badge badge-primary" id="badge-progress-rate">達成率: 0%</span>
-        <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">データリセット</button>
+        <span class="badge badge-ok" id="badge-mastery-rate">達成率: 0%</span>
+        <span class="badge" id="badge-predicted-score">予想点: --点</span>
       </div>
     </div>
-    <div class="controls-row">
+
+    <!-- 1. 音声・グローバル設定バー -->
+    <section class="global-bar" aria-label="音声と全体設定">
       <div class="control-group">
-        <div class="field-stack">
-          <span class="field-label">英語音声</span>
-          <div class="seg-group">
-            <button type="button" class="seg-btn active" id="voice-female" onclick="setVoiceGender('female')">女性</button>
-            <button type="button" class="seg-btn" id="voice-male" onclick="setVoiceGender('male')">男性</button>
-          </div>
-        </div>
-        <div class="field-stack">
-          <span class="field-label">再生速度</span>
-          <div class="seg-group">
-            <button type="button" class="seg-btn active" id="rate-10" onclick="setSpeechRate(1.0)">標準 1.0x</button>
-            <button type="button" class="seg-btn" id="rate-08" onclick="setSpeechRate(0.8)">ゆっくり 0.8x</button>
-            <button type="button" class="seg-btn" id="rate-06" onclick="setSpeechRate(0.6)">超ゆっくり 0.6x</button>
-          </div>
-        </div>
-        <div class="field-stack">
-          <span class="field-label">再生制御</span>
-          <button type="button" class="btn" id="btn-stop-speech" onclick="stopAllSpeech()">停止</button>
-        </div>
-      </div>
-      <div class="field-stack">
-        <span class="field-label">出題レベル</span>
-        <div class="seg-group">
-          <button type="button" class="seg-btn active" id="lvl-all" onclick="setLevelFilter('all')">全レベル</button>
-          <button type="button" class="seg-btn" id="lvl-basic" onclick="setLevelFilter('basic')">教科書・ワーク準拠（基本）</button>
-          <button type="button" class="seg-btn" id="lvl-adv" onclick="setLevelFilter('advanced')">90点突破（応用）</button>
-        </div>
-      </div>
-    </div>
-    <div id="global-toast" class="inline-msg hidden" role="status"></div>
-  </header>
-
-  <!-- 11 Main Navigation Tabs -->
-  <nav class="main-nav" aria-label="学習メニュー">
-    <button type="button" class="nav-tab active" data-tab="home" onclick="switchTab('home')">ホーム・計画</button>
-    <button type="button" class="nav-tab" data-tab="textbook" onclick="switchTab('textbook')">本文全訳・文法</button>
-    <button type="button" class="nav-tab" data-tab="vocab" onclick="switchTab('vocab')">単語・熟語</button>
-    <button type="button" class="nav-tab" data-tab="pattern" onclick="switchTab('pattern')">パターン演習</button>
-    <button type="button" class="nav-tab" data-tab="weak" onclick="switchTab('weak')">苦手復習</button>
-    <button type="button" class="nav-tab" data-tab="listening" onclick="switchTab('listening')">リスニング対策</button>
-    <button type="button" class="nav-tab" data-tab="carmode" onclick="switchTab('carmode')">車内モード</button>
-    <button type="button" class="nav-tab" data-tab="calendar" onclick="switchTab('calendar')">学習カレンダー</button>
-    <button type="button" class="nav-tab" data-tab="analytics" onclick="switchTab('analytics')">進捗・総合分析</button>
-    <button type="button" class="nav-tab" data-tab="answers" onclick="switchTab('answers')">解答一覧</button>
-    <button type="button" class="nav-tab" data-tab="print" onclick="switchTab('print')">A4印刷センター</button>
-  </nav>
-
-  <!-- TAB 1: ホーム・計画 -->
-  <section class="tab-panel active" id="tab-home">
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title">学年末テスト <strong>3期制ロードマップと今日のおすすめ</strong></h2>
-        <span class="badge badge-primary" id="home-days-left">学年末テスト（2027/02/18）まで計算中</span>
-      </div>
-      <div class="grid-3" id="home-roadmap"></div>
-      <div class="panel panel-muted">
-        <h3 class="subhead">家庭教師からの今日のおすすめメニュー</h3>
-        <div id="home-recommendations" class="grid-3"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 2: 本文全訳・文法 -->
-  <section class="tab-panel" id="tab-textbook">
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title">教科書 <strong>本文全訳・文法</strong></h2>
-        <div class="control-group">
-          <button type="button" class="btn btn-primary" onclick="printTextbookPDF()">この単元の英文・和訳A4 PDF出力</button>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field-stack">
-          <label class="field-label" for="tb-unit-select">単元を選択</label>
-          <select id="tb-unit-select" class="select-ctrl" onchange="renderTextbook()"></select>
-        </div>
-        <div class="field-stack">
-          <span class="field-label">一括操作</span>
-          <div class="seg-group">
-            <button type="button" class="btn" onclick="speakTextbookUnit()">単元通して再生</button>
-            <button type="button" class="btn" onclick="toggleAllTextbookTrans(true)">和訳すべて開く</button>
-            <button type="button" class="btn" onclick="toggleAllTextbookTrans(false)">和訳すべて閉じる</button>
-          </div>
-        </div>
-      </div>
-      <div id="tb-sentences" style="display:grid;gap:var(--space-sm);"></div>
-    </div>
-  </section>
-
-  <!-- TAB 3: 単語・熟語 -->
-  <section class="tab-panel" id="tab-vocab">
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title"><strong>単語・熟語</strong> マスター演習</h2>
-        <div class="seg-group">
-          <button type="button" class="seg-btn active" id="voc-dir-en" onclick="setVocabDir('ja2en')">英語で答える</button>
-          <button type="button" class="seg-btn" id="voc-dir-ja" onclick="setVocabDir('en2ja')">日本語で答える</button>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field-stack">
-          <label class="field-label" for="voc-unit-filter">範囲</label>
-          <select id="voc-unit-filter" class="select-ctrl" onchange="startVocabSession(false)">
-            <option value="ALL">全範囲（Unit 6〜Further Reading）</option>
-            <option value="Unit 6">Unit 6（フェアトレード）</option>
-            <option value="Stage Activity 2 & 3">Stage Activity 2 & 3</option>
-            <option value="Let's Read 2 & 3">Let's Read 2 & 3</option>
-            <option value="Further Reading">Further Reading</option>
-          </select>
-        </div>
-        <div class="field-stack">
-          <span class="field-label">解答モード</span>
-          <div class="seg-group">
-            <button type="button" class="seg-btn active" id="voc-mode-choice" onclick="setVocabMode('choice')">選択式</button>
-            <button type="button" class="seg-btn" id="voc-mode-type" onclick="setVocabMode('typing')">タイピング</button>
-            <button type="button" class="seg-btn" id="voc-mode-voice" onclick="setVocabMode('voice')">音声入力</button>
-            <button type="button" class="seg-btn" id="voc-mode-print" onclick="setVocabMode('print')">印刷</button>
-          </div>
-        </div>
-      </div>
-      <div id="voc-stage"></div>
-    </div>
-  </section>
-
-  <!-- TAB 4: パターン演習 -->
-  <section class="tab-panel" id="tab-pattern">
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title"><strong>パターン演習</strong>（7分野650問＋英作文50問）</h2>
-        <div class="seg-group">
-          <button type="button" class="btn" onclick="startPatternSession(true)">ランダム20問</button>
-          <button type="button" class="btn btn-primary" onclick="nextPatternBatch()">次の20問</button>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field-stack">
-          <label class="field-label" for="pat-cat-select">分野を選択</label>
-          <select id="pat-cat-select" class="select-ctrl" onchange="startPatternSession(false)"></select>
-        </div>
-        <div class="field-stack">
-          <span class="field-label">解答モード</span>
-          <div class="seg-group">
-            <button type="button" class="seg-btn active" id="pat-mode-choice" onclick="setPatternMode('choice')">選択式</button>
-            <button type="button" class="seg-btn" id="pat-mode-type" onclick="setPatternMode('typing')">タイピング</button>
-            <button type="button" class="seg-btn" id="pat-mode-voice" onclick="setPatternMode('voice')">音声入力</button>
-            <button type="button" class="seg-btn" id="pat-mode-print" onclick="setPatternMode('print')">印刷</button>
-          </div>
-        </div>
-      </div>
-      <div id="pat-stage"></div>
-    </div>
-  </section>
-
-  <!-- TAB 5: 苦手復習 -->
-  <section class="tab-panel" id="tab-weak">
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title"><strong>苦手復習</strong>（連続2回正解で卒業）</h2>
-        <div class="seg-group">
-          <button type="button" class="btn" onclick="printWeakPDF()">苦手問題20問をA4 PDF出力</button>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field-stack">
-          <label class="field-label" for="weak-tag-filter">ミスタグで絞り込み</label>
-          <select id="weak-tag-filter" class="select-ctrl" onchange="renderWeakTab()">
-            <option value="ALL">すべてのミスタグ</option>
-            <option value="時制・三単現">時制・三単現</option>
-            <option value="語順・語法">語順・語法</option>
-            <option value="スペル・つづり">スペル・つづり</option>
-            <option value="読解・ひっかけ">読解・ひっかけ</option>
-          </select>
-        </div>
-        <div class="field-stack">
-          <span class="field-label">解答モード</span>
-          <div class="seg-group">
-            <button type="button" class="seg-btn active" id="weak-mode-choice" onclick="setWeakMode('choice')">選択式</button>
-            <button type="button" class="seg-btn" id="weak-mode-type" onclick="setWeakMode('typing')">タイピング</button>
-            <button type="button" class="seg-btn" id="weak-mode-voice" onclick="setWeakMode('voice')">音声入力</button>
-            <button type="button" class="seg-btn" id="weak-mode-print" onclick="setWeakMode('print')">印刷</button>
-          </div>
-        </div>
-      </div>
-      <div id="weak-stage"></div>
-    </div>
-  </section>
-
-  <!-- TAB 6: リスニング対策 -->
-  <section class="tab-panel" id="tab-listening">
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title"><strong>リスニング対策</strong>（スクリプト非表示スタート）</h2>
-        <div class="field-stack" style="min-width:240px;">
-          <label class="field-label" for="lis-select">問題セット</label>
-          <select id="lis-select" class="select-ctrl" onchange="renderListening()"></select>
-        </div>
-      </div>
-      <div id="lis-stage"></div>
-    </div>
-  </section>
-
-  <!-- TAB 7: 車内モード -->
-  <section class="tab-panel" id="tab-carmode">
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title"><strong>車内モード</strong>（大型操作・ハンズフリー聴取）</h2>
-        <div class="seg-group">
-          <button type="button" class="seg-btn active" id="car-mode-listen" onclick="setCarSubMode('listen')">連続自動再生</button>
-          <button type="button" class="seg-btn" id="car-mode-compose" onclick="setCarSubMode('compose')">耳で解く瞬間英作文</button>
-        </div>
-      </div>
-      <div id="car-stage"></div>
-    </div>
-  </section>
-
-  <!-- TAB 8: 学習カレンダー（左65%：選択日の採点・家庭教師 ／ 右35%：カレンダー） -->
-  <section class="tab-panel" id="tab-calendar">
-    <div class="calendar-split">
-      <div class="panel" id="cal-left-panel">
-        <div class="section-head">
-          <h2 class="section-title">選択した日の <strong>採点・家庭教師</strong>（<span id="cal-selected-date-label"></span>）</h2>
-          <div class="seg-group">
-            <a id="btn-open-form" href="https://docs.google.com/forms/d/e/1FAIpQLSdND4kw5Z0UmbtMm6g8NuE0Kb8JnJqiRTLOHbXbEuTDUJWyUg/viewform" target="_blank" rel="noopener noreferrer" class="btn">答案写真を送る（Googleフォーム）</a>
-            <button type="button" class="btn btn-primary" onclick="fetchGasScoring(true)">最新の採点結果を取得</button>
-          </div>
-        </div>
-        <div id="cal-gas-status" class="inline-msg hidden"></div>
-        <div id="cal-day-summary"></div>
-        <div class="controls-row" style="border-top:var(--hairline);padding-top:var(--space-sm);">
-          <label style="display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;">
-            <input type="checkbox" id="cal-only-wrong" onchange="renderCalendarDayDetail()">
-            <span>×（間違い）のみ表示</span>
-          </label>
-          <button type="button" class="btn btn-primary" id="cal-revenge-btn" onclick="startDayRevenge()">この日間違えた問題だけを今すぐ解き直す</button>
-        </div>
-        <div id="cal-day-details" style="display:grid;gap:var(--space-sm);"></div>
-      </div>
-
-      <div class="panel">
-        <div class="section-head">
-          <h3 class="subhead" id="cal-month-title"></h3>
-          <div class="seg-group">
-            <button type="button" class="btn btn-sm" onclick="shiftCalendarMonth(-1)">前月</button>
-            <button type="button" class="btn btn-sm" onclick="jumpCalendarToday()">今日に戻る</button>
-            <button type="button" class="btn btn-sm" onclick="shiftCalendarMonth(1)">次月</button>
-          </div>
-        </div>
-        <div class="cal-grid" id="cal-grid"></div>
-        <p class="muted-text">日付をタップすると、左側の「採点・家庭教師」がその日の記録に切り替わります。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 9: 進捗・総合分析 -->
-  <section class="tab-panel" id="tab-analytics">
-    <div id="analytics-container" style="display:grid;gap:var(--space-md);"></div>
-  </section>
-
-  <!-- TAB 10: 解答一覧（親用・連携設定パネルを集約） -->
-  <section class="tab-panel" id="tab-answers">
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title"><strong>解答一覧</strong>・検索</h2>
-        <div class="seg-group">
-          <button type="button" class="btn" id="ans-toggle-blur" onclick="toggleAnswerBlur()">答えを表示する</button>
-          <button type="button" class="btn btn-primary" onclick="copyAnswersTSV()">スプレッドシート用に一括コピー</button>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field-stack">
-          <label class="field-label" for="ans-search">検索（ID・問題文・正解・ページ）</label>
-          <input type="text" id="ans-search" class="input-ctrl" placeholder="例: support, Q-012, p.80" oninput="renderAnswersTable()">
-        </div>
-        <div class="field-stack">
-          <label class="field-label" for="ans-unit-filter">単元・種別フィルター</label>
-          <select id="ans-unit-filter" class="select-ctrl" onchange="renderAnswersTable()">
-            <option value="ALL">すべて</option>
-            <option value="VOC">単語・熟語（V-xxx）</option>
-            <option value="Unit 6">Unit 6</option>
-            <option value="Stage Activity 2 & 3">Stage Activity 2 & 3</option>
-            <option value="Let's Read 2 & 3">Let's Read 2 & 3</option>
-            <option value="Further Reading">Further Reading</option>
-            <option value="英作文">英作文（50問）</option>
-          </select>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>固有ID</th>
-              <th>種別 / 単元（出典）</th>
-              <th>問題</th>
-              <th>正解（タップで表示）</th>
-            </tr>
-          </thead>
-          <tbody id="ans-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 親用・連携設定パネル -->
-    <div class="panel panel-muted">
-      <div class="section-head">
-        <h3 class="subhead">親用・連携設定パネル</h3>
-        <span class="muted-text">GASウェブアプリURL（/exec）・フォームURL・手動ログ取り込み</span>
-      </div>
-      <div class="grid-2">
-        <div class="field-stack">
-          <label class="field-label" for="cfg-gas-url">GASウェブアプリURL（末尾 /exec）</label>
-          <input type="url" id="cfg-gas-url" class="input-ctrl" placeholder="https://script.google.com/macros/s/.../exec">
-        </div>
-        <div class="field-stack">
-          <label class="field-label" for="cfg-form-url">GoogleフォームURL</label>
-          <input type="url" id="cfg-form-url" class="input-ctrl">
-        </div>
-      </div>
-      <div class="seg-group">
-        <button type="button" class="btn btn-primary" onclick="saveParentUrls()">URL設定を保存</button>
-        <button type="button" class="btn" onclick="resetParentUrls()">初期URLに戻す</button>
-        <button type="button" class="btn" onclick="copyNotebookLmLog()">NotebookLM追記用ログをワンタップコピー</button>
-      </div>
-      <div class="field-stack">
-        <label class="field-label" for="cfg-manual-log">テキスト貼り付けによる手動採点ログ取り込み（採点テキストまたはGAS JSON）</label>
-        <textarea id="cfg-manual-log" class="textarea-ctrl" placeholder="【採点記録】YYYY/MM/DD ... または GAS JSONを貼り付けて取り込みボタンを押してください"></textarea>
-      </div>
-      <div class="seg-group">
-        <button type="button" class="btn btn-primary" onclick="importManualLog()">採点ログを取り込む</button>
-      </div>
-      <div id="cfg-msg" class="inline-msg hidden"></div>
-    </div>
-  </section>
-
-  <!-- TAB 11: A4印刷センター -->
-  <section class="tab-panel" id="tab-print">
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title"><strong>A4印刷センター</strong>（20問固定・直接PDF出力）</h2>
-        <span class="badge badge-primary">問題＋解答欄のみ印字</span>
-      </div>
-      <div class="grid-3">
-        <div class="field-stack">
-          <label class="field-label" for="prt-scope">出題範囲</label>
-          <select id="prt-scope" class="select-ctrl">
-            <option value="random">ランダム（全範囲から20問）</option>
-            <option value="all">全体（順番・網羅）</option>
-            <option value="basic">教科書・ワーク準拠（基本）</option>
-            <option value="advanced">90点突破（応用）</option>
-            <option value="weak">苦手問題優先</option>
-          </select>
-        </div>
-        <div class="field-stack">
-          <label class="field-label" for="prt-unit">単元・種別指定</label>
-          <select id="prt-unit" class="select-ctrl">
-            <option value="ALL">全単元ミックス</option>
-            <option value="VOC">単語・熟語のみ</option>
-            <option value="Unit 6">Unit 6</option>
-            <option value="Stage Activity 2 & 3">Stage Activity 2 & 3</option>
-            <option value="Let's Read 2 & 3">Let's Read 2 & 3</option>
-            <option value="Further Reading">Further Reading</option>
-            <option value="英作文">英作文</option>
-          </select>
-        </div>
-        <div class="field-stack">
-          <label class="field-label" for="prt-code-input">管理番号で再呼び出し（任意）</label>
-          <input type="text" id="prt-code-input" class="input-ctrl" placeholder="例: NH3-PRT-4821">
-        </div>
-      </div>
-      <div class="seg-group">
-        <button type="button" class="btn btn-primary" onclick="generateAndPreviewPrintSet(false)">20問セットを作成してA4 PDFダウンロード</button>
-        <button type="button" class="btn" onclick="generateAndPreviewPrintSet(true)">管理番号から再呼び出し・PDF出力</button>
-      </div>
-      <div id="prt-preview-info" class="panel panel-muted hidden"></div>
-    </div>
-  </section>
-</div>
-
-<script>
-// === CONSTANTS & DEFAULT URLS ===
-const STORAGE_KEY = `nh3_english_study_app_v1`;
-// ※デプロイ画面でコピーした /exec で終わるURLを「解答一覧」タブ下部の設定欄から保存できます
-const DEFAULT_GAS_URL = ``;
-const DEFAULT_FORM_URL = `https://docs.google.com/forms/d/e/1FAIpQLSdND4kw5Z0UmbtMm6g8NuE0Kb8JnJqiRTLOHbXbEuTDUJWyUg/viewform`;
-const EXAM_DATE_STR = `2027-02-18`;
-
-function todayIso() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, `0`);
-  const day = String(d.getDate()).padStart(2, `0`);
-  return `${y}-${m}-${day}`;
-}
-
-// === CURRICULUM DATA: TEXTBOOK SENTENCES ===
-const TEXTBOOK_UNITS = [
-  {
-    id: `U6-P1`, title: `Unit 6 Part 1 (教科書 p.78-79)`, unit: `Unit 6`,
-    sentences: [
-      { id: `TB-01`, en: `Have you ever heard of fair trade?`, ja: `あなたは今までにフェアトレードについて聞いたことがありますか。`, gram: `現在完了形（経験）：Have you ever + 過去分詞 ...?「今までに〜したことがありますか」。`, voc: `hear of 〜（〜について聞く）、fair trade（フェアトレード・公正取引）` },
-      { id: `TB-02`, en: `It is a system that helps farmers in developing countries.`, ja: `それは発展途上国の農家の人々を助ける仕組みです。`, gram: `関係代名詞 that（主格）：a system を先行詞とし、後ろから修飾しています。`, voc: `system（仕組み・制度）、developing country（発展途上国）` },
-      { id: `TB-03`, en: `Many products we buy every day are made in those countries.`, ja: `私たちが毎日買う多くの製品は、それらの国々で作られています。`, gram: `接触節（目的格の関係代名詞省略）＋受動態：products (that) we buy / are made。`, voc: `product（製品）、be made in 〜（〜で作られる）` },
-      { id: `TB-04`, en: `However, the farmers often do not earn enough money to live comfortably.`, ja: `しかしながら、その農家の人々は快適に暮らすのに十分なお金を稼げていないことが多いです。`, gram: `不定詞の副詞的用法（形容詞修飾）：enough money to live で「暮らすのに十分なお金」。`, voc: `earn（稼ぐ）、enough（十分な）、comfortably（快適に）` }
-    ]
-  },
-  {
-    id: `U6-P2`, title: `Unit 6 Part 2 (教科書 p.80-81)`, unit: `Unit 6`,
-    sentences: [
-      { id: `TB-05`, en: `Fair trade is one way to solve this serious problem.`, ja: `フェアトレードはこの深刻な問題を解決する1つの方法です。`, gram: `不定詞の形容詞的用法：way to solve「解決する方法」。`, voc: `solve（解決する）、serious（深刻な）` },
-      { id: `TB-06`, en: `Under this system, companies pay a fair price to farmers.`, ja: `この制度のもとでは、企業は農家の人々に公正な価格を支払います。`, gram: `pay A to B（BにAを支払う）の語順。`, voc: `company（企業）、fair（公正な）、price（価格）` },
-      { id: `TB-07`, en: `This gives them a stable income and supports their community.`, ja: `このことは彼らに安定した収入を与え、彼らの地域社会を支えます。`, gram: `第4文型 give + 人 + もの、および三単現の -s（gives / supports）の並列。`, voc: `stable（安定した）、income（収入）、support（支える）、community（地域社会）` },
-      { id: `TB-08`, en: `Children can go to school instead of working on farms.`, ja: `子どもたちは農場で働く代わりに学校へ行くことができます。`, gram: `instead of + 動名詞（-ing）：「〜する代わりに」。前置詞 of の後ろは必ず動名詞。`, voc: `instead of 〜（〜の代わりに）、farm（農場）` }
-    ]
-  },
-  {
-    id: `U6-RT`, title: `Unit 6 Read & Think 1-2 (教科書 p.82-85)`, unit: `Unit 6`,
-    sentences: [
-      { id: `TB-09`, en: `What we choose to buy can make a big difference in the world.`, ja: `私たちが何を選んで買うかが、世界に大きな違いを生み出すことがあります。`, gram: `関係代名詞 what（〜すること・もの）が主語。単数扱いになります。`, voc: `choose（選ぶ）、make a difference（違いを生む・重要な役割を果たす）` },
-      { id: `TB-10`, en: `I think that sustainable choices protect both people and the environment.`, ja: `持続可能な選択は人々と環境の両方を守ると私は思います。`, gram: `both A and B（AとBの両方）、接続詞 that の導く名詞節。`, voc: `sustainable（持続可能な）、protect（守る）、environment（環境）` },
-      { id: `TB-11`, en: `In my opinion, we should check where our food comes from.`, ja: `私の意見では、私たちは食べ物がどこから来るのかを確認すべきです。`, gram: `間接疑問文：check の目的語として [where + 主語 + 動詞] の語順。`, voc: `in my opinion（私の意見では）` },
-      { id: `TB-12`, en: `Small actions by individuals can inspire others to join the movement.`, ja: `個人による小さな行動は、他の人々がその運動に参加するきっかけを与えることができます。`, gram: `inspire + 人 + to 動詞の原形：「人に〜するよう鼓舞する・きっかけを与える」。`, voc: `individual（個人）、inspire（鼓舞する）、movement（運動）` }
-    ]
-  },
-  {
-    id: `SA-23`, title: `Stage Activity 2 & 3 (教科書 p.86-89)`, unit: `Stage Activity 2 & 3`,
-    sentences: [
-      { id: `TB-13`, en: `If I could change one thing in our town, I would add more bicycle lanes.`, ja: `もし私たちの町の1つのことを変えられるなら、私はもっと自転車専用レーンを増やすでしょう。`, gram: `仮定法過去：If + 主語 + 過去形 ..., 主語 + would + 動詞の原形「もし〜なら…するのに」。`, voc: `lane（車線・レーン）、add（加える）` },
-      { id: `TB-14`, en: `I wish I had enough time to volunteer at the local library.`, ja: `地元の図書館でボランティアをする十分な時間があればなあと思います。`, gram: `I wish + 主語 + 過去形（仮定法過去）：現在の事実に反する願望。`, voc: `volunteer（ボランティアをする）、local（地元の）` },
-      { id: `TB-15`, en: `Thank you for listening to my presentation until the end.`, ja: `最後まで私のプレゼンテーションを聞いてくださりありがとうございます。`, gram: `Thank you for + 動名詞（-ing）：「〜してくれてありがとう」。`, voc: `presentation（発表）、until（〜までずっと）` }
-    ]
-  },
-  {
-    id: `LR-23`, title: `Let's Read 2 & 3 (教科書 p.90-103)`, unit: `Let's Read 2 & 3`,
-    sentences: [
-      { id: `TB-16`, en: `The story written by the young journalist touched many people's hearts.`, ja: `その若いジャーナリストによって書かれた物語は、多くの人々の心を打ちました。`, gram: `過去分詞の後置修飾：story written by ...「〜によって書かれた物語」。`, voc: `journalist（記者）、touch one's heart（心を打つ）` },
-      { id: `TB-17`, en: `She went door to door to collect signatures for clean water.`, ja: `彼女はきれいな水のための署名を集めるために一軒一軒回りました。`, gram: `不定詞の副詞的用法（目的）＋熟語 door to door。`, voc: `door to door（一軒一軒・戸別訪問で）、signature（署名）、collect（集める）` },
-      { id: `TB-18`, en: `The people who lived there were surprised to see her determination.`, ja: `そこに住んでいた人々は、彼女の決意を見て驚きました。`, gram: `関係代名詞 who（主格）＋感情の原因を表す不定詞（were surprised to see）。`, voc: `determination（決意）、surprised（驚いた）` }
-    ]
-  },
-  {
-    id: `FR-01`, title: `Further Reading (教科書 p.104-112)`, unit: `Further Reading`,
-    sentences: [
-      { id: `TB-19`, en: `Reading books in English allows us to experience cultures we have never seen.`, ja: `英語で本を読むことは、私たちに見たことのない文化を経験させてくれます。`, gram: `動名詞主語（単数扱い）＋ allow + 人 + to do ＋ 目的格関係代名詞省略。`, voc: `allow（許す・可能にする）、experience（経験する）、culture（文化）` },
-      { id: `TB-20`, en: `Do not give up even if you cannot understand a story in full at first.`, ja: `最初は物語を完全には理解できなくても、あきらめないでください。`, gram: `even if 〜「たとえ〜だとしても」、熟語 in full「完全に・十分に」。`, voc: `give up（あきらめる）、in full（完全に）、comfort（慰め・快適さ）` }
-    ]
-  }
-];
-
-// === VOCABULARY BANK ===
-const VOCAB_RAW = [
-  [`V01`,`Unit 6`,`p.78`,`basic`,`語順・語法`,`fair trade`,`フェアトレード（公正取引）`],
-  [`V02`,`Unit 6`,`p.79`,`basic`,`スペル・つづり`,`product`,`製品・生産物`],
-  [`V03`,`Unit 6`,`p.78`,`basic`,`スペル・つづり`,`farmer`,`農家・農業従事者`],
-  [`V04`,`Unit 6`,`p.80`,`basic`,`スペル・つづり`,`price`,`価格・値段`],
-  [`V05`,`Unit 6`,`p.80`,`basic`,`スペル・つづり`,`solve`,`解決する`],
-  [`V06`,`Unit 6`,`p.80`,`basic`,`スペル・つづり`,`serious`,`深刻な・まじめな`],
-  [`V07`,`Unit 6`,`p.79`,`basic`,`スペル・つづり`,`earn`,`（お金を）稼ぐ・得る`],
-  [`V08`,`Unit 6`,`p.81`,`basic`,`スペル・つづり`,`support`,`支える・応援する`],
-  [`V09`,`Unit 6`,`p.81`,`basic`,`スペル・つづり`,`income`,`収入・所得`],
-  [`V10`,`Unit 6`,`p.81`,`basic`,`スペル・つづり`,`community`,`地域社会・共同体`],
-  [`V11`,`Unit 6`,`p.82`,`basic`,`語順・語法`,`make a difference`,`違いを生む・重要な役割を果たす`],
-  [`V12`,`Unit 6`,`p.83`,`advanced`,`スペル・つづり`,`sustainable`,`持続可能な`],
-  [`V13`,`Unit 6`,`p.84`,`advanced`,`スペル・つづり`,`inspire`,`鼓舞する・きっかけを与える`],
-  [`V14`,`Unit 6`,`p.83`,`basic`,`スペル・つづり`,`environment`,`環境`],
-  [`V15`,`Unit 6`,`p.84`,`basic`,`語順・語法`,`in my opinion`,`私の意見では`],
-  [`V16`,`Unit 6`,`p.83`,`basic`,`スペル・つづり`,`protect`,`守る・保護する`],
-  [`V17`,`Unit 6`,`p.81`,`basic`,`語順・語法`,`instead of`,`〜の代わりに`],
-  [`V18`,`Let's Read 2 & 3`,`p.94`,`advanced`,`語順・語法`,`door to door`,`一軒一軒・戸別訪問で`],
-  [`V19`,`Further Reading`,`p.106`,`advanced`,`語順・語法`,`in full`,`完全に・十分に`],
-  [`V20`,`Further Reading`,`p.107`,`basic`,`スペル・つづり`,`comfort`,`慰め・快適さ`],
-  [`V21`,`Unit 6`,`p.78`,`basic`,`スペル・つづり`,`developing`,`発展途上の`],
-  [`V22`,`Unit 6`,`p.79`,`basic`,`スペル・つづり`,`enough`,`十分な`],
-  [`V23`,`Unit 6`,`p.80`,`basic`,`スペル・つづり`,`company`,`会社・企業`],
-  [`V24`,`Unit 6`,`p.81`,`basic`,`スペル・つづり`,`stable`,`安定した`],
-  [`V25`,`Unit 6`,`p.82`,`basic`,`スペル・つづり`,`choose`,`選ぶ`],
-  [`V26`,`Unit 6`,`p.84`,`advanced`,`スペル・つづり`,`individual`,`個人・個人の`],
-  [`V27`,`Unit 6`,`p.84`,`advanced`,`スペル・つづり`,`movement`,`運動・動き`],
-  [`V28`,`Stage Activity 2 & 3`,`p.86`,`basic`,`スペル・つづり`,`volunteer`,`ボランティアをする`],
-  [`V29`,`Stage Activity 2 & 3`,`p.87`,`basic`,`スペル・つづり`,`local`,`地元の`],
-  [`V30`,`Stage Activity 2 & 3`,`p.88`,`basic`,`スペル・つづり`,`presentation`,`発表・プレゼンテーション`],
-  [`V31`,`Stage Activity 2 & 3`,`p.87`,`advanced`,`語順・語法`,`if I could`,`もし私に〜できれば`],
-  [`V32`,`Stage Activity 2 & 3`,`p.88`,`basic`,`語順・語法`,`thank you for`,`〜してくれてありがとう`],
-  [`V33`,`Let's Read 2 & 3`,`p.92`,`basic`,`スペル・つづり`,`journalist`,`ジャーナリスト・記者`],
-  [`V34`,`Let's Read 2 & 3`,`p.94`,`advanced`,`スペル・つづり`,`signature`,`署名`],
-  [`V35`,`Let's Read 2 & 3`,`p.95`,`advanced`,`スペル・つづり`,`determination`,`決意・決心`],
-  [`V36`,`Let's Read 2 & 3`,`p.93`,`basic`,`スペル・つづり`,`collect`,`集める`],
-  [`V37`,`Further Reading`,`p.105`,`basic`,`スペル・つづり`,`allow`,`許す・可能にする`],
-  [`V38`,`Further Reading`,`p.105`,`basic`,`スペル・つづり`,`experience`,`経験する・経験`],
-  [`V39`,`Further Reading`,`p.106`,`basic`,`スペル・つづり`,`culture`,`文化`],
-  [`V40`,`Further Reading`,`p.107`,`basic`,`語順・語法`,`give up`,`あきらめる`],
-  [`V41`,`Unit 6`,`p.78`,`basic`,`語順・語法`,`hear of`,`〜について聞く`],
-  [`V42`,`Unit 6`,`p.79`,`basic`,`語順・語法`,`be made in`,`〜で作られる`],
-  [`V43`,`Unit 6`,`p.83`,`basic`,`語順・語法`,`both A and B`,`AとBの両方`],
-  [`V44`,`Stage Activity 2 & 3`,`p.89`,`advanced`,`語順・語法`,`until the end`,`最後までずっと`],
-  [`V45`,`Further Reading`,`p.108`,`advanced`,`語順・語法`,`even if`,`たとえ〜だとしても`]
-];
-const VOCAB_ITEMS = VOCAB_RAW.map(r => ({
-  id: r[0], unit: r[1], page: `教科書 ${r[2]}`, level: r[3], tag: r[4], en: r[5], ja: r[6], type: `VOC`
-}));
-
-// === 7 PATTERN CATEGORIES + 50 COMPOSITIONS (700 QUESTIONS) ===
-const PATTERN_CATS = [
-  `1. 関係代名詞（主格・目的格・省略・what）`,
-  `2. 分詞の後置修飾（現在分詞・過去分詞）`,
-  `3. 間接疑問文と疑問詞＋to不定詞`,
-  `4. 仮定法（If I were / I wish）`,
-  `5. 重要な文型・不定詞・動名詞（instead of / inspire+人+to）`,
-  `6. 教科書・ワーク最重要熟語と前置詞`,
-  `7. 長文読解・対話文のひっかけ対策`,
-  `8. 90点突破 英作文（50問）`
-];
-
-function buildQuestionBank() {
-  const bank = [];
-  let qNum = 1;
-  function pushQ(unit, page, level, catIdx, tag, q, ans, choices, ja, exp, isComp) {
-    const id = `Q-${String(qNum).padStart(3, `0`)}`;
-    qNum++;
-    bank.push({
-      id, unit, page, level, cat: PATTERN_CATS[catIdx], tag,
-      q, ans, choices, ja, exp, isComp: Boolean(isComp), type: isComp ? `COMP` : `PAT`
-    });
-  }
-
-  const c1Seeds = [
-    [`Unit 6`,`教科書 p.78 / ワーク p.64`,`basic`,`語順・語法`,`It is a system [ ] helps farmers in developing countries.`,`that`,[`that`,`who`,`where`,`what`],`それは発展途上国の農家を助ける仕組みです。`,`先行詞がモノ（a system）で主格なので that または which を使います。`],
-    [`Unit 6`,`教科書 p.79 / ワーク p.65`,`basic`,`語順・語法`,`Many products [ ] we buy every day are made abroad.`,`that`,[`that`,`who`,`whose`,`what`],`私たちが毎日買う多くの製品は外国で作られています。`,`目的格の関係代名詞で、先行詞は products です。`],
-    [`Unit 6`,`教科書 p.82 / ワーク p.68`,`advanced`,`語順・語法`,`[ ] we choose to buy can make a big difference.`,`What`,[`What`,`That`,`Which`,`Who`],`私たちが何を選んで買うかが大きな違いを生むことがあります。`,`先行詞を含み「〜すること・もの」を表す関係代名詞 What を使います。`],
-    [`Let's Read 2 & 3`,`教科書 p.95 / ワーク p.78`,`basic`,`時制・三単現`,`The people [ ] lived there were very kind.`,`who`,[`who`,`which`,`what`,`whom`],`そこに住んでいた人々はとても親切でした。`,`先行詞が人（The people）で主格なので who を使います。`],
-    [`Unit 6`,`ワーク p.66`,`advanced`,`時制・三単現`,`I have a friend who [ ] in Canada.`,`lives`,[`lives`,`live`,`living`,`lived`],`私にはカナダに住んでいる友人がいます。`,`先行詞 a friend が三人称単数なので動詞は lives になります。`]
-  ];
-  const c1Subjects = [`system`,`company`,`product`,`program`,`project`,`tool`,`machine`,`organization`,`service`,`plan`];
-  const c1Verbs = [`helps`,`supports`,`protects`,`inspires`,`improves`,`changes`,`connects`,`teaches`,`guides`];
-  const c1People = [`farmers`,`students`,`children`,`workers`,`people`,`families`,`teachers`,`artists`,`doctors`];
-  for (let i = 0; i < 95; i++) {
-    if (i < c1Seeds.length) {
-      const s = c1Seeds[i];
-      pushQ(s[0], s[1], s[2], 0, s[3], s[4], s[5], s[6], s[7], s[8], false);
-    } else {
-      const subj = c1Subjects[i % c1Subjects.length];
-      const verb = c1Verbs[(i * 3) % c1Verbs.length];
-      const ppl = c1People[(i * 7) % c1People.length];
-      const isAdv = i % 3 === 0;
-      if (i % 4 === 0) {
-        pushQ(`Unit 6`, `ワーク p.${64 + (i % 6)}`, isAdv ? `advanced` : `basic`, 0, `時制・三単現`,
-          `She knows a ${subj === `system` ? `teacher` : `student`} who [ ] ${ppl} every week.`,
-          verb, [verb, verb.slice(0, -1), verb.slice(0, -1) + `ing`, `to ` + verb.slice(0, -1)],
-          `彼女には毎週${ppl}を助ける知人がいます。`,
-          `先行詞が単数の人なので、関係代名詞 who の後ろの動詞に三単現の -s（${verb}）をつけます。`, false);
-      } else if (i % 4 === 1) {
-        pushQ(`Unit 6`, `教科書 p.${78 + (i % 5)}`, isAdv ? `advanced` : `basic`, 0, `語順・語法`,
-          `This is the ${subj} [ ] ${verb} local ${ppl}.`,
-          `which`, [`which`,`who`,`what`,`where`],
-          `これは地元の人々を支える仕組みです。`,
-          `先行詞がモノ（the ${subj}）で主格の関係代名詞なので which（または that）を使います。`, false);
-      } else if (i % 4 === 2) {
-        pushQ(`Let's Read 2 & 3`, `ワーク p.${76 + (i % 5)}`, `advanced`, 0, `語順・語法`,
-          `[ ] the ${ppl} need most is a stable ${subj}.`,
-          `What`, [`What`,`Which`,`That`,`Who`],
-          `その人々が最も必要としているのは安定した仕組みです。`,
-          `先行詞を含む関係代名詞 What（〜するもの・こと）が文の主語になります。`, false);
-      } else {
-        pushQ(`Unit 6`, `ワーク p.${65 + (i % 5)}`, `basic`, 0, `読解・ひっかけ`,
-          `The ${subj} [ ] we saw yesterday was very helpful.`,
-          `that`, [`that`,`who`,`what`,`whose`],
-          `私たちが昨日見た仕組みはとても役に立ちました。`,
-          `先行詞がモノ（The ${subj}）で目的格の関係代名詞なので that（または which）が入ります。`, false);
-      }
-    }
-  }
-
-  const c2Nouns = [`story`,`book`,`letter`,`picture`,`report`,`article`,`song`,`poem`,`poster`,`message`];
-  const c2Doers = [`a student`,`the journalist`,`my teacher`,`Ken`,`a famous writer`,`our team`];
-  const c2Ing = [[`running`,`走っている`],[`talking`,`話している`],[`reading`,`読んでいる`],[`working`,`働いている`],[`waiting`,`待っている`],[`smiling`,`微笑んでいる`],[`playing`,`演奏している`]];
-  for (let i = 0; i < 95; i++) {
-    const noun = c2Nouns[i % c2Nouns.length];
-    const doer = c2Doers[(i * 2) % c2Doers.length];
-    const ingPair = c2Ing[i % c2Ing.length];
-    const isAdv = i % 3 === 1;
-    if (i % 2 === 0) {
-      pushQ(`Let's Read 2 & 3`, `教科書 p.${90 + (i % 6)} / ワーク p.${72 + (i % 5)}`, isAdv ? `advanced` : `basic`, 1, `語順・語法`,
-        `The ${noun} [ ] by ${doer} moved everyone.`,
-        `written`, [`written`,`writing`,`write`,`wrote`],
-        `${doer}によって書かれた${noun}は皆を感動させました。`,
-        `「〜された」という受け身の意味で名詞を後ろから修飾するため、過去分詞 written を使います。`, false);
-    } else {
-      pushQ(`Unit 6`, `ワーク p.${68 + (i % 5)}`, isAdv ? `advanced` : `basic`, 1, `時制・三単現`,
-        `Look at the girl [ ] near the door.`,
-        ingPair[0], [ingPair[0], ingPair[0].replace(/ing$/, `ed`), `to ` + ingPair[0].replace(/ing$/, ``), ingPair[0].replace(/ing$/, ``)],
-        `ドアの近くで${ingPair[1]}女の子を見てください。`,
-        `「〜している」という能動・進行の意味で the girl を修飾するため、現在分詞（-ing）を使います。`, false);
-    }
-  }
-
-  const c3Wh = [`where`,`when`,`what`,`how`,`why`];
-  const c3Subj = [`our food`,`this coffee`,`the product`,`fair trade`,`the train`,`her idea`];
-  for (let i = 0; i < 90; i++) {
-    const wh = c3Wh[i % c3Wh.length];
-    const s = c3Subj[(i * 3) % c3Subj.length];
-    const isAdv = i % 3 === 0;
-    if (i % 3 === 0) {
-      pushQ(`Unit 6`, `教科書 p.84 / ワーク p.70`, `advanced`, 2, `語順・語法`,
-        `We should check where [ ].`,
-        `our food comes from`, [`our food comes from`,`does our food come from`,`comes our food from`,`did our food come`],
-        `私たちは食べ物がどこから来るのかを確認すべきです。`,
-        `間接疑問文の語順は「疑問詞 + 主語 + 動詞」です。does を前に出さないよう注意します。`, false);
-    } else if (i % 3 === 1) {
-      pushQ(`Stage Activity 2 & 3`, `ワーク p.${74 + (i % 4)}`, isAdv ? `advanced` : `basic`, 2, `時制・三単現`,
-        `Do you know ${wh} [ ]?`,
-        `${s} started`, [`${s} started`,`did ${s} start`,`started ${s}`,`does ${s} started`],
-        `${s}がいつ・どこで始まったか知っていますか。`,
-        `間接疑問文では平叙文と同じ「主語 + 動詞（過去形など）」の語順にします。`, false);
-    } else {
-      pushQ(`Unit 6`, `ワーク p.${71 + (i % 4)}`, `basic`, 2, `語順・語法`,
-        `I do not know ${wh === `why` ? `how` : wh} [ ] solve this problem.`,
-        `to`, [`to`,`for`,`of`,`in`],
-        `私はこの問題をどう解決すべきかわかりません。`,
-        `「疑問詞 + to + 動詞の原形」で「〜すべきか」という意味になります。`, false);
-    }
-  }
-
-  const c4Items = [
-    [`could change`,`変えられるなら`],[`had`,`持っているなら`],[`knew`,`知っているなら`],[`lived`,`住んでいるなら`],[`spoke`,`話せるなら`],[`were`,`〜であるなら`]
-  ];
-  const c4Goals = [`add more bicycle lanes`,`help more farmers`,`volunteer every week`,`join the fair trade club`,`travel around the world`,`write a story in English`];
-  for (let i = 0; i < 90; i++) {
-    const pair = c4Items[i % c4Items.length];
-    const goal = c4Goals[(i * 5) % c4Goals.length];
-    if (i % 2 === 0) {
-      pushQ(`Stage Activity 2 & 3`, `教科書 p.86 / ワーク p.75`, i % 4 === 0 ? `advanced` : `basic`, 3, `時制・三単現`,
-        `If I [ ] one thing in our town, I would ${goal}.`,
-        pair[0], [pair[0], `can change`, `am`, `will have`],
-        `もし町のことを${pair[1]}、私は${goal}だろう。`,
-        `仮定法過去では If 節の動詞を過去形（be動詞は原則 were）にし、主節を would + 原形にします。`, false);
-    } else {
-      pushQ(`Stage Activity 2 & 3`, `教科書 p.87 / ワーク p.76`, `advanced`, 3, `時制・三単現`,
-        `I wish I [ ] enough time to ${goal}.`,
-        `had`, [`had`,`have`,`will have`,`having`],
-        `${goal}ための十分な時間があればなあと思います。`,
-        `現在の事実に反する願望を表す I wish の後ろは過去形（had / could / were）を使います。`, false);
-    }
-  }
-
-  for (let i = 0; i < 95; i++) {
-    const mod = i % 5;
-    if (mod === 0) {
-      pushQ(`Unit 6`, `教科書 p.81 / ワーク p.67`, `basic`, 4, `語順・語法`,
-        `Children can go to school instead of [ ] on farms.`,
-        `working`, [`working`,`work`,`to work`,`worked`],
-        `子どもたちは農場で働く代わりに学校へ行くことができます。`,
-        `instead of の of は前置詞なので、後ろの動詞は必ず動名詞（-ing）にします。`, false);
-    } else if (mod === 1) {
-      pushQ(`Unit 6`, `教科書 p.84 / ワーク p.69`, `advanced`, 4, `語順・語法`,
-        `Small actions can inspire others [ ] the movement.`,
-        `to join`, [`to join`,`join`,`joining`,`joined`],
-        `小さな行動は他の人々がその運動に参加するきっかけを与えます。`,
-        `inspire + 人 + to + 動詞の原形 で「人に〜するよう促す・鼓舞する」を表します。`, false);
-    } else if (mod === 2) {
-      pushQ(`Further Reading`, `教科書 p.105 / ワーク p.82`, `basic`, 4, `語順・語法`,
-        `Reading books allows us [ ] new cultures.`,
-        `to experience`, [`to experience`,`experience`,`experiencing`,`experienced`],
-        `本を読むことで私たちは新しい文化を経験することができます。`,
-        `allow + 人 + to + 動詞の原形 で「人が〜することを可能にする」という意味です。`, false);
-    } else if (mod === 3) {
-      pushQ(`Unit 6`, `教科書 p.79 / ワーク p.65`, `basic`, 4, `語順・語法`,
-        `Farmers do not earn enough money [ ] comfortably.`,
-        `to live`, [`to live`,`living`,`live`,`lived`],
-        `農家の人々は快適に暮らすのに十分なお金を稼げていません。`,
-        `enough + 名詞 + to + 原形 で「〜するのに十分な…」を表す不定詞の用法です。`, false);
-    } else {
-      pushQ(`Stage Activity 2 & 3`, `教科書 p.88 / ワーク p.75`, `basic`, 4, `語順・語法`,
-        `Thank you for [ ] to my presentation today.`,
-        `listening`, [`listening`,`listen`,`to listen`,`listened`],
-        `今日は私の発表を聞いてくれてありがとうございます。`,
-        `for は前置詞なので、後ろは動名詞 listening になります。`, false);
-    }
-  }
-
-  const c6Idioms = [
-    [`Unit 6`,`教科書 p.78`,`basic`,`Have you ever heard [ ] fair trade?`,`of`,[`of`,`to`,`at`,`with`],`あなたは今までにフェアトレードについて聞いたことがありますか。`,`hear of 〜 で「〜の存在や話を聞く」という重要熟語です。`],
-    [`Unit 6`,`教科書 p.80`,`basic`,`Companies pay a fair price [ ] farmers.`,`to`,[`to`,`for`,`with`,`at`],`企業は農家に公正な価格を支払います。`,`pay + 物 + to + 人 の前置詞は to を使います。`],
-    [`Unit 6`,`教科書 p.82`,`basic`,`What we buy can make a [ ].`,`difference`,[`difference`,`different`,`differ`,`difficulty`],`私たちが買うものが違いを生むことがあります。`,`make a difference で「違いを生む・大きな影響を与える」という頻出熟語です。`],
-    [`Unit 6`,`教科書 p.84`,`basic`,`[ ] my opinion, we should support local shops.`,`In`,[`In`,`On`,`At`,`To`],`私の意見では、私たちは地元のお店を応援すべきです。`,`「私の意見では」は前置詞 In を使って In my opinion と言います。`],
-    [`Let's Read 2 & 3`,`教科書 p.94`,`advanced`,`She went door [ ] door to collect signatures.`,`to`,[`to`,`by`,`for`,`on`],`彼女は署名を集めるために一軒一軒回りました。`,`door to door で「一軒一軒・戸別訪問で」という熟語です。`],
-    [`Further Reading`,`教科書 p.106`,`advanced`,`It is hard to understand a long story [ ] full at first.`,`in`,[`in`,`at`,`on`,`by`],`最初は長い物語を完全に理解するのは難しいです。`,`in full で「完全に・全文を省略せずに」という重要表現です。`],
-    [`Unit 6`,`教科書 p.83`,`basic`,`Sustainable choices protect [ ] people and the environment.`,`both`,[`both`,`either`,`all`,`each`],`持続可能な選択は人々と環境の両方を守ります。`,`both A and B で「AとBの両方」を表します。`]
-  ];
-  for (let i = 0; i < 95; i++) {
-    const s = c6Idioms[i % c6Idioms.length];
-    pushQ(s[0], `${s[1]} / ワーク p.${64 + (i % 18)}`, s[2], 5, `読解・ひっかけ`, s[3], s[4], s[5], s[6], s[7], false);
-  }
-
-  const c7Traps = [
-    [`Unit 6`,`ワーク p.66`,`advanced`,`読解・ひっかけ`,`次の文の下線部が誤っている箇所を正しく直しなさい：Many products is made in developing countries.`,`are`,[`are`,`was`,`be`,`been`],`多くの製品が発展途上国で作られています。`,`主語が Many products（複数）なので be動詞は is ではなく are にします。`],
-    [`Unit 6`,`ワーク p.68`,`advanced`,`時制・三単現`,`適切な形を選びなさい：What we choose to buy [ ] a big difference.`,`makes`,[`makes`,`make`,`making`,`are making`],`私たちが何を選んで買うかが大きな違いを生みます。`,`関係代名詞 what が導く名詞節が主語のときは単数扱いなので makes になります。`],
-    [`Stage Activity 2 & 3`,`ワーク p.76`,`advanced`,`時制・三単現`,`誤りを含まない自然な仮定法の文を選びなさい。`,`If I were you, I would buy fair trade products.`,[`If I were you, I would buy fair trade products.`,`If I am you, I will buy fair trade products.`,`If I was you, I buy fair trade products.`,`If I were you, I will bought fair trade products.`],`もし私があなたなら、フェアトレード製品を買うでしょう。`,`仮定法過去は「If + 過去形(were), 主語 + would + 原形」の対応が絶対条件です。`],
-    [`Let's Read 2 & 3`,`教科書 p.95 / ワーク p.79`,`advanced`,`読解・ひっかけ`,`語順・前置詞に注意して完成させなさい：The story written [ ] the young journalist touched us.`,`by`,[`by`,`for`,`of`,`with`],`その若い記者によって書かれた物語は私たちを感動させました。`,`受動の意味を持つ過去分詞修飾で動作主を表す前置詞は by です。`],
-    [`Further Reading`,`ワーク p.83`,`advanced`,`時制・三単現`,`主語と動詞の一致に注意して選びなさい：Reading books in English [ ] us to learn cultures.`,`allows`,[`allows`,`allow`,`allowing`,`are allowing`],`英語で本を読むことは私たちに文化を学ぶことを可能にします。`,`動名詞句（Reading books in English）が主語のときは三人称単数扱いなので allows になります。`]
-  ];
-  for (let i = 0; i < 90; i++) {
-    const s = c7Traps[i % c7Traps.length];
-    pushQ(s[0], s[1], s[2], 6, s[3], s[4], s[5], s[6], s[7], s[8], false);
-  }
-
-  const c8Comps = [
-    [`Unit 6`,`p.78`,`basic`,`語順・語法`,`あなたは今までにフェアトレードについて聞いたことがありますか。`,`Have you ever heard of fair trade?`],
-    [`Unit 6`,`p.79`,`basic`,`語順・語法`,`それは発展途上国の農家を助ける仕組みです。`,`It is a system that helps farmers in developing countries.`],
-    [`Unit 6`,`p.80`,`basic`,`語順・語法`,`フェアトレードはこの深刻な問題を解決する1つの方法です。`,`Fair trade is one way to solve this serious problem.`],
-    [`Unit 6`,`p.80`,`basic`,`語順・語法`,`企業は農家の人々に公正な価格を支払います。`,`Companies pay a fair price to farmers.`],
-    [`Unit 6`,`p.81`,`basic`,`スペル・つづり`,`このことは彼らに安定した収入を与え、地域社会を支えます。`,`This gives them a stable income and supports their community.`],
-    [`Unit 6`,`p.81`,`basic`,`語順・語法`,`子どもたちは働く代わりに学校へ行くことができます。`,`Children can go to school instead of working.`],
-    [`Unit 6`,`p.82`,`advanced`,`時制・三単現`,`私たちが何を買うかが世界に大きな違いを生むことがあります。`,`What we buy can make a big difference in the world.`],
-    [`Unit 6`,`p.83`,`advanced`,`語順・語法`,`持続可能な選択は人々と環境の両方を守ります。`,`Sustainable choices protect both people and the environment.`],
-    [`Unit 6`,`p.84`,`advanced`,`語順・語法`,`私の意見では、私たちは食べ物がどこから来るか確認すべきです。`,`In my opinion, we should check where our food comes from.`],
-    [`Unit 6`,`p.84`,`advanced`,`語順・語法`,`小さな行動は他の人々が参加するきっかけを与えることができます。`,`Small actions can inspire others to join.`],
-    [`Stage Activity 2 & 3`,`p.86`,`advanced`,`時制・三単現`,`もし町の1つのことを変えられるなら、私は自転車レーンを増やします。`,`If I could change one thing in our town, I would add bicycle lanes.`],
-    [`Stage Activity 2 & 3`,`p.87`,`advanced`,`時制・三単現`,`もし私があなたなら、その製品を選びます。`,`If I were you, I would choose that product.`],
-    [`Stage Activity 2 & 3`,`p.87`,`advanced`,`時制・三単現`,`ボランティアをする十分な時間があればなあと思います。`,`I wish I had enough time to volunteer.`],
-    [`Stage Activity 2 & 3`,`p.88`,`basic`,`語順・語法`,`私の発表を聞いてくれてありがとうございます。`,`Thank you for listening to my presentation.`],
-    [`Let's Read 2 & 3`,`p.92`,`advanced`,`語順・語法`,`若い記者によって書かれた物語は多くの人の心を打ちました。`,`The story written by the young journalist touched many people's hearts.`],
-    [`Let's Read 2 & 3`,`p.94`,`advanced`,`語順・語法`,`彼女は署名を集めるために一軒一軒回りました。`,`She went door to door to collect signatures.`],
-    [`Let's Read 2 & 3`,`p.95`,`basic`,`時制・三単現`,`そこに住んでいた人々は彼女の決意を見て驚きました。`,`The people who lived there were surprised to see her determination.`],
-    [`Further Reading`,`p.105`,`advanced`,`時制・三単現`,`英語で本を読むことは私たちに新しい文化を経験させてくれます。`,`Reading books in English allows us to experience new cultures.`],
-    [`Further Reading`,`p.106`,`advanced`,`語順・語法`,`最初は物語を完全に理解できなくても、あきらめないでください。`,`Do not give up even if you cannot understand a story in full at first.`],
-    [`Further Reading`,`p.107`,`basic`,`スペル・つづり`,`その本は私に多くの慰めと勇気を与えてくれました。`,`The book gave me a lot of comfort and courage.`]
-  ];
-  for (let i = 0; i < 50; i++) {
-    const s = c8Comps[i % c8Comps.length];
-    const suffixNote = i >= c8Comps.length ? `（応用バリエーション ${Math.floor(i / c8Comps.length) + 1}）` : ``;
-    const altChoices = [
-      s[5],
-      s[5].replace(/\.$/, ``).split(` `).slice().reverse().slice(0, 4).join(` `) + ` ...`,
-      s[5].replace(/\b(is|are|can|would)\b/, `does`),
-      s[5].replace(/\b(to|of|in|for)\b/, `at`)
-    ];
-    pushQ(s[0], `教科書 ${s[1]} / 英作文対策`, s[2], 7, s[3],
-      `次の日本文を英語に直しなさい：${s[4]}${suffixNote}`,
-      s[5], altChoices, s[4], `模範解答：${s[5]}（語順・前置詞・三単現を確認しましょう）`, true);
-  }
-  return bank;
-}
-const PATTERN_QUESTIONS = buildQuestionBank();
-
-// === LISTENING SETS ===
-const LISTENING_SETS = [
-  {
-    id: `LIS-01`, title: `Listening 1: フェアトレードのチョコを選ぼう (Unit 6 p.78-81)`, unit: `Unit 6`,
-    scriptEn: `A: Hi, Maya. Why did you buy that chocolate? It is a little expensive.\nB: Yes, but it has a fair trade mark. Farmers in developing countries often do not earn enough money. When we buy fair trade products, companies pay a fair price to them. Then their children can go to school instead of working on farms.`,
-    scriptJa: `A: やあ、マヤ。どうしてそのチョコレートを買ったの。少し高いよね。\nB: うん、でもフェアトレードのマークがついているの。発展途上国の農家の人々は十分なお金を稼げていないことが多いのよ。私たちがフェアトレード製品を買うと、企業は彼らに公正な価格を支払うの。すると、子どもたちは農場で働く代わりに学校へ行けるようになるのよ。`,
-    questionEn: `Why did Maya buy the chocolate?`,
-    questionJa: `なぜマヤはそのチョコレートを買いましたか。`,
-    choices: [
-      { en: `Because it helps farmers and their children through fair trade.`, ja: `フェアトレードを通じて農家と子どもたちを助けるから。` },
-      { en: `Because it is the cheapest chocolate in the store.`, ja: `店で一番安いチョコレートだから。` },
-      { en: `Because she works on a chocolate farm.`, ja: `彼女がカカオ農場で働いているから。` },
-      { en: `Because her teacher told her to buy it.`, ja: `先生に買うように言われたから。` }
-    ],
-    ansIndex: 0
-  },
-  {
-    id: `LIS-02`, title: `Listening 2: もし町を変えられるなら (Stage Activity 2 p.86-88)`, unit: `Stage Activity 2 & 3`,
-    scriptEn: `Hello everyone. Today I want to talk about our town. If I could change one thing here, I would add more parks for children and older people. In my opinion, we need safe places where people can relax and talk together. Thank you for listening to my presentation.`,
-    scriptJa: `みなさんこんにちは。今日は私たちの町について話したいと思います。もしここの1つのことを変えられるなら、私は子どもや高齢者のための公園をもっと増やすでしょう。私の意見では、人々がリラックスして一緒に話せる安全な場所が必要です。発表を聞いてくださりありがとうございました。`,
-    questionEn: `What would the speaker do if the speaker could change one thing in the town?`,
-    questionJa: `もし町の1つのことを変えられるなら、話し手は何をすると言っていますか。`,
-    choices: [
-      { en: `Add more parks for children and older people.`, ja: `子どもや高齢者のための公園をもっと増やす。` },
-      { en: `Build a new shopping mall near the station.`, ja: `駅の近くに新しいショッピングモールを建てる。` },
-      { en: `Close the local library on weekends.`, ja: `週末に地元の図書館を閉める。` },
-      { en: `Move to a bigger city next year.`, ja: `来年もっと大きな都市へ引っ越す。` }
-    ],
-    ansIndex: 0
-  },
-  {
-    id: `LIS-03`, title: `Listening 3: 若い記者の行動 (Let's Read 2 & 3 p.92-95)`, unit: `Let's Read 2 & 3`,
-    scriptEn: `A: Did you read the article written by a high school student?\nB: Yes! She went door to door to collect signatures for clean water in her community. Many people were inspired by her determination and joined the movement.`,
-    scriptJa: `A: 高校生によって書かれた記事を読んだ？\nB: うん！彼女は地域社会できれいな水を得るための署名を集めるために一軒一軒回ったんだよね。多くの人が彼女の決意に動かされてその運動に参加したんだよ。`,
-    questionEn: `Why did the high school student go door to door?`,
-    questionJa: `なぜその高校生は一軒一軒回りましたか。`,
-    choices: [
-      { en: `To collect signatures for clean water.`, ja: `きれいな水のための署名を集めるため。` },
-      { en: `To sell fair trade coffee.`, ja: `フェアトレードのコーヒーを売るため。` },
-      { en: `To ask for directions to the station.`, ja: `駅への道を尋ねるため。` },
-      { en: `To find a lost dog in the neighborhood.`, ja: `近所で迷子の犬を探すため。` }
-    ],
-    ansIndex: 0
-  }
-];
-
-// === APP STATE ===
-let appState = {
-  gasUrl: DEFAULT_GAS_URL,
-  formUrl: DEFAULT_FORM_URL,
-  voiceGender: `female`,
-  speechRate: 1.0,
-  levelFilter: `all`,
-  weakMap: {},
-  masteredIds: [],
-  mistakeTags: { '時制・三単現': 0, '語順・語法': 0, 'スペル・つづり': 0, '読解・ひっかけ': 0 },
-  dailyLogs: [],
-  importedRecordKeys: [],
-  printHistory: {}
-};
-
-// Runtime UI state
-let currentTab = `home`;
-let tbExpandedTrans = {};
-let vocabSession = { list: [], idx: 0, dir: `ja2en`, mode: `choice`, lastResult: null };
-let patternSession = { list: [], idx: 0, offset: 0, mode: `choice`, lastResult: null };
-let weakSession = { list: [], idx: 0, mode: `choice`, lastResult: null };
-let lisState = { idx: 0, showScript: false, showJa: false, showQJa: false, chosen: null };
-let carState = { subMode: `listen`, playing: false, idx: 0, timer: null, showAnswer: false };
-let calView = { year: new Date().getFullYear(), month: new Date().getMonth(), selectedDate: todayIso() };
-let ansShowAll = false;
-let trapCardIdx = 0;
-let mockExamSession = null;
-
-// === PERSISTENCE (localStorage) ===
-function getEmptyState(keepUrls) {
-  return {
-    gasUrl: keepUrls ? (appState.gasUrl || DEFAULT_GAS_URL) : DEFAULT_GAS_URL,
-    formUrl: keepUrls ? (appState.formUrl || DEFAULT_FORM_URL) : DEFAULT_FORM_URL,
-    voiceGender: `female`,
-    speechRate: 1.0,
-    levelFilter: `all`,
-    weakMap: {},
-    masteredIds: [],
-    mistakeTags: { '時制・三単現': 0, '語順・語法': 0, 'スペル・つづり': 0, '読解・ひっかけ': 0 },
-    dailyLogs: [],
-    importedRecordKeys: [],
-    printHistory: {}
-  };
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const saved = JSON.parse(raw);
-      if (saved && typeof saved === `object`) {
-        appState = Object.assign(getEmptyState(false), saved);
-        if (!appState.formUrl) appState.formUrl = DEFAULT_FORM_URL;
-        return;
-      }
-    }
-  } catch (e) {}
-  appState = getEmptyState(false);
-}
-
-function saveState() {
-  updateTopBadges();
-  updateFormLinkHref();
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-  } catch (e) {}
-}
-
-function updateFormLinkHref() {
-  const link = document.getElementById(`btn-open-form`);
-  if (link) link.href = appState.formUrl || DEFAULT_FORM_URL;
-}
-
-function showToast(msg, type) {
-  const el = document.getElementById(`global-toast`);
-  if (!el) return;
-  el.textContent = msg;
-  el.className = `inline-msg` + (type === `err` ? ` err` : type === `ok` ? ` ok` : ``);
-  setTimeout(() => { el.classList.add(`hidden`); }, 4200);
-}
-
-// === LOOKUP & NORMALIZATION HELPERS ===
-function normalizeQuestionId(rawId) {
-  const s = String(rawId || ``).trim();
-  const slashMatch = s.match(/\/\s*([A-Za-z0-9-]+)\s*$/);
-  if (slashMatch) return slashMatch[1].trim();
-  const codeMatch = s.match(/\b([A-Za-z]+-?\d+(?:-\d+)?)\b/);
-  return codeMatch ? codeMatch[1].trim() : s;
-}
-
-function normalizeGasDate(rawDate) {
-  const s = String(rawDate || ``).trim();
-  if (!s) return todayIso();
-  const isoMatch = s.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
-  if (isoMatch) {
-    return `${isoMatch[1]}-${String(isoMatch[2]).padStart(2, `0`)}-${String(isoMatch[3]).padStart(2, `0`)}`;
-  }
-  const parsed = new Date(s);
-  if (!isNaN(parsed.getTime())) {
-    const y = parsed.getFullYear();
-    const m = String(parsed.getMonth() + 1).padStart(2, `0`);
-    const d = String(parsed.getDate()).padStart(2, `0`);
-    return `${y}-${m}-${d}`;
-  }
-  return todayIso();
-}
-
-function getQuestionById(id) {
-  const clean = normalizeQuestionId(id);
-  return VOCAB_ITEMS.find(x => x.id === clean) || PATTERN_QUESTIONS.find(x => x.id === clean) || null;
-}
-
-function getAllItems() {
-  return [...VOCAB_ITEMS, ...PATTERN_QUESTIONS];
-}
-
-function filterByLevel(list) {
-  if (appState.levelFilter === `all`) return list;
-  return list.filter(x => x.level === appState.levelFilter);
-}
-
-// === SPEECH SYNTHESIS ===
-let isSpeaking = false;
-function stopAllSpeech() {
-  if (`speechSynthesis` in window) {
-    window.speechSynthesis.cancel();
-  }
-  isSpeaking = false;
-  if (carState.timer) {
-    clearTimeout(carState.timer);
-    carState.timer = null;
-  }
-  carState.playing = false;
-}
-
-function pickBestVoice(langPrefix, gender) {
-  if (!(`speechSynthesis` in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  const matching = voices.filter(v => (v.lang || ``).toLowerCase().startsWith(langPrefix.toLowerCase()));
-  if (!matching.length) return null;
-  const preferredEnFemale = [`samantha`, `ava`, `allison`, `karen`, `serena`, `victoria`, `google us english`, `jenny`, `aria`, `natural`];
-  const preferredEnMale = [`alex`, `daniel`, `tom`, `aaron`, `arthur`, `oliver`, `guy`, `ryan`, `google uk english male`];
-  const preferredJa = [`kyoko`, `o-ren`, `otoya`, `hattori`, `google 日本語`, `nanami`, `keita`];
-  const targets = langPrefix.startsWith(`ja`) ? preferredJa : (gender === `male` ? preferredEnMale : preferredEnFemale);
-  for (const kw of targets) {
-    const found = matching.find(v => v.name.toLowerCase().includes(kw));
-    if (found) return found;
-  }
-  return matching.find(v => v.localService) || matching[0];
-}
-
-function speakText(text, lang, onEnd) {
-  if (!(`speechSynthesis` in window)) {
-    if (onEnd) onEnd();
-    return;
-  }
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang || `en-US`;
-  u.rate = lang && lang.startsWith(`ja`) ? 1.0 : appState.speechRate;
-  const v = pickBestVoice(lang && lang.startsWith(`ja`) ? `ja` : `en`, appState.voiceGender);
-  if (v) u.voice = v;
-  isSpeaking = true;
-  u.onend = () => {
-    isSpeaking = false;
-    if (onEnd) onEnd();
-  };
-  u.onerror = () => {
-    isSpeaking = false;
-    if (onEnd) onEnd();
-  };
-  window.speechSynthesis.speak(u);
-}
-
-function setVoiceGender(g) {
-  appState.voiceGender = g;
-  document.getElementById(`voice-female`)?.classList.toggle(`active`, g === `female`);
-  document.getElementById(`voice-male`)?.classList.toggle(`active`, g === `male`);
-  saveState();
-}
-
-function setSpeechRate(r) {
-  appState.speechRate = r;
-  [[`rate-10`, 1.0], [`rate-08`, 0.8], [`rate-06`, 0.6]].forEach(([id, val]) => {
-    document.getElementById(id)?.classList.toggle(`active`, r === val);
-  });
-  saveState();
-}
-
-function setLevelFilter(lvl) {
-  appState.levelFilter = lvl;
-  [[`lvl-all`, `all`], [`lvl-basic`, `basic`], [`lvl-adv`, `advanced`]].forEach(([id, val]) => {
-    document.getElementById(id)?.classList.toggle(`active`, lvl === val);
-  });
-  saveState();
-  startVocabSession(false);
-  startPatternSession(false);
-}
-
-function handleResetAll(btn) {
-  if (btn.dataset.armed !== `true`) {
-    btn.dataset.armed = `true`;
-    btn.classList.add(`armed`);
-    btn.textContent = `もう一度押してリセット確定`;
-    setTimeout(() => {
-      if (btn.dataset.armed === `true`) {
-        btn.dataset.armed = `false`;
-        btn.classList.remove(`armed`);
-        btn.textContent = `データリセット`;
-      }
-    }, 4500);
-    return;
-  }
-  btn.dataset.armed = `false`;
-  btn.classList.remove(`armed`);
-  btn.textContent = `データリセット`;
-  appState = getEmptyState(true);
-  saveState();
-  renderAllViews();
-  showToast(`学習履歴・採点ログをすべて空にリセットしました（URL設定は保持されています）。`, `ok`);
-}
-
-// === NORMALIZATION & FUZZY GRADING ===
-function normalizeEnglish(str) {
-  let s = String(str || ``).trim().toLowerCase();
-  s = s.replace(/[’‘`]/g, `'`).replace(/[“”]/g, `"`).replace(/[.,!?;:]+$/g, ``).replace(/[.,!?;:]/g, ` `);
-  const contractions = [
-    [/\bi'm\b/g, `i am`], [/\byou're\b/g, `you are`], [/\bwe're\b/g, `we are`], [/\bthey're\b/g, `they are`],
-    [/\bhe's\b/g, `he is`], [/\bshe's\b/g, `she is`], [/\bit's\b/g, `it is`], [/\bthat's\b/g, `that is`],
-    [/\bdon't\b/g, `do not`], [/\bdoesn't\b/g, `does not`], [/\bdidn't\b/g, `did not`],
-    [/\bcan't\b/g, `cannot`], [/\bwon't\b/g, `will not`], [/\bwouldn't\b/g, `would not`],
-    [/\bi'd\b/g, `i would`], [/\bi'll\b/g, `i will`], [/\bi've\b/g, `i have`],
-    [/\bisn't\b/g, `is not`], [/\baren't\b/g, `are not`], [/\bwasn't\b/g, `was not`], [/\bweren't\b/g, `were not`]
-  ];
-  for (const [re, rep] of contractions) s = s.replace(re, rep);
-  const numMap = { '0':`zero`,'1':`one`,'2':`two`,'3':`three`,'4':`four`,'5':`five`,'6':`six`,'7':`seven`,'8':`eight`,'9':`nine`,'10':`ten` };
-  s = s.split(/\s+/).map(tok => numMap[tok] || tok).join(` `);
-  return s.replace(/\s+/g, ` `).trim();
-}
-
-function checkAnswerMatch(userAns, correctAns, isEn) {
-  if (!isEn) {
-    return String(userAns || ``).trim() === String(correctAns || ``).trim();
-  }
-  return normalizeEnglish(userAns) === normalizeEnglish(correctAns);
-}
-
-// === RECORDING ANSWERS & WEAK LIST ===
-function applyLogToState(targetState, logObj) {
-  if (targetState.importedRecordKeys.includes(logObj.id)) return false;
-  targetState.importedRecordKeys.push(logObj.id);
-  targetState.dailyLogs.push(logObj);
-  for (const item of logObj.items) {
-    const cleanId = normalizeQuestionId(item.qid);
-    item.qid = cleanId;
-    const qObj = getQuestionById(cleanId);
-    const tag = item.tag || (qObj ? qObj.tag : `語順・語法`);
-    if (item.ok) {
-      if (!targetState.masteredIds.includes(cleanId)) targetState.masteredIds.push(cleanId);
-      if (targetState.weakMap[cleanId]) {
-        targetState.weakMap[cleanId].streak += 1;
-        if (targetState.weakMap[cleanId].streak >= 2) {
-          delete targetState.weakMap[cleanId];
-        }
-      }
-    } else {
-      targetState.weakMap[cleanId] = {
-        streak: 0,
-        mistakes: (targetState.weakMap[cleanId] ? targetState.weakMap[cleanId].mistakes : 0) + 1,
-        tag
-      };
-      if (targetState.mistakeTags[tag] !== undefined) {
-        targetState.mistakeTags[tag] += 1;
-      }
-    }
-  }
-  return true;
-}
-
-function recordSiteAnswer(qObj, userAns, ok, modeLabel) {
-  const useDate = todayIso();
-  const tag = qObj.tag || `語順・語法`;
-  const itemEntry = {
-    qid: qObj.id,
-    ok,
-    userAns: String(userAns || `（未入力）`),
-    correctAns: qObj.ans || qObj.en,
-    tag: ok ? `` : tag,
-    reason: ok ? `正解です。` : (qObj.exp || `正解は「${qObj.ans || qObj.en}」です。`)
-  };
-  let daySiteLog = appState.dailyLogs.find(l => l.date === useDate && l.source === `サイト直接演習`);
-  if (!daySiteLog) {
-    daySiteLog = {
-      id: `SITE-${useDate}`,
-      date: useDate,
-      time: new Date().toTimeString().slice(0, 8),
-      title: `サイト内オンライン演習（${modeLabel}）`,
-      source: `サイト直接演習`,
-      summaryText: `サイト上で直接解答した問題の記録です。間違えた問題は苦手リストへ自動登録されます。`,
-      items: []
-    };
-    appState.dailyLogs.push(daySiteLog);
-  }
-  daySiteLog.items.push(itemEntry);
-  if (ok) {
-    if (!appState.masteredIds.includes(qObj.id)) appState.masteredIds.push(qObj.id);
-    if (appState.weakMap[qObj.id]) {
-      appState.weakMap[qObj.id].streak += 1;
-      if (appState.weakMap[qObj.id].streak >= 2) {
-        delete appState.weakMap[qObj.id];
-      }
-    }
-  } else {
-    appState.weakMap[qObj.id] = {
-      streak: 0,
-      mistakes: (appState.weakMap[qObj.id] ? appState.weakMap[qObj.id].mistakes : 0) + 1,
-      tag
-    };
-    if (appState.mistakeTags[tag] !== undefined) {
-      appState.mistakeTags[tag] += 1;
-    }
-  }
-  saveState();
-}
-
-function manualOverrideCorrect(sessionType, qid) {
-  const qObj = getQuestionById(qid);
-  if (!qObj) return;
-  if (appState.weakMap[qid]) delete appState.weakMap[qid];
-  if (!appState.masteredIds.includes(qid)) appState.masteredIds.push(qid);
-  for (let i = appState.dailyLogs.length - 1; i >= 0; i--) {
-    const log = appState.dailyLogs[i];
-    if (log.source === `サイト直接演習`) {
-      const it = log.items.slice().reverse().find(x => x.qid === qid && !x.ok);
-      if (it) {
-        it.ok = true;
-        it.reason = `音声認識の誤変換として手動で正解に修正済み`;
-        if (it.tag && appState.mistakeTags[it.tag] > 0) appState.mistakeTags[it.tag] -= 1;
-        break;
-      }
-    }
-  }
-  saveState();
-  showToast(`「${qid}」を音声認識の誤変換として正解に修正しました。`, `ok`);
-  if (sessionType === `vocab`) {
-    vocabSession.lastResult = { ok: true, userAns: vocabSession.lastResult?.userAns || ``, qid, overridden: true };
-    renderVocabStage();
-  } else if (sessionType === `pattern`) {
-    patternSession.lastResult = { ok: true, userAns: patternSession.lastResult?.userAns || ``, qid, overridden: true };
-    renderPatternStage();
-  } else if (sessionType === `weak`) {
-    weakSession.lastResult = { ok: true, userAns: weakSession.lastResult?.userAns || ``, qid, overridden: true };
-    renderWeakTab();
-  }
-}
-
-function updateTopBadges() {
-  const weakCount = Object.keys(appState.weakMap).length;
-  const totalCount = getAllItems().length;
-  const masteredCount = appState.masteredIds.length;
-  const pct = totalCount ? Math.min(100, Math.round((masteredCount / totalCount) * 100)) : 0;
-  const wEl = document.getElementById(`badge-weak-count`);
-  const pEl = document.getElementById(`badge-progress-rate`);
-  if (wEl) wEl.textContent = `苦手: ${weakCount}問`;
-  if (pEl) pEl.textContent = `達成率: ${pct}%`;
-}
-
-// === TAB NAVIGATION ===
-function switchTab(tabId) {
-  currentTab = tabId;
-  document.querySelectorAll(`.nav-tab`).forEach(b => {
-    b.classList.toggle(`active`, b.dataset.tab === tabId);
-  });
-  document.querySelectorAll(`.tab-panel`).forEach(p => {
-    p.classList.toggle(`active`, p.id === `tab-${tabId}`);
-  });
-  if (tabId === `home`) renderHome();
-  else if (tabId === `textbook`) renderTextbook();
-  else if (tabId === `vocab`) renderVocabStage();
-  else if (tabId === `pattern`) renderPatternStage();
-  else if (tabId === `weak`) renderWeakTab();
-  else if (tabId === `listening`) renderListening();
-  else if (tabId === `carmode`) renderCarMode();
-  else if (tabId === `calendar`) renderCalendarTab();
-  else if (tabId === `analytics`) renderAnalyticsTab();
-  else if (tabId === `answers`) renderAnswersTab();
-}
-
-// === TAB 1: HOME ===
-function getDaysUntilExam() {
-  const now = new Date();
-  const exam = new Date(EXAM_DATE_STR + `T00:00:00`);
-  const diff = Math.ceil((exam - now) / (1000 * 60 * 60 * 24));
-  return Math.max(1, diff);
-}
-
-function renderHome() {
-  const days = getDaysUntilExam();
-  const dEl = document.getElementById(`home-days-left`);
-  if (dEl) dEl.textContent = `学年末テスト（2027/02/18）まであと ${days}日`;
-  const roadmapEl = document.getElementById(`home-roadmap`);
-  if (roadmapEl) {
-    const phases = [
-      { title: `第1期：基礎固め期（〜12月末）`, desc: `Unit 6〜Further Reading の重要単語・熟語と教科書基本文を完全に定着させる時期です。スペルミスゼロを目指します。`, action: `switchTab('vocab')`, btn: `単語・熟語へ` },
-      { title: `第2期：標準定着期（1月）`, desc: `関係代名詞・分詞・仮定法・間接疑問文のパターン演習で「語順と時制・三単現」の取りこぼしをなくします。`, action: `switchTab('pattern')`, btn: `パターン演習へ` },
-      { title: `第3期：90点突破総仕上げ期（2月〜直前）`, desc: `苦手復習の完全卒業と、90点突破応用問題・英作文・直前予想テストで実戦力を仕上げます。`, action: `switchTab('analytics')`, btn: `予想テストへ` }
-    ];
-    roadmapEl.innerHTML = phases.map(p => `
-      <div class="kpi-tile">
-        <div class="subhead">${p.title}</div>
-        <p class="muted-text" style="margin:0;">${p.desc}</p>
-        <button type="button" class="btn btn-sm" style="margin-top:auto;" onclick="${p.action}">${p.btn}</button>
-      </div>`).join(``);
-  }
-  const recEl = document.getElementById(`home-recommendations`);
-  if (recEl) {
-    const weakCount = Object.keys(appState.weakMap).length;
-    const totalLeft = Math.max(0, getAllItems().length - appState.masteredIds.length);
-    const dailyPace = Math.max(10, Math.ceil(totalLeft / days));
-    recEl.innerHTML = `
-      <div class="kpi-tile">
-        <span class="field-label">1. 最優先：苦手問題の卒業</span>
-        <div class="kpi-val">${weakCount}問</div>
-        <p class="sage-caption">連続2回正解でリストから卒業します</p>
-        <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('weak')">苦手復習を始める</button>
-      </div>
-      <div class="kpi-tile">
-        <span class="field-label">2. 今日の推奨ペース</span>
-        <div class="kpi-val">${dailyPace}問 / 日</div>
-        <p class="sage-caption">未習得 ${totalLeft}問 ÷ 残り ${days}日</p>
-        <button type="button" class="btn btn-sm" onclick="switchTab('pattern')">パターン20問を解く</button>
-      </div>
-      <div class="kpi-tile">
-        <span class="field-label">3. 本日の採点確認</span>
-        <div class="kpi-val">${appState.dailyLogs.length}件</div>
-        <p class="sage-caption">プリント採点とサイト演習を統合確認</p>
-        <button type="button" class="btn btn-sm" onclick="switchTab('calendar')">学習カレンダーを見る</button>
-      </div>`;
-  }
-}
-
-// === TAB 2: TEXTBOOK ===
-function initTextbookSelect() {
-  const sel = document.getElementById(`tb-unit-select`);
-  if (!sel) return;
-  sel.innerHTML = TEXTBOOK_UNITS.map(u => `<option value="${u.id}">${u.title}</option>`).join(``);
-}
-
-function renderTextbook() {
-  const sel = document.getElementById(`tb-unit-select`);
-  const box = document.getElementById(`tb-sentences`);
-  if (!sel || !box) return;
-  const uObj = TEXTBOOK_UNITS.find(u => u.id === sel.value) || TEXTBOOK_UNITS[0];
-  box.innerHTML = uObj.sentences.map((s, idx) => {
-    const st = tbExpandedTrans[s.id] || { ja: false, gram: false, voc: false };
-    return `
-      <div class="sentence-card">
-        <div class="sentence-meta">
-          <span class="id-tag">${s.id}</span>
-          <span class="source-tag">${uObj.title} 文${idx + 1}</span>
-        </div>
-        <div class="en-text">${s.en}</div>
-        <div class="seg-group">
-          <button type="button" class="btn btn-sm" onclick="speakText('${s.en.replace(/'/g, `\\'`)}', 'en-US')">音声再生</button>
-          <button type="button" class="btn btn-sm" onclick="toggleTbField('${s.id}','ja')">和訳開閉</button>
-          <button type="button" class="btn btn-sm" onclick="toggleTbField('${s.id}','gram')">文法解説</button>
-          <button type="button" class="btn btn-sm" onclick="toggleTbField('${s.id}','voc')">単語・熟語</button>
-        </div>
-        ${st.ja ? `<div class="drawer-box"><strong>和訳：</strong>${s.ja}</div>` : ``}
-        ${st.gram ? `<div class="drawer-box"><strong>文法解説：</strong>${s.gram}</div>` : ``}
-        ${st.voc ? `<div class="drawer-box"><strong>単語・熟語：</strong>${s.voc}</div>` : ``}
-      </div>`;
-  }).join(``);
-}
-
-function toggleTbField(sid, key) {
-  if (!tbExpandedTrans[sid]) tbExpandedTrans[sid] = { ja: false, gram: false, voc: false };
-  tbExpandedTrans[sid][key] = !tbExpandedTrans[sid][key];
-  renderTextbook();
-}
-
-function toggleAllTextbookTrans(open) {
-  const sel = document.getElementById(`tb-unit-select`);
-  if (!sel) return;
-  const uObj = TEXTBOOK_UNITS.find(u => u.id === sel.value) || TEXTBOOK_UNITS[0];
-  uObj.sentences.forEach(s => {
-    if (!tbExpandedTrans[s.id]) tbExpandedTrans[s.id] = { ja: false, gram: false, voc: false };
-    tbExpandedTrans[s.id].ja = open;
-  });
-  renderTextbook();
-}
-
-function speakTextbookUnit() {
-  const sel = document.getElementById(`tb-unit-select`);
-  if (!sel) return;
-  const uObj = TEXTBOOK_UNITS.find(u => u.id === sel.value) || TEXTBOOK_UNITS[0];
-  speakText(uObj.sentences.map(s => s.en).join(` `), `en-US`);
-}
-
-function printTextbookPDF() {
-  const sel = document.getElementById(`tb-unit-select`);
-  if (!sel) return;
-  const uObj = TEXTBOOK_UNITS.find(u => u.id === sel.value) || TEXTBOOK_UNITS[0];
-  const code = `NH3-TB-${uObj.id}`;
-  const lines = uObj.sentences.map((s, i) => ({
-    id: s.id,
-    q: `${i + 1}. ${s.en}\n   [和訳] ${s.ja}`,
-    source: uObj.title,
-    blankLine: false
-  }));
-  exportA4Pdf(code, `本文全訳プリント：${uObj.title}`, lines, true);
-}
-
-// === SHARED QUIZ RENDERER ===
-function buildChoicesForVocab(item, dir) {
-  const pool = VOCAB_ITEMS.filter(v => v.id !== item.id);
-  const distractors = [];
-  let guard = 0;
-  while (distractors.length < 3 && guard < 100) {
-    guard++;
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    const val = dir === `ja2en` ? pick.en : pick.ja;
-    if (val !== (dir === `ja2en` ? item.en : item.ja) && !distractors.includes(val)) {
-      distractors.push(val);
-    }
-  }
-  const ans = dir === `ja2en` ? item.en : item.ja;
-  const arr = [ans, ...distractors];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
-
-function renderQuizCardHTML(sessionKey, item, idx, total, mode, dir, lastResult) {
-  const isVocabItem = item.type === `VOC`;
-  const effectiveDir = sessionKey === `vocab` ? dir : `ja2en`;
-  const promptText = isVocabItem
-    ? (effectiveDir === `ja2en` ? `次の日本語を英語にしなさい：${item.ja}` : `次の英語の意味を答えなさい：${item.en}`)
-    : (item.q || ``);
-  const ansText = isVocabItem ? (effectiveDir === `ja2en` ? item.en : item.ja) : (item.ans || ``);
-  const isEnAns = isVocabItem ? (effectiveDir === `ja2en`) : true;
-  const choices = isVocabItem ? buildChoicesForVocab(item, effectiveDir) : (item.choices || [ansText]);
-  const speakPrompt = isVocabItem ? (item.en || ``) : (item.isComp ? (item.ans || ``) : (item.q || ``).replace(/\[\s*\]/g, `blank`));
-  const safeSpeakAttr = speakPrompt.replace(/\\/g, `\\\\`).replace(/'/g, `\\'`).replace(/"/g, `&quot;`);
-
-  let inputArea = ``;
-  if (mode === `choice`) {
-    inputArea = `<div class="choice-grid">` + choices.map((c, ci) => {
-      let cls = `choice-btn`;
-      if (lastResult && lastResult.qid === item.id) {
-        if (c === ansText) cls += ` correct`;
-        else if (c === lastResult.userAns) cls += ` wrong`;
-      }
-      const safeChoiceAttr = String(c).replace(/\\/g, `\\\\`).replace(/'/g, `\\'`).replace(/"/g, `&quot;`);
-      return `<button type="button" class="${cls}" onclick="submitQuizAnswer('${sessionKey}', '${item.id}', '${safeChoiceAttr}')">${ci + 1}. ${c}</button>`;
-    }).join(``) + `</div>`;
-  } else if (mode === `typing` || mode === `voice`) {
-    const isVoice = mode === `voice`;
-    inputArea = `
-      <div style="display:grid;gap:var(--space-sm);">
-        ${isVoice ? `<div class="inline-msg">英語キーボードのマイクで音声入力できます（タップで読み上げ自動停止）</div>` : ``}
-        <label class="field-label" for="${sessionKey}-text-in">${isVoice ? `音声入力欄（lang="en"）` : `解答入力欄`}</label>
-        <input type="text" id="${sessionKey}-text-in" ${isVoice || isEnAns ? `lang="en" autocapitalize="none" autocorrect="off" spellcheck="false"` : ``}
-          class="input-ctrl ${isVoice ? `voice-input-big` : ``}"
-          placeholder="${isVoice ? `マイクで英語を話してください` : `ここに入力してください`}"
-          onfocus="stopAllSpeech()" ontouchstart="stopAllSpeech()">
-        <div class="seg-group">
-          <button type="button" class="btn btn-primary" onclick="submitQuizInput('${sessionKey}', '${item.id}')">解答を判定する</button>
-          <button type="button" class="btn" onclick="clearQuizInput('${sessionKey}-text-in')">クリア</button>
-        </div>
-      </div>`;
-  }
-
-  let feedbackHTML = ``;
-  if (lastResult && lastResult.qid === item.id) {
-    feedbackHTML = `
-      <div class="compare-box">
-        <div class="badge ${lastResult.ok ? `badge-ok` : `badge-err`}">${lastResult.ok ? `〇 正解` : `× 不正解（ミスタグ：${item.tag}）`}</div>
-        <div class="compare-row"><span class="field-label">あなたの解答</span><div class="en-text">${lastResult.userAns || `（未入力）`}</div></div>
-        <div class="compare-row"><span class="field-label">模範解答</span><div class="en-text"><strong>${ansText}</strong></div></div>
-        <div class="muted-text">${item.ja || ``} ${item.exp ? `／ ${item.exp}` : ``}</div>
-        <div class="seg-group">
-          ${!lastResult.ok && isEnAns ? `<button type="button" class="btn btn-sm" onclick="manualOverrideCorrect('${sessionKey}', '${item.id}')">音声認識の誤変換なので正解にする（手動修正）</button>` : ``}
-          <button type="button" class="btn btn-primary btn-sm" onclick="advanceQuiz('${sessionKey}')">次の問題へ</button>
-        </div>
-      </div>`;
-  }
-
-  return `
-    <div class="sentence-card">
-      <div class="sentence-meta">
-        <div class="seg-group">
-          <span class="id-tag">${item.id}</span>
-          <span class="badge">${idx + 1} / ${total}</span>
-          <span class="badge">${item.level === `advanced` ? `90点突破（応用）` : `教科書・ワーク準拠`}</span>
-        </div>
-        <span class="source-tag">出典：${item.unit}（${item.page}）</span>
-      </div>
-      <div class="en-text" style="font-size:1.12rem;font-weight:500;">${promptText}</div>
-      <div class="seg-group">
-        <button type="button" class="btn btn-sm" onclick="speakText('${safeSpeakAttr}', 'en-US')">英文を読み上げ</button>
-        ${lastResult && lastResult.qid === item.id ? `` : `<button type="button" class="btn btn-sm" onclick="advanceQuiz('${sessionKey}')">スキップ</button>`}
-      </div>
-      ${inputArea}
-      ${feedbackHTML}
-    </div>`;
-}
-
-function clearQuizInput(id) {
-  const el = document.getElementById(id);
-  if (el) { el.value = ``; el.focus(); }
-}
-
-function submitQuizInput(sessionKey, qid) {
-  const el = document.getElementById(`${sessionKey}-text-in`);
-  const val = el ? el.value : ``;
-  submitQuizAnswer(sessionKey, qid, val);
-}
-
-function submitQuizAnswer(sessionKey, qid, userAns) {
-  const item = getQuestionById(qid);
-  if (!item) return;
-  const isVocabItem = item.type === `VOC`;
-  const dir = sessionKey === `vocab` ? vocabSession.dir : `ja2en`;
-  const ansText = isVocabItem ? (dir === `ja2en` ? item.en : item.ja) : (item.ans || ``);
-  const isEn = isVocabItem ? (dir === `ja2en`) : true;
-  const ok = checkAnswerMatch(userAns, ansText, isEn);
-  const modeLabel = sessionKey === `vocab` ? `単語・熟語` : sessionKey === `weak` ? `苦手復習` : `パターン演習`;
-  recordSiteAnswer(item, userAns, ok, modeLabel);
-  if (sessionKey === `vocab`) {
-    vocabSession.lastResult = { ok, userAns, qid };
-    renderVocabStage();
-  } else if (sessionKey === `pattern`) {
-    patternSession.lastResult = { ok, userAns, qid };
-    renderPatternStage();
-  } else if (sessionKey === `weak`) {
-    weakSession.lastResult = { ok, userAns, qid };
-    renderWeakTab();
-  }
-}
-
-function advanceQuiz(sessionKey) {
-  if (sessionKey === `vocab`) {
-    vocabSession.idx = (vocabSession.idx + 1) % Math.max(1, vocabSession.list.length);
-    vocabSession.lastResult = null;
-    renderVocabStage();
-  } else if (sessionKey === `pattern`) {
-    patternSession.idx = (patternSession.idx + 1) % Math.max(1, patternSession.list.length);
-    patternSession.lastResult = null;
-    renderPatternStage();
-  } else if (sessionKey === `weak`) {
-    weakSession.lastResult = null;
-    rebuildWeakSessionList(true);
-    renderWeakTab();
-  }
-}
-
-// === TAB 3: VOCABULARY ===
-function setVocabDir(d) {
-  vocabSession.dir = d;
-  document.getElementById(`voc-dir-en`)?.classList.toggle(`active`, d === `ja2en`);
-  document.getElementById(`voc-dir-ja`)?.classList.toggle(`active`, d === `en2ja`);
-  vocabSession.lastResult = null;
-  renderVocabStage();
-}
-
-function setVocabMode(m) {
-  vocabSession.mode = m;
-  [`choice`,`typing`,`voice`,`print`].forEach(k => {
-    const id = `voc-mode-${k === `typing` ? `type` : k}`;
-    document.getElementById(id)?.classList.toggle(`active`, k === m);
-  });
-  renderVocabStage();
-}
-
-function startVocabSession(shuffle) {
-  const unitSel = document.getElementById(`voc-unit-filter`)?.value || `ALL`;
-  let list = filterByLevel(VOCAB_ITEMS);
-  if (unitSel !== `ALL`) list = list.filter(x => x.unit === unitSel);
-  if (!list.length) list = VOCAB_ITEMS.slice();
-  if (shuffle) list = list.slice().sort(() => Math.random() - 0.5);
-  vocabSession.list = list;
-  vocabSession.idx = 0;
-  vocabSession.lastResult = null;
-  renderVocabStage();
-}
-
-function renderVocabStage() {
-  const stage = document.getElementById(`voc-stage`);
-  if (!stage) return;
-  if (!vocabSession.list.length) startVocabSession(false);
-  if (vocabSession.mode === `print`) {
-    stage.innerHTML = `
-      <div class="panel panel-muted">
-        <p style="margin:0;">単語・熟語20問をA4 PDF（問題文と手書き解答欄のみ）として出力できます。</p>
-        <button type="button" class="btn btn-primary" onclick="printVocab20PDF()">この範囲の単語・熟語20問をA4 PDF出力</button>
-      </div>`;
-    return;
-  }
-  const item = vocabSession.list[vocabSession.idx] || vocabSession.list[0];
-  stage.innerHTML = renderQuizCardHTML(`vocab`, item, vocabSession.idx, vocabSession.list.length, vocabSession.mode, vocabSession.dir, vocabSession.lastResult);
-}
-
-function printVocab20PDF() {
-  const batch = vocabSession.list.slice(0, 20);
-  const items = [];
-  for (let i = 0; i < 20; i++) {
-    const v = batch[i % batch.length];
-    const prompt = vocabSession.dir === `ja2en` ? `${v.ja}（${v.unit} ${v.page}）` : `${v.en}（${v.unit} ${v.page}）`;
-    items.push({ id: v.id, q: prompt, blankLine: true });
-  }
-  const code = `NH3-VOC-${String(Date.now()).slice(-4)}`;
-  exportA4Pdf(code, `単語・熟語テスト（20問）`, items, true);
-}
-
-// === TAB 4: PATTERN DRILL ===
-function initPatternCatSelect() {
-  const sel = document.getElementById(`pat-cat-select`);
-  if (!sel) return;
-  sel.innerHTML = `<option value="ALL">全7分野＋英作文（全700問）</option>` +
-    PATTERN_CATS.map(c => `<option value="${c}">${c}</option>`).join(``);
-}
-
-function setPatternMode(m) {
-  patternSession.mode = m;
-  [`choice`,`typing`,`voice`,`print`].forEach(k => {
-    const id = `pat-mode-${k === `typing` ? `type` : k}`;
-    document.getElementById(id)?.classList.toggle(`active`, k === m);
-  });
-  renderPatternStage();
-}
-
-function startPatternSession(random20) {
-  const cat = document.getElementById(`pat-cat-select`)?.value || `ALL`;
-  let pool = filterByLevel(PATTERN_QUESTIONS);
-  if (cat !== `ALL`) pool = pool.filter(x => x.cat === cat);
-  if (!pool.length) pool = PATTERN_QUESTIONS.slice();
-  if (random20) {
-    pool = pool.slice().sort(() => Math.random() - 0.5).slice(0, 20);
-    patternSession.offset = 0;
-  } else {
-    patternSession.offset = 0;
-    pool = pool.slice(0, 20);
-  }
-  patternSession.list = pool;
-  patternSession.idx = 0;
-  patternSession.lastResult = null;
-  renderPatternStage();
-}
-
-function nextPatternBatch() {
-  const cat = document.getElementById(`pat-cat-select`)?.value || `ALL`;
-  let pool = filterByLevel(PATTERN_QUESTIONS);
-  if (cat !== `ALL`) pool = pool.filter(x => x.cat === cat);
-  if (!pool.length) pool = PATTERN_QUESTIONS.slice();
-  patternSession.offset = (patternSession.offset + 20) % pool.length;
-  patternSession.list = pool.slice(patternSession.offset, patternSession.offset + 20);
-  if (patternSession.list.length < 20) {
-    patternSession.list = patternSession.list.concat(pool.slice(0, 20 - patternSession.list.length));
-  }
-  patternSession.idx = 0;
-  patternSession.lastResult = null;
-  renderPatternStage();
-}
-
-function renderPatternStage() {
-  const stage = document.getElementById(`pat-stage`);
-  if (!stage) return;
-  if (!patternSession.list.length) startPatternSession(false);
-  if (patternSession.mode === `print`) {
-    stage.innerHTML = `
-      <div class="panel panel-muted">
-        <p style="margin:0;">現在の20問セットをA4 PDF（固有ID付き・模範解答なし）として直接ダウンロードします。</p>
-        <button type="button" class="btn btn-primary" onclick="printPattern20PDF()">この20問をA4 PDF出力</button>
-      </div>`;
-    return;
-  }
-  const item = patternSession.list[patternSession.idx] || patternSession.list[0];
-  stage.innerHTML = renderQuizCardHTML(`pattern`, item, patternSession.idx, patternSession.list.length, patternSession.mode, `ja2en`, patternSession.lastResult);
-}
-
-function printPattern20PDF() {
-  const batch = patternSession.list.slice(0, 20);
-  const items = [];
-  for (let i = 0; i < 20; i++) {
-    const q = batch[i % batch.length];
-    items.push({ id: q.id, q: `${q.q}（${q.unit} ${q.page}）`, blankLine: true });
-  }
-  const code = `NH3-PAT-${String(Date.now()).slice(-4)}`;
-  exportA4Pdf(code, `パターン演習（20問）`, items, true);
-}
-
-// === TAB 5: WEAK REVIEW ===
-function setWeakMode(m) {
-  weakSession.mode = m;
-  [`choice`,`typing`,`voice`,`print`].forEach(k => {
-    const id = `weak-mode-${k === `typing` ? `type` : k}`;
-    document.getElementById(id)?.classList.toggle(`active`, k === m);
-  });
-  renderWeakTab();
-}
-
-function rebuildWeakSessionList(advanceIndex) {
-  const tagFilter = document.getElementById(`weak-tag-filter`)?.value || `ALL`;
-  const ids = Object.keys(appState.weakMap).filter(id => {
-    if (tagFilter === `ALL`) return true;
-    return appState.weakMap[id].tag === tagFilter;
-  });
-  weakSession.list = ids.map(id => getQuestionById(id)).filter(Boolean);
-  if (advanceIndex && weakSession.list.length) {
-    weakSession.idx = (weakSession.idx + 1) % weakSession.list.length;
-  } else {
-    weakSession.idx = 0;
-  }
-}
-
-function renderWeakTab() {
-  const stage = document.getElementById(`weak-stage`);
-  if (!stage) return;
-  rebuildWeakSessionList(false);
-  if (!weakSession.list.length) {
-    stage.innerHTML = `<div class="panel panel-muted"><p style="margin:0;">現在この条件の苦手問題はありません。とても順調です。</p></div>`;
-    return;
-  }
-  if (weakSession.mode === `print`) {
-    stage.innerHTML = `
-      <div class="panel panel-muted">
-        <p style="margin:0;">現在の苦手問題（${weakSession.list.length}問）から20問分をA4 PDF出力します。</p>
-        <button type="button" class="btn btn-primary" onclick="printWeakPDF()">苦手問題20問をA4 PDF出力</button>
-      </div>`;
-    return;
-  }
-  const item = weakSession.list[weakSession.idx % weakSession.list.length];
-  const info = appState.weakMap[item.id] || { streak: 0, mistakes: 1, tag: item.tag };
-  const card = renderQuizCardHTML(
-    `weak`,
-    item.type === `VOC` ? Object.assign({}, item, { q: `次の日本語を英語にしなさい：${item.ja}`, ans: item.en, choices: buildChoicesForVocab(item, `ja2en`) }) : item,
-    weakSession.idx % weakSession.list.length,
-    weakSession.list.length,
-    weakSession.mode,
-    `ja2en`,
-    weakSession.lastResult
-  );
-  stage.innerHTML = `
-    <div class="inline-msg">卒業条件：連続2回正解（現在の連続正解：${info.streak} / 2回・ミスタグ：${info.tag}）</div>
-    ${card}`;
-}
-
-function printWeakPDF() {
-  const weakIds = Object.keys(appState.weakMap);
-  const pool = weakIds.length ? weakIds.map(getQuestionById).filter(Boolean) : VOCAB_ITEMS.slice(0, 20);
-  const items = [];
-  for (let i = 0; i < 20; i++) {
-    const q = pool[i % pool.length];
-    const prompt = q.type === `VOC` ? `英訳：${q.ja}` : q.q;
-    items.push({ id: q.id, q: `${prompt}（${q.unit}）`, blankLine: true });
-  }
-  const code = `NH3-WEK-${String(Date.now()).slice(-4)}`;
-  exportA4Pdf(code, `苦手克服プリント（20問）`, items, true);
-}
-
-// === TAB 6: LISTENING ===
-function initListeningSelect() {
-  const sel = document.getElementById(`lis-select`);
-  if (!sel) return;
-  sel.innerHTML = LISTENING_SETS.map((l, i) => `<option value="${i}">${l.title}</option>`).join(``);
-}
-
-function renderListening() {
-  const sel = document.getElementById(`lis-select`);
-  const stage = document.getElementById(`lis-stage`);
-  if (!sel || !stage) return;
-  const idx = parseInt(sel.value || `0`, 10);
-  if (idx !== lisState.idx) {
-    lisState = { idx, showScript: false, showJa: false, showQJa: false, chosen: null };
-  }
-  const L = LISTENING_SETS[idx] || LISTENING_SETS[0];
-  stage.innerHTML = `
-    <div class="sentence-card">
-      <div class="sentence-meta">
-        <span class="id-tag">${L.id}</span>
-        <span class="source-tag">${L.unit}</span>
-      </div>
-      <div class="seg-group">
-        <button type="button" class="btn btn-primary" onclick="speakText('${L.scriptEn.replace(/\n/g, ` `).replace(/'/g, `\\'`)}', 'en-US')">英文音声を再生</button>
-        <button type="button" class="btn" onclick="lisState.showScript=!lisState.showScript;renderListening()">${lisState.showScript ? `スクリプトを隠す` : `スクリプトを表示`}</button>
-        <button type="button" class="btn" onclick="lisState.showJa=!lisState.showJa;renderListening()">${lisState.showJa ? `和訳を隠す` : `和訳を表示`}</button>
-      </div>
-      ${lisState.showScript ? `<div class="drawer-box en-text" style="white-space:pre-line;">${L.scriptEn}</div>` : `<div class="muted-text">まずは音声だけを聞いて設問に答えてみましょう。</div>`}
-      ${lisState.showJa ? `<div class="drawer-box" style="white-space:pre-line;">${L.scriptJa}</div>` : ``}
-      <div style="border-top:var(--hairline);padding-top:var(--space-sm);display:grid;gap:var(--space-sm);">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-xs);">
-          <strong class="en-text">Q. ${L.questionEn}</strong>
-          <button type="button" class="btn btn-sm" onclick="lisState.showQJa=!lisState.showQJa;renderListening()">設問・選択肢の和訳切替</button>
-        </div>
-        ${lisState.showQJa ? `<div class="muted-text">${L.questionJa}</div>` : ``}
-        <div class="choice-grid">
-          ${L.choices.map((c, ci) => {
-            let cls = `choice-btn`;
-            if (lisState.chosen !== null) {
-              if (ci === L.ansIndex) cls += ` correct`;
-              else if (ci === lisState.chosen) cls += ` wrong`;
-            }
-            return `<button type="button" class="${cls}" onclick="answerListening(${ci})"><div>${ci + 1}. ${c.en}</div>${lisState.showQJa ? `<div class="muted-text" style="font-size:0.82rem;">${c.ja}</div>` : ``}</button>`;
-          }).join(``)}
-        </div>
-        ${lisState.chosen !== null ? `<div class="inline-msg ${lisState.chosen === L.ansIndex ? `ok` : `err`}">${lisState.chosen === L.ansIndex ? `正解です。音声の内容を正確に聞き取れています。` : `惜しいです。スクリプトと和訳を開いて確認しましょう。`}</div>` : ``}
-      </div>
-    </div>`;
-}
-
-function answerListening(ci) {
-  lisState.chosen = ci;
-  renderListening();
-}
-
-// === TAB 7: CAR MODE ===
-function setCarSubMode(m) {
-  stopAllSpeech();
-  carState.subMode = m;
-  carState.showAnswer = false;
-  document.getElementById(`car-mode-listen`)?.classList.toggle(`active`, m === `listen`);
-  document.getElementById(`car-mode-compose`)?.classList.toggle(`active`, m === `compose`);
-  renderCarMode();
-}
-
-function getCarDeck() {
-  const flat = [];
-  TEXTBOOK_UNITS.forEach(u => u.sentences.forEach(s => flat.push({ id: s.id, en: s.en, ja: s.ja, unit: u.unit })));
-  return flat;
-}
-
-function renderCarMode() {
-  const stage = document.getElementById(`car-stage`);
-  if (!stage) return;
-  const deck = getCarDeck();
-  const item = deck[carState.idx % deck.length];
-  stage.innerHTML = `
-    <div class="panel panel-muted" style="text-align:center;">
-      <div class="badge badge-primary" style="justify-self:center;">${carState.idx % deck.length + 1} / ${deck.length}（${item.unit}）</div>
-      <div style="font-size:1.25rem;font-weight:600;">${carState.subMode === `compose` ? item.ja : item.en}</div>
-      <div class="muted-text">${carState.subMode === `compose` ? (carState.showAnswer ? item.en : `耳で聞いて頭の中で英語を組み立ててください`) : item.ja}</div>
-      <div class="grid-2">
-        <button type="button" class="btn btn-primary car-btn" onclick="toggleCarAutoPlay()">${carState.playing ? `自動再生を一時停止` : `連続自動再生スタート`}</button>
-        <button type="button" class="btn car-btn" onclick="stopAllSpeech();renderCarMode()">音声完全停止</button>
-        <button type="button" class="btn car-btn" onclick="carPrev()">前の文へ</button>
-        <button type="button" class="btn car-btn" onclick="carNext()">次の文へ</button>
-      </div>
-    </div>`;
-}
-
-function carPrev() {
-  const deck = getCarDeck();
-  carState.idx = (carState.idx - 1 + deck.length) % deck.length;
-  carState.showAnswer = false;
-  renderCarMode();
-  if (carState.playing) playCarCurrent();
-}
-
-function carNext() {
-  const deck = getCarDeck();
-  carState.idx = (carState.idx + 1) % deck.length;
-  carState.showAnswer = false;
-  renderCarMode();
-  if (carState.playing) playCarCurrent();
-}
-
-function toggleCarAutoPlay() {
-  if (carState.playing) {
-    stopAllSpeech();
-    renderCarMode();
-    return;
-  }
-  carState.playing = true;
-  renderCarMode();
-  playCarCurrent();
-}
-
-function playCarCurrent() {
-  if (!carState.playing) return;
-  const deck = getCarDeck();
-  const item = deck[carState.idx % deck.length];
-  if (carState.subMode === `listen`) {
-    speakText(item.en, `en-US`, () => {
-      if (!carState.playing) return;
-      carState.timer = setTimeout(() => {
-        speakText(item.ja, `ja-JP`, () => {
-          if (!carState.playing) return;
-          carState.timer = setTimeout(() => {
-            carState.idx = (carState.idx + 1) % deck.length;
-            renderCarMode();
-            playCarCurrent();
-          }, 900);
-        });
-      }, 600);
-    });
-  } else {
-    carState.showAnswer = false;
-    renderCarMode();
-    speakText(item.ja, `ja-JP`, () => {
-      if (!carState.playing) return;
-      carState.timer = setTimeout(() => {
-        carState.showAnswer = true;
-        renderCarMode();
-        speakText(item.en, `en-US`, () => {
-          if (!carState.playing) return;
-          carState.timer = setTimeout(() => {
-            carState.idx = (carState.idx + 1) % deck.length;
-            playCarCurrent();
-          }, 1200);
-        });
-      }, 2800);
-    });
-  }
-}
-
-// === TAB 8: LEARNING CALENDAR & GAS INTEGRATION ===
-async function fetchGasScoring(manualTrigger) {
-  const box = document.getElementById(`cal-gas-status`);
-  const url = (appState.gasUrl || ``).trim();
-  if (!url) {
-    if (box && manualTrigger) {
-      box.className = `inline-msg err`;
-      box.textContent = `GASウェブアプリURLが未設定です。「解答一覧」タブ下部の「親用・連携設定パネル」から /exec で終わるURLを保存してください。`;
-    }
-    return;
-  }
-  if (box && manualTrigger) {
-    box.className = `inline-msg`;
-    box.textContent = `GASから最新の採点結果を取得しています…`;
-  }
-  try {
-    const res = await fetch(url, { method: `GET`, redirect: `follow` });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const added = integrateGasJson(data);
-    saveState();
-    renderCalendarTab();
-    if (box) {
-      box.className = `inline-msg ok`;
-      box.textContent = added > 0
-        ? `新しく ${added}件の採点結果を取得し、苦手リストとミスタグへ反映しました。`
-        : `最新の採点結果を確認しました（新規追加なし／すべて反映済みです）。`;
-    }
-  } catch (err) {
-    if (box && manualTrigger) {
-      box.className = `inline-msg err`;
-      box.textContent = `採点結果の取得に失敗しました（${err.message}）。GASのURLが /exec で終わっているか確認してください。`;
-    }
-  }
-}
-
-function integrateGasJson(data) {
-  if (!data) return 0;
-  let count = 0;
-  const summaries = Array.isArray(data.summaries) ? data.summaries : [];
-  const details = Array.isArray(data.details) ? data.details : [];
-
-  // summaries がある場合はそれを基準に紐づけ
-  const usedDetailIdx = new Set();
-  for (const s of summaries) {
-    const rawTs = String(s.timestamp || s.date || ``);
-    const setLabel = String(s.setLabel || s.title || `手書きプリント採点`);
-    const recId = `GAS-${rawTs}-${setLabel}`;
-    const dateStr = normalizeGasDate(rawTs);
-    const related = [];
-    details.forEach((d, idx) => {
-      if (String(d.timestamp || ``) === rawTs && String(d.setLabel || ``) === setLabel) {
-        usedDetailIdx.add(idx);
-        related.push(d);
-      }
-    });
-    const items = related.map(d => ({
-      qid: normalizeQuestionId(d.qId || d.qid || `V01`),
-      ok: d.ok === true || d.result === `〇`,
-      userAns: String(d.userAns || ``),
-      correctAns: String(d.correctAns || ``),
-      tag: String(d.mistakeTag || d.tag || ``),
-      reason: String(d.reason || ``)
-    }));
-    const praise = String(s.praise || ``);
-    const advice = String(s.advice || s.summaryText || ``);
-    const combinedSummary = [praise, advice].filter(Boolean).join(` `) || `採点結果を取り込みました。`;
-    const logObj = {
-      id: recId,
-      date: dateStr,
-      time: rawTs,
-      title: setLabel,
-      source: `プリント採点`,
-      summaryText: combinedSummary,
-      items
-    };
-    if (applyLogToState(appState, logObj)) count++;
-  }
-
-  // summaries が空（旧ログ等）で details だけある場合も自動グループ化して取り込む
-  const orphanGroups = {};
-  details.forEach((d, idx) => {
-    if (usedDetailIdx.has(idx)) return;
-    const rawTs = String(d.timestamp || ``);
-    const setLabel = String(d.setLabel || `手書きプリント採点`);
-    const key = `${rawTs}|||${setLabel}`;
-    if (!orphanGroups[key]) orphanGroups[key] = { rawTs, setLabel, list: [] };
-    orphanGroups[key].list.push(d);
-  });
-  Object.values(orphanGroups).forEach(g => {
-    const recId = `GAS-${g.rawTs}-${g.setLabel}`;
-    const dateStr = normalizeGasDate(g.rawTs);
-    const items = g.list.map(d => ({
-      qid: normalizeQuestionId(d.qId || d.qid || `V01`),
-      ok: d.ok === true || d.result === `〇`,
-      userAns: String(d.userAns || ``),
-      correctAns: String(d.correctAns || ``),
-      tag: String(d.mistakeTag || d.tag || ``),
-      reason: String(d.reason || ``)
-    }));
-    const logObj = {
-      id: recId,
-      date: dateStr,
-      time: g.rawTs,
-      title: g.setLabel,
-      source: `プリント採点`,
-      summaryText: `採点明細から自動集計した記録です。`,
-      items
-    };
-    if (applyLogToState(appState, logObj)) count++;
-  });
-
-  return count;
-}
-
-function renderCalendarTab() {
-  renderCalendarGrid();
-  renderCalendarDayDetail();
-}
-
-function shiftCalendarMonth(delta) {
-  calView.month += delta;
-  if (calView.month < 0) { calView.month = 11; calView.year -= 1; }
-  if (calView.month > 11) { calView.month = 0; calView.year += 1; }
-  renderCalendarGrid();
-}
-
-function jumpCalendarToday() {
-  const now = new Date();
-  calView.year = now.getFullYear();
-  calView.month = now.getMonth();
-  calView.selectedDate = todayIso();
-  renderCalendarTab();
-}
-
-function selectCalendarDate(iso) {
-  calView.selectedDate = iso;
-  renderCalendarTab();
-}
-
-function getDayStatsMap() {
-  const map = {};
-  for (const log of appState.dailyLogs) {
-    if (!map[log.date]) map[log.date] = { total: 0, correct: 0, logs: [] };
-    map[log.date].logs.push(log);
-    for (const it of log.items) {
-      map[log.date].total += 1;
-      if (it.ok) map[log.date].correct += 1;
-    }
-  }
-  return map;
-}
-
-function renderCalendarGrid() {
-  const titleEl = document.getElementById(`cal-month-title`);
-  const gridEl = document.getElementById(`cal-grid`);
-  if (!titleEl || !gridEl) return;
-  titleEl.textContent = `${calView.year}年${calView.month + 1}月`;
-  const dayStats = getDayStatsMap();
-  const todayStr = todayIso();
-  const headers = [`日`,`月`,`火`,`水`,`木`,`金`,`土`].map(d => `<div class="cal-head">${d}</div>`).join(``);
-  const firstDow = new Date(calView.year, calView.month, 1).getDay();
-  const lastDay = new Date(calView.year, calView.month + 1, 0).getDate();
-  let cells = ``;
-  for (let i = 0; i < firstDow; i++) cells += `<div class="cal-cell empty"></div>`;
-  for (let d = 1; d <= lastDay; d++) {
-    const iso = `${calView.year}-${String(calView.month + 1).padStart(2, `0`)}-${String(d).padStart(2, `0`)}`;
-    const st = dayStats[iso];
-    const cls = [`cal-cell`];
-    if (iso === calView.selectedDate) cls.push(`selected`);
-    if (iso === todayStr) cls.push(`today`);
-    const badge = st && st.total ? `<div class="cal-stat">${st.total}問 / ${Math.round((st.correct / st.total) * 100)}%</div>` : ``;
-    cells += `<button type="button" class="${cls.join(` `)}" onclick="selectCalendarDate('${iso}')"><span class="cal-day-num">${d}</span>${badge}</button>`;
-  }
-  gridEl.innerHTML = headers + cells;
-}
-
-function renderCalendarDayDetail() {
-  const dateLbl = document.getElementById(`cal-selected-date-label`);
-  const sumEl = document.getElementById(`cal-day-summary`);
-  const detEl = document.getElementById(`cal-day-details`);
-  const revBtn = document.getElementById(`cal-revenge-btn`);
-  const onlyWrong = document.getElementById(`cal-only-wrong`)?.checked || false;
-  if (!sumEl || !detEl) return;
-  const iso = calView.selectedDate;
-  if (dateLbl) dateLbl.textContent = iso;
-  const dayStats = getDayStatsMap()[iso];
-  if (!dayStats || !dayStats.total) {
-    sumEl.innerHTML = `<div class="panel panel-muted"><p style="margin:0;">${iso} の学習記録はまだありません。答案写真を送った場合は右上の「最新の採点結果を取得」を押してください。</p></div>`;
-    detEl.innerHTML = ``;
-    if (revBtn) revBtn.disabled = true;
-    return;
-  }
-  const pct = Math.round((dayStats.correct / dayStats.total) * 100);
-  const wrongItems = [];
-  dayStats.logs.forEach(l => l.items.forEach(it => { if (!it.ok) wrongItems.push(it); }));
-  if (revBtn) revBtn.disabled = wrongItems.length === 0;
-  const tutorPraise = pct >= 80
-    ? `合計 ${dayStats.total}問中 ${dayStats.correct}問正解（${pct}%）と、非常に素晴らしい集中力です。`
-    : `合計 ${dayStats.total}問に取り組みました。間違えた箇所を今のうちに確認できれば確実に伸びます。`;
-  const tutorAdvice = wrongItems.length
-    ? `今回は ${wrongItems.length}問の取りこぼしがありました（主な原因：${wrongItems[0].tag || `スペル・語法`}）。下の「×のみ表示」やリベンジ演習で今日のうちに解き直しましょう。`
-    : `この日の全問に正解しています。次の単元や90点突破の応用問題へ進みましょう。`;
-  const logSummaries = dayStats.logs.map(l => `<li><strong>${l.title}</strong>（${l.source}）：${l.summaryText}</li>`).join(``);
-  sumEl.innerHTML = `
-    <div class="panel panel-muted">
-      <div class="grid-3">
-        <div class="kpi-tile"><span class="field-label">合計正答数</span><div class="kpi-val">${dayStats.correct} / ${dayStats.total}問</div></div>
-        <div class="kpi-tile"><span class="field-label">1日の正答率</span><div class="kpi-val">${pct}%</div></div>
-        <div class="kpi-tile"><span class="field-label">要復習（×）</span><div class="kpi-val">${wrongItems.length}問</div></div>
-      </div>
-      <div><strong>家庭教師の総評：</strong>${tutorPraise}${tutorAdvice}</div>
-      <ul style="margin:0;padding-left:1.2rem;font-size:0.88rem;">${logSummaries}</ul>
-    </div>`;
-
-  const rows = [];
-  dayStats.logs.forEach(l => {
-    l.items.forEach(it => {
-      if (onlyWrong && it.ok) return;
-      rows.push(`
-        <div class="sentence-card">
-          <div class="sentence-meta">
-            <div class="seg-group">
-              <span class="id-tag">${it.qid}</span>
-              <span class="badge ${it.ok ? `badge-ok` : `badge-err`}">${it.ok ? `〇 正解` : `× 不正解`}</span>
-              ${it.tag ? `<span class="badge badge-warn">${it.tag}</span>` : ``}
-            </div>
-            <span class="source-tag">${l.title}</span>
-          </div>
-          <div>解答：<strong>${it.userAns}</strong> ／ 正解：<strong class="en-text">${it.correctAns}</strong></div>
-          <div class="muted-text">${it.reason}</div>
-        </div>`);
-    });
-  });
-  detEl.innerHTML = rows.length ? rows.join(``) : `<div class="muted-text">表示対象の問題はありません。</div>`;
-}
-
-function startDayRevenge() {
-  const dayStats = getDayStatsMap()[calView.selectedDate];
-  if (!dayStats) return;
-  const wrongIds = [];
-  dayStats.logs.forEach(l => l.items.forEach(it => { if (!it.ok && !wrongIds.includes(it.qid)) wrongIds.push(it.qid); }));
-  if (!wrongIds.length) return;
-  wrongIds.forEach(id => {
-    const q = getQuestionById(id);
-    if (!appState.weakMap[id]) appState.weakMap[id] = { streak: 0, mistakes: 1, tag: q ? q.tag : `語順・語法` };
-  });
-  saveState();
-  switchTab(`weak`);
-  showToast(`${calView.selectedDate} に間違えた ${wrongIds.length}問を「苦手復習」にセットしました。`, `ok`);
-}
-
-// === TAB 9: PROGRESS & COMPREHENSIVE ANALYTICS ===
-function computeAnalyticsData() {
-  const all = getAllItems();
-  const mastered = appState.masteredIds.length;
-  const progressPct = Math.round((mastered / all.length) * 100);
-  let totalAns = 0, totalOk = 0, advAns = 0, advOk = 0;
-  const unitMap = {};
-  [`Unit 6`,`Stage Activity 2 & 3`,`Let's Read 2 & 3`,`Further Reading`,`英作文`].forEach(u => unitMap[u] = { total: 0, ok: 0 });
-  appState.dailyLogs.forEach(l => l.items.forEach(it => {
-    totalAns++;
-    if (it.ok) totalOk++;
-    const q = getQuestionById(it.qid);
-    const u = q ? (q.isComp ? `英作文` : q.unit) : `Unit 6`;
-    if (!unitMap[u]) unitMap[u] = { total: 0, ok: 0 };
-    unitMap[u].total++;
-    if (it.ok) unitMap[u].ok++;
-    if (q && q.level === `advanced`) {
-      advAns++;
-      if (it.ok) advOk++;
-    }
-  }));
-  const recentAcc = totalAns ? (totalOk / totalAns) : 0.70;
-  const advAcc = advAns ? (advOk / advAns) : Math.max(0.50, recentAcc - 0.12);
-  const weakCount = Object.keys(appState.weakMap).length;
-  const gradBonus = totalAns ? Math.max(0, 10 - weakCount * 0.8) : 5;
-  const predicted = Math.min(100, Math.max(40, Math.round(recentAcc * 62 + advAcc * 28 + gradBonus)));
-  return { allCount: all.length, mastered, progressPct, recentAcc, advAcc, predicted, unitMap, weakCount, totalAns };
-}
-
-function renderScoreTrendSvg(predictedNow) {
-  const logs = appState.dailyLogs.slice(-7);
-  const pts = logs.length ? logs.map(l => {
-    const t = l.items.length || 1;
-    const c = l.items.filter(x => x.ok).length;
-    return { label: l.date.slice(5), val: Math.min(100, Math.round((c / t) * 100)) };
-  }) : [{ label: `現在`, val: predictedNow }];
-  if (pts.length === 1) pts.push({ label: `予想`, val: predictedNow });
-  const w = 520, h = 170, padL = 36, padR = 20, padT = 20, padB = 28;
-  const plotW = w - padL - padR, plotH = h - padT - padB;
-  const yOf = v => padT + plotH - (v / 100) * plotH;
-  const xOf = i => padL + (i / Math.max(1, pts.length - 1)) * plotW;
-  const poly = pts.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(` `);
-  const goalY = yOf(90).toFixed(1);
-  return `
-    <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;min-height:160px;" aria-hidden="true">
-      <line x1="${padL}" y1="${goalY}" x2="${w - padR}" y2="${goalY}" stroke="var(--secondary)" stroke-dasharray="4 4" stroke-width="1.5"/>
-      <text x="${w - padR - 4}" y="${Number(goalY) - 4}" text-anchor="end" font-size="11" fill="var(--secondary)">目標 90点</text>
-      <polyline fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>
-      ${pts.map((p, i) => `
-        <circle cx="${xOf(i).toFixed(1)}" cy="${yOf(p.val).toFixed(1)}" r="4" fill="var(--data-1)"/>
-        <text x="${xOf(i).toFixed(1)}" y="${(yOf(p.val) - 8).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--on-surface)">${p.val}</text>
-        <text x="${xOf(i).toFixed(1)}" y="${h - 6}" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">${p.label}</text>
-      `).join(``)}
-    </svg>`;
-}
-
-const TRAP_CARDS = [
-  { title: `ひっかけ1：関係代名詞 what / 動名詞主語の三単現`, body: `What we buy や Reading books in English が主語になるときは必ず単数扱いです。動詞に -s を忘れないようにしましょう。` },
-  { title: `ひっかけ2：前置詞の後ろは必ず動名詞（-ing）`, body: `instead of working / Thank you for listening など、of や for の直後に原形や to不定詞を入れないよう注意してください。` },
-  { title: `ひっかけ3：間接疑問文の語順`, body: `Do you know where our food comes from? のように「疑問詞 + 主語 + 動詞」の語順にします。does/did を前に出さないのが鉄則です。` },
-  { title: `ひっかけ4：仮定法過去の時制対応`, body: `If I were / could ... , I would ... のように、If 節は過去形、主節は would + 動詞の原形をセットで使います。` }
-];
-
-function renderAnalyticsTab() {
-  const el = document.getElementById(`analytics-container`);
-  if (!el) return;
-  const an = computeAnalyticsData();
-  const days = getDaysUntilExam();
-  const dailyPace = Math.max(8, Math.ceil((an.allCount - an.mastered) / days));
-  const gapTo90 = Math.max(0, 90 - an.predicted);
-
-  const tagEntries = Object.entries(appState.mistakeTags).sort((a, b) => b[1] - a[1]);
-  const topTag = tagEntries[0][0];
-  const topCount = tagEntries[0][1];
-  const gainEst = Math.min(18, Math.max(3, topCount * 3));
-
-  const unitRows = Object.entries(an.unitMap).map(([u, st]) => {
-    const pct = st.total ? Math.round((st.ok / st.total) * 100) : 0;
-    const statusLabel = !st.total ? `未演習` : pct >= 90 ? `定着` : pct >= 70 ? `あと一歩` : `要対策`;
-    const cls = !st.total ? `badge` : pct >= 90 ? `badge-ok` : pct >= 70 ? `badge-warn` : `badge-err`;
-    const barCls = pct >= 90 ? `ok` : pct >= 70 ? `warn` : `err`;
-    return `
-      <div class="kpi-tile">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>${u}</strong>
-          <span class="badge ${cls}">${statusLabel}（${st.total ? `${pct}%` : `--`}）</span>
-        </div>
-        <div class="progress-track"><div class="progress-fill ${barCls}" style="width:${pct}%"></div></div>
-        <span class="muted-text">正答 ${st.ok} / ${st.total}問</span>
-      </div>`;
-  }).join(``);
-
-  const trap = TRAP_CARDS[trapCardIdx % TRAP_CARDS.length];
-
-  el.innerHTML = `
-    <div class="panel">
-      <div class="section-head">
-        <h2 class="section-title">専属家庭教師による <strong>進捗・総合分析</strong></h2>
-        <span class="badge badge-primary">学年末テスト：2027年2月18日</span>
-      </div>
-      <div class="grid-4">
-        <div class="kpi-tile">
-          <span class="field-label">試験日まで</span>
-          <div class="kpi-val">あと ${days}日</div>
-          <p class="sage-caption">推奨ペース：1日 ${dailyPace}問</p>
-        </div>
-        <div class="kpi-tile">
-          <span class="field-label">総合進捗度</span>
-          <div class="kpi-val">${an.progressPct}%</div>
-          <div class="progress-track"><div class="progress-fill" style="width:${an.progressPct}%"></div></div>
-          <p class="sage-caption">${an.mastered} / ${an.allCount}問 習得</p>
-        </div>
-        <div class="kpi-tile">
-          <span class="field-label">現在の予想点数</span>
-          <div class="kpi-val">${an.predicted}点</div>
-          <p class="sage-caption">${gapTo90 === 0 ? `目標90点を達成できる実力です` : `目標90点まであと ${gapTo90}点`}</p>
-        </div>
-        <div class="kpi-tile">
-          <span class="field-label">最優先で直すべき弱点</span>
-          <div class="kpi-val" style="font-size:1.25rem;">${topTag}</div>
-          <p class="sage-caption">克服すると予想 ＋${gainEst}点アップ</p>
-        </div>
-      </div>
-
-      <div class="panel panel-muted">
-        <h3 class="subhead">日別・予想点数推移グラフ</h3>
-        ${renderScoreTrendSvg(an.predicted)}
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3 class="subhead">単元別の習熟度マップ</h3>
-      <div class="grid-3">${unitRows}</div>
-    </div>
-
-    <div class="grid-2">
-      <div class="panel">
-        <h3 class="subhead">弱点伸びしろランキング＆処方箋</h3>
-        ${tagEntries.map(([t, cnt], idx) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:var(--hairline);padding:6px 0;">
-            <span>${idx + 1}位：<strong>${t}</strong>（失点 ${cnt}回）</span>
-            <span class="badge badge-warn">＋${Math.min(15, Math.max(2, cnt * 3))}点余地</span>
-          </div>`).join(``)}
-        <div class="seg-group">
-          <button type="button" class="btn btn-primary" onclick="launchPrescriptionDrill('${topTag}')">この弱点をつぶす20問を今すぐ演習</button>
-          <button type="button" class="btn" onclick="printPrescriptionPDF('${topTag}')">この弱点20問をPDF印刷</button>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="section-head">
-          <h3 class="subhead">頻出問題＆ひっかけ注意報</h3>
-          <button type="button" class="btn btn-sm" onclick="trapCardIdx++;renderAnalyticsTab()">次の注意報へ</button>
-        </div>
-        <div class="panel panel-muted">
-          <strong>${trap.title}</strong>
-          <p style="margin:0;">${trap.body}</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="section-head">
-        <h3 class="subhead">直前・学年末予想テスト（20問・100点満点）</h3>
-        <div class="seg-group">
-          <button type="button" class="btn btn-primary" onclick="startMockExam()">サイト上で予想テスト開始</button>
-          <button type="button" class="btn" onclick="printMockExamPDF()">予想テスト20問をA4 PDF出力</button>
-        </div>
-      </div>
-      <p class="muted-text" style="margin:0;">基本問題（60点分）＋応用・ひっかけ問題（40点分）＋現在の苦手問題を優先配合した本番形式20問です。</p>
-      <div id="mock-exam-stage"></div>
-    </div>`;
-  renderMockExamStage();
-}
-
-function getPrescription20(tag) {
-  const weakMatching = Object.keys(appState.weakMap)
-    .filter(id => appState.weakMap[id].tag === tag)
-    .map(getQuestionById).filter(Boolean);
-  const pool = getAllItems().filter(x => x.tag === tag);
-  const combined = [...weakMatching];
-  for (const p of pool) {
-    if (combined.length >= 20) break;
-    if (!combined.find(c => c.id === p.id)) combined.push(p);
-  }
-  return combined.slice(0, 20);
-}
-
-function launchPrescriptionDrill(tag) {
-  const list = getPrescription20(tag).map(x => x.type === `VOC`
-    ? Object.assign({}, x, { q: `次の日本語を英語にしなさい：${x.ja}`, ans: x.en, choices: buildChoicesForVocab(x, `ja2en`) })
-    : x);
-  patternSession.list = list;
-  patternSession.idx = 0;
-  patternSession.lastResult = null;
-  switchTab(`pattern`);
-  showToast(`「${tag}」克服用の20問処方箋セットを開始しました。`, `ok`);
-}
-
-function printPrescriptionPDF(tag) {
-  const list = getPrescription20(tag);
-  const items = list.map(q => ({
-    id: q.id,
-    q: `${q.type === `VOC` ? `英訳：${q.ja}` : q.q}（${q.unit}）`,
-    blankLine: true
-  }));
-  exportA4Pdf(`NH3-RX-${String(Date.now()).slice(-4)}`, `弱点処方箋プリント（${tag}）`, items, true);
-}
-
-function buildMockExam20() {
-  const weakPool = Object.keys(appState.weakMap).map(getQuestionById).filter(Boolean);
-  const basicPool = PATTERN_QUESTIONS.filter(q => q.level === `basic`).sort(() => Math.random() - 0.5);
-  const advPool = PATTERN_QUESTIONS.filter(q => q.level === `advanced`).sort(() => Math.random() - 0.5);
-  const res = [];
-  const seen = new Set();
-  function add(q) {
-    if (!q || seen.has(q.id)) return;
-    seen.add(q.id);
-    res.push(q);
-  }
-  weakPool.slice(0, 4).forEach(add);
-  basicPool.forEach(q => { if (res.filter(x => x.level === `basic`).length < 12) add(q); });
-  advPool.forEach(q => { if (res.length < 20) add(q); });
-  return res.slice(0, 20);
-}
-
-function startMockExam() {
-  mockExamSession = { list: buildMockExam20(), answers: {}, submitted: false };
-  renderMockExamStage();
-}
-
-function renderMockExamStage() {
-  const box = document.getElementById(`mock-exam-stage`);
-  if (!box || !mockExamSession) return;
-  if (mockExamSession.submitted) {
-    let score = 0;
-    mockExamSession.list.forEach(q => {
-      const ans = q.type === `VOC` ? q.en : q.ans;
-      if (checkAnswerMatch(mockExamSession.answers[q.id] || ``, ans, true)) score += 5;
-    });
-    box.innerHTML = `
-      <div class="panel panel-muted">
-        <div class="kpi-val">${score} / 100点</div>
-        <p style="margin:0;">${score >= 90 ? `目標の90点以上を達成しました。本番でも落ち着いて見直しましょう。` : `あと ${90 - score}点で目標達成です。間違えた問題は苦手リストへ自動登録されました。`}</p>
-        <button type="button" class="btn btn-sm" onclick="startMockExam()">別の20問で再挑戦</button>
-      </div>`;
-    return;
-  }
-  box.innerHTML = mockExamSession.list.map((q, i) => {
-    const prompt = q.type === `VOC` ? `英訳：${q.ja}` : q.q;
-    const choices = q.type === `VOC` ? buildChoicesForVocab(q, `ja2en`) : q.choices;
-    return `
-      <div class="sentence-card">
-        <div class="sentence-meta"><span class="id-tag">${q.id}</span><span class="source-tag">問${i + 1}（5点・${q.level === `advanced` ? `応用` : `基本`}）</span></div>
-        <div>${prompt}</div>
-        <div class="choice-grid">
-          ${choices.map(c => `<button type="button" class="choice-btn ${mockExamSession.answers[q.id] === c ? `selected` : ``}" onclick="pickMockAns('${q.id}', '${c.replace(/'/g, `\\'`)}')">${c}</button>`).join(``)}
-        </div>
-      </div>`;
-  }).join(``) + `<button type="button" class="btn btn-primary" onclick="gradeMockExam()">予想テストを採点する（100点満点）</button>`;
-}
-
-function pickMockAns(qid, val) {
-  if (!mockExamSession) return;
-  mockExamSession.answers[qid] = val;
-  renderMockExamStage();
-}
-
-function gradeMockExam() {
-  if (!mockExamSession) return;
-  mockExamSession.list.forEach(q => {
-    const ans = q.type === `VOC` ? q.en : q.ans;
-    const u = mockExamSession.answers[q.id] || ``;
-    const ok = checkAnswerMatch(u, ans, true);
-    recordSiteAnswer(q, u, ok, `直前予想テスト`);
-  });
-  mockExamSession.submitted = true;
-  renderAnalyticsTab();
-}
-
-function printMockExamPDF() {
-  const list = buildMockExam20();
-  const items = list.map(q => ({
-    id: q.id,
-    q: `${q.type === `VOC` ? `英訳：${q.ja}` : q.q}（${q.unit}）`,
-    blankLine: true
-  }));
-  exportA4Pdf(`NH3-MOCK-${String(Date.now()).slice(-4)}`, `直前・学年末予想テスト（20問・100点満点）`, items, true);
-}
-
-// === TAB 10: ANSWERS & PARENT SETTINGS ===
-function renderAnswersTab() {
-  const gIn = document.getElementById(`cfg-gas-url`);
-  const fIn = document.getElementById(`cfg-form-url`);
-  if (gIn) gIn.value = appState.gasUrl || DEFAULT_GAS_URL;
-  if (fIn) fIn.value = appState.formUrl || DEFAULT_FORM_URL;
-  renderAnswersTable();
-}
-
-function toggleAnswerBlur() {
-  ansShowAll = !ansShowAll;
-  const btn = document.getElementById(`ans-toggle-blur`);
-  if (btn) btn.textContent = ansShowAll ? `答えを隠す` : `答えを表示する`;
-  renderAnswersTable();
-}
-
-function getFilteredAnswerItems() {
-  const kw = (document.getElementById(`ans-search`)?.value || ``).trim().toLowerCase();
-  const uf = document.getElementById(`ans-unit-filter`)?.value || `ALL`;
-  return getAllItems().filter(x => {
-    if (uf === `VOC` && x.type !== `VOC`) return false;
-    if (uf === `英作文` && !x.isComp) return false;
-    if (uf !== `ALL` && uf !== `VOC` && uf !== `英作文` && x.unit !== uf) return false;
-    if (!kw) return true;
-    const hay = `${x.id} ${x.unit} ${x.page} ${x.q || x.ja} ${x.ans || x.en}`.toLowerCase();
-    return hay.includes(kw);
-  });
-}
-
-function renderAnswersTable() {
-  const tb = document.getElementById(`ans-tbody`);
-  if (!tb) return;
-  const list = getFilteredAnswerItems().slice(0, 120);
-  tb.innerHTML = list.map(x => {
-    const qTxt = x.type === `VOC` ? x.ja : x.q;
-    const aTxt = x.type === `VOC` ? x.en : x.ans;
-    return `
-      <tr>
-        <td><span class="id-tag">${x.id}</span></td>
-        <td>${x.unit}<br><span class="muted-text">${x.page}</span></td>
-        <td>${qTxt}</td>
-        <td><span class="blur-ans ${ansShowAll ? `revealed` : ``}" onclick="this.classList.toggle('revealed')">${aTxt}</span></td>
-      </tr>`;
-  }).join(``);
-}
-
-function copyAnswersTSV() {
-  const list = getFilteredAnswerItems();
-  const lines = [`固有ID\t正解\t単元・出典ページ`];
-  list.forEach(x => {
-    lines.push(`${x.id}\t${x.type === `VOC` ? x.en : x.ans}\t${x.unit}（${x.page}）`);
-  });
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(lines.join(`\n`)).catch(() => {});
-  }
-  showParentMsg(`表示対象の ${list.length}問をタブ区切りテキストとしてコピーしました（正解マスターのA1セルにそのまま貼り付けられます）。`, `ok`);
-}
-
-function saveParentUrls() {
-  const gIn = document.getElementById(`cfg-gas-url`);
-  const fIn = document.getElementById(`cfg-form-url`);
-  appState.gasUrl = (gIn?.value || ``).trim();
-  appState.formUrl = (fIn?.value || ``).trim() || DEFAULT_FORM_URL;
-  saveState();
-  showParentMsg(`URL設定を保存しました。そのまま「最新の採点結果を取得」で動作を確認できます。`, `ok`);
-}
-
-function resetParentUrls() {
-  appState.gasUrl = DEFAULT_GAS_URL;
-  appState.formUrl = DEFAULT_FORM_URL;
-  const gIn = document.getElementById(`cfg-gas-url`);
-  const fIn = document.getElementById(`cfg-form-url`);
-  if (gIn) gIn.value = DEFAULT_GAS_URL;
-  if (fIn) fIn.value = DEFAULT_FORM_URL;
-  saveState();
-  showParentMsg(`初期URLに戻しました。`, `ok`);
-}
-
-function copyNotebookLmLog() {
-  const lines = appState.dailyLogs.map(l => {
-    const okCnt = l.items.filter(i => i.ok).length;
-    const head = `#### 【採点記録】${l.date.replace(/-/g, `/`)} ${l.time} ｜ ${l.title}（${okCnt}/${l.items.length}問）`;
-    const body = l.items.map((i, idx) => `・[(${idx + 1}) / ${i.qid}] ${i.ok ? `〇` : `×`} ${i.tag ? `[タグ:${i.tag}] ` : ``}解答:${i.userAns} / 正解:${i.correctAns} — ${i.reason}`).join(`\n`);
-    return `${head}\n${l.summaryText}\n${body}`;
-  }).join(`\n\n`);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(lines).catch(() => {});
-  }
-  showParentMsg(`NotebookLM追記用ログをクリップボードにコピーしました。`, `ok`);
-}
-
-function importManualLog() {
-  const txt = (document.getElementById(`cfg-manual-log`)?.value || ``).trim();
-  if (!txt) {
-    showParentMsg(`取り込むテキストまたはJSONを入力してください。`, `err`);
-    return;
-  }
-  try {
-    if (txt.startsWith(`{`) || txt.startsWith(`[`)) {
-      const added = integrateGasJson(JSON.parse(txt));
-      saveState();
-      renderCalendarTab();
-      showParentMsg(`JSONから ${added}件の採点記録を取り込みました。`, `ok`);
-      return;
-    }
-  } catch (e) {}
-
-  const dateMatch = txt.match(/(\d{4})[\/\-](\d{2})[\/\-](\d{2})/);
-  const date = dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}` : todayIso();
-  const items = [];
-  txt.split(`\n`).forEach(line => {
-    const m = line.match(/\[\(\d+\)\s*\/\s*([A-Z0-9-]+)\]\s*([〇×])(?:\s*\[タグ:([^\]]*)\])?\s*解答:([^/]+)\/\s*正解:([^\s—]+)(?:\s*—\s*(.*))?/);
-    if (m) {
-      items.push({
-        qid: m[1].trim(),
-        ok: m[2] === `〇`,
-        tag: (m[3] || ``).trim(),
-        userAns: m[4].trim(),
-        correctAns: m[5].trim(),
-        reason: (m[6] || ``).trim()
-      });
-    }
-  });
-  if (!items.length) {
-    showParentMsg(`形式を認識できませんでした。JSONまたは「[(1) / V01] 〇 ...」形式のテキストを貼り付けてください。`, `err`);
-    return;
-  }
-  const logObj = {
-    id: `MAN-${date}-${items.length}-${Date.now()}`,
-    date,
-    time: `20:00:00`,
-    title: `手動取り込み採点記録（${items.length}問）`,
-    source: `手動取り込み`,
-    summaryText: `手動貼り付けにより取り込んだ採点結果です。`,
-    items
-  };
-  applyLogToState(appState, logObj);
-  saveState();
-  renderCalendarTab();
-  showParentMsg(`${date} の採点記録（${items.length}問）を取り込み、苦手リストに反映しました。`, `ok`);
-}
-
-function showParentMsg(msg, type) {
-  const el = document.getElementById(`cfg-msg`);
-  if (!el) return;
-  el.textContent = msg;
-  el.className = `inline-msg` + (type === `err` ? ` err` : type === `ok` ? ` ok` : ``);
-}
-
-// === TAB 11 & CLIENT-SIDE A4 PDF GENERATOR ===
-function seededRandom(seedStr) {
-  let h = 2166136261;
-  for (let i = 0; i < seedStr.length; i++) {
-    h ^= seedStr.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return function() {
-    h += 0x6D2B79F5;
-    let t = Math.imul(h ^ (h >>> 15), 1 | h);
-    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function generateAndPreviewPrintSet(byCode) {
-  const scope = document.getElementById(`prt-scope`)?.value || `random`;
-  const unit = document.getElementById(`prt-unit`)?.value || `ALL`;
-  const codeIn = (document.getElementById(`prt-code-input`)?.value || ``).trim();
-  let code = codeIn;
-  let pickedIds = [];
-  let headerTitle = ``;
-
-  if (byCode && code && appState.printHistory[code]) {
-    pickedIds = appState.printHistory[code].ids;
-    headerTitle = appState.printHistory[code].headerTitle;
-  } else {
-    if (!code) code = `NH3-PRT-${String(Math.floor(1000 + Math.random() * 9000))}`;
-    let pool = getAllItems();
-    if (unit === `VOC`) pool = pool.filter(x => x.type === `VOC`);
-    else if (unit === `英作文`) pool = pool.filter(x => x.isComp);
-    else if (unit !== `ALL`) pool = pool.filter(x => x.unit === unit);
-
-    if (scope === `basic`) pool = pool.filter(x => x.level === `basic`);
-    else if (scope === `advanced`) pool = pool.filter(x => x.level === `advanced`);
-    else if (scope === `weak`) {
-      const weakIds = Object.keys(appState.weakMap);
-      const wp = pool.filter(x => weakIds.includes(x.id));
-      if (wp.length) pool = wp;
-    }
-    if (!pool.length) pool = getAllItems();
-
-    const rng = seededRandom(code);
-    const ordered = scope === `all` ? pool.slice() : pool.slice().sort(() => rng() - 0.5);
-    for (let i = 0; i < 20; i++) {
-      pickedIds.push(ordered[i % ordered.length].id);
-    }
-    const scopeName = { random: `ランダム`, all: `全体`, basic: `教科書・ワーク準拠`, advanced: `90点突破`, weak: `苦手優先` }[scope] || scope;
-    headerTitle = `${unit === `ALL` ? `全単元` : unit} / ${scopeName}（20問）`;
-    appState.printHistory[code] = { ids: pickedIds, headerTitle };
-    saveState();
-  }
-
-  const info = document.getElementById(`prt-preview-info`);
-  if (info) {
-    info.classList.remove(`hidden`);
-    info.innerHTML = `<strong>出力準備完了：</strong>管理番号 <code>${code}</code> ／ ${headerTitle}（厳密20問・解答欄のみ）`;
-  }
-  const items = pickedIds.map(id => {
-    const q = getQuestionById(id) || VOCAB_ITEMS[0];
-    const prompt = q.type === `VOC` ? `英訳：${q.ja}` : q.q;
-    return { id: q.id, q: `${prompt}（${q.unit} ${q.page}）`, blankLine: true };
-  });
-  exportA4Pdf(code, headerTitle, items, true);
-}
-
-function exportA4Pdf(manageCode, titleText, items, autoDownload) {
-  const W = 1240, H = 1754;
-  const canvas = document.createElement(`canvas`);
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext(`2d`);
-  if (!ctx) return;
-
-  ctx.fillStyle = `#ffffff`;
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.fillStyle = `#1f2933`;
-  ctx.font = `bold 28px "Noto Sans JP", sans-serif`;
-  ctx.fillText(`中学3年 学年末英語 対策プリント`, 56, 68);
-  ctx.font = `bold 24px "Noto Sans JP", sans-serif`;
-  ctx.fillStyle = `#3c5a6e`;
-  ctx.fillText(`管理番号: ${manageCode}`, 760, 68);
-  ctx.fillStyle = `#46585f`;
-  ctx.font = `20px "Noto Sans JP", sans-serif`;
-  ctx.fillText(`単元・出題範囲: ${titleText}   氏名: ______________________   点数: ____ / ${items.length}`, 56, 108);
-  ctx.strokeStyle = `#3c5a6e`;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(56, 124);
-  ctx.lineTo(W - 56, 124);
-  ctx.stroke();
-
-  const startY = 152;
-  const rowH = Math.floor((H - startY - 60) / Math.max(1, items.length));
-  items.forEach((it, idx) => {
-    const y = startY + idx * rowH;
-    ctx.fillStyle = `#2a4152`;
-    ctx.font = `bold 17px "Noto Sans JP", sans-serif`;
-    ctx.fillText(`(${idx + 1}) [${it.id}]`, 56, y + 20);
-
-    ctx.fillStyle = `#23272a`;
-    ctx.font = `18px "Noto Sans JP", sans-serif`;
-    const lineText = it.q.replace(/\n/g, ` `).slice(0, 68);
-    ctx.fillText(lineText, 196, y + 20);
-    if (it.q.length > 68) {
-      ctx.font = `16px "Noto Sans JP", sans-serif`;
-      ctx.fillText(it.q.slice(68, 136), 196, y + 42);
-    }
-    if (it.blankLine) {
-      ctx.strokeStyle = `#8a9599`;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(196, y + rowH - 14);
-      ctx.lineTo(W - 56, y + rowH - 14);
-      ctx.stroke();
-    }
-  });
-
-  ctx.fillStyle = `#5c6468`;
-  ctx.font = `14px "Noto Sans JP", sans-serif`;
-  ctx.fillText(`New Horizon 3 準拠 / ${manageCode} / 採点用ID付き（模範解答はアプリ内の「解答一覧」で確認）`, 56, H - 24);
-
-  const dataUrl = typeof canvas.toDataURL === `function` ? canvas.toDataURL(`image/jpeg`, 0.9) : null;
-  if (!dataUrl || !dataUrl.includes(`,`)) {
-    if (autoDownload) showToast(`A4 PDF「${manageCode}.pdf」のプレビューを生成しました。`, `ok`);
-    return;
-  }
-  const b64 = dataUrl.split(`,`)[1];
-  if (!b64) return;
-  const binStr = atob(b64);
-  const imgBytes = new Uint8Array(binStr.length);
-  for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
-
-  const pdfBytes = buildSinglePageJpegPdf(imgBytes, W, H);
-  if (autoDownload) {
-    const blob = new Blob([pdfBytes], { type: `application/pdf` });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement(`a`);
-    a.href = url;
-    a.download = `${manageCode}.pdf`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 3000);
-    showToast(`A4 PDF「${manageCode}.pdf」を生成してダウンロードしました。`, `ok`);
-  }
-}
-
-function buildSinglePageJpegPdf(jpegBytes, pxW, pxH) {
-  const ptW = 595.28, ptH = 841.89;
-  const enc = new TextEncoder();
-  const chunks = [];
-  const offsets = [0];
-  let byteLen = 0;
-  function pushStr(s) {
-    const b = enc.encode(s);
-    chunks.push(b);
-    byteLen += b.length;
-  }
-  function pushBytes(b) {
-    chunks.push(b);
-    byteLen += b.length;
-  }
-
-  pushStr(`%PDF-1.4\n`);
-  offsets.push(byteLen);
-  pushStr(`1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`);
-  offsets.push(byteLen);
-  pushStr(`2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n`);
-  offsets.push(byteLen);
-  pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
-  offsets.push(byteLen);
-  pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
-  pushBytes(jpegBytes);
-  pushStr(`\nendstream\nendobj\n`);
-  const contentStream = `q\n${ptW} 0 0 ${ptH} 0 0 cm\n/Im0 Do\nQ\n`;
-  offsets.push(byteLen);
-  pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
-
-  const xrefPos = byteLen;
-  pushStr(`xref\n0 6\n0000000000 65535 f \n`);
-  for (let i = 1; i <= 5; i++) {
-    pushStr(String(offsets[i]).padStart(10, `0`) + ` 00000 n \n`);
-  }
-  pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
-
-  const out = new Uint8Array(byteLen);
-  let pos = 0;
-  for (const c of chunks) {
-    out.set(c, pos);
-    pos += c.length;
-  }
-  return out;
-}
-
-// === INITIALIZATION ===
-function renderAllViews() {
-  setVoiceGender(appState.voiceGender);
-  setSpeechRate(appState.speechRate);
-  setLevelFilter(appState.levelFilter);
-  updateTopBadges();
-  updateFormLinkHref();
-  renderHome();
-  renderTextbook();
-  startVocabSession(false);
-  startPatternSession(false);
-  renderWeakTab();
-  renderListening();
-  renderCarMode();
-  renderCalendarTab();
-  renderAnalyticsTab();
-  renderAnswersTab();
-}
-
-function initApp() {
-  initTextbookSelect();
-  initPatternCatSelect();
-  initListeningSelect();
-  loadState();
-  renderAllViews();
-  if (appState.gasUrl) {
-    fetchGasScoring(false);
-  }
-}
-
-window.addEventListener(`DOMContentLoaded`, initApp);
-</script>
-</body>
-</html>
+        <span class="control-label">英語音声</span>
+        <div class="seg-group" role="group" aria-label="音声性別">
+          <button type="button"
