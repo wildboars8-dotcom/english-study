@@ -10,20 +10,20 @@
   <style>
 :root {
   color-scheme: light;
-  --background: #fdf4f6;
+  --background: #f2f8fc;
   --surface-container-low: #ffffff;
-  --surface-container: #faf0f3;
-  --surface-container-high: #f3e3e8;
-  --on-surface: #2d2428;
-  --on-surface-variant: #6b5660;
-  --outline: #dcc6cd;
-  --outline-variant: #ebd9df;
-  --primary: #a94f68;
+  --surface-container: #eaf4fa;
+  --surface-container-high: #dcedf7;
+  --on-surface: #1e2a35;
+  --on-surface-variant: #526677;
+  --outline: #bdd5e6;
+  --outline-variant: #d6e7f3;
+  --primary: #2b7cb3;
   --on-primary: #ffffff;
-  --primary-container: #f7e4ea;
-  --on-primary-container: #6e2b3e;
-  --secondary: #8a4b5e;
-  --tertiary: #c86d85;
+  --primary-container: #e1f0fa;
+  --on-primary-container: #1b557d;
+  --secondary: #3c6e91;
+  --tertiary: #4ea1d3;
   --error: #b43b49;
   --on-error: #ffffff;
   --positive: #3b7a57;
@@ -31,19 +31,19 @@
   --warning: #a66a2c;
   --warning-bg: #fcf4e8;
   --error-bg: #fbecee;
-  --focus: #a94f68;
+  --focus: #2b7cb3;
 
   /* 4-stage mastery bar colors */
-  --m3-color: #a94f68;
-  --m2-color: #c86d85;
-  --m1-color: #ebbdc9;
-  --m0-color: #e8e2e5;
+  --m3-color: #2b7cb3;
+  --m2-color: #4ea1d3;
+  --m1-color: #a9d6f0;
+  --m0-color: #e1e8ed;
 
-  --data-1: #a94f68;
-  --data-2: #c86d85;
-  --data-3: #8a4b5e;
-  --data-4: #d89aa9;
-  --data-context: #e8e2e5;
+  --data-1: #2b7cb3;
+  --data-2: #4ea1d3;
+  --data-3: #3c6e91;
+  --data-4: #7ec0e6;
+  --data-context: #e1e8ed;
 
   --font-headline: 'Noto Sans JP', 'Outfit', sans-serif;
   --font-body: 'Noto Sans JP', 'Outfit', sans-serif;
@@ -598,7 +598,7 @@ table.data-table th {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(45, 36, 40, 0.45);
+  background: rgba(30, 42, 53, 0.45);
   z-index: 90;
   display: none;
   align-items: center;
@@ -760,6 +760,105 @@ table.data-table th {
   .print-sheet-area { display: block !important; }
 }
 
+
+/* Car Mode Setup & Play Stage (Thumb-friendly Hands-free UI) */
+.car-control-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+.car-control-btn {
+  min-height: 52px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+.car-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.car-mic-transcript {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  background: var(--surface-container);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: 6px 10px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.car-thumb-dock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.car-thumb-btn {
+  min-height: 76px;
+  border-radius: var(--rounded-lg);
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  border: 2px solid var(--outline);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.car-thumb-btn small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.car-thumb-repeat {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+}
+.car-thumb-mic {
+  background: var(--surface-container-low);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.car-thumb-mic.is-listening {
+  background: var(--primary);
+  border-color: var(--on-primary-container);
+  color: var(--on-primary);
+  box-shadow: 0 0 0 3px rgba(43, 124, 179, 0.28);
+}
+
+@media (max-width: 640px) {
+  body.car-play-active .app-shell {
+    padding-bottom: calc(162px + env(safe-area-inset-bottom, 0px));
+  }
+  .car-thumb-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+    margin-top: 0;
+    padding: 8px var(--space-sm);
+    background: var(--background);
+    border-top: var(--hairline);
+    z-index: 58;
+  }
+  .car-thumb-btn {
+    min-height: 76px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -833,15 +932,16 @@ table.data-table th {
       <main class="grid-gap-lg">
         <!-- TAB 1: 車内モード -->
         <section id="view-car" class="grid-gap-md">
-          <div class="panel">
+          <!-- 車内モード 設定画面 -->
+          <div id="car-setup-panel" class="panel grid-gap-md">
             <div class="panel-title">
-              <span>車内リスニング・4択演習</span>
-              <span class="badge" id="car-session-badge">1 / 12</span>
+              <span>車内モード 設定</span>
+              <span class="badge">タップ・口頭 両対応</span>
             </div>
             <div class="field-grid">
               <div>
                 <label class="label" for="car-genre">ジャンル</label>
-                <select class="select" id="car-genre" onchange="startCarSession()">
+                <select class="select" id="car-genre">
                   <option value="vocab">単語・熟語（130問）</option>
                   <option value="grammar">文法・パターン（570問）</option>
                   <option value="weak">苦手復習（★0優先）</option>
@@ -852,14 +952,14 @@ table.data-table th {
               </div>
               <div>
                 <label class="label" for="car-direction">解答方向</label>
-                <select class="select" id="car-direction" onchange="startCarSession()">
+                <select class="select" id="car-direction">
                   <option value="ja2en">日 → 英</option>
                   <option value="en2ja">英 → 日</option>
                 </select>
               </div>
               <div>
                 <label class="label" for="car-mastery-filter">習熟度フィルター</label>
-                <select class="select" id="car-mastery-filter" onchange="startCarSession()">
+                <select class="select" id="car-mastery-filter">
                   <option value="exclude3">★3（卒業済み）を除外</option>
                   <option value="only0">★0優先</option>
                   <option value="1to2">★1〜2仕上げ</option>
@@ -867,21 +967,73 @@ table.data-table th {
                 </select>
               </div>
             </div>
-            <div class="flex-row" style="margin-top: var(--space-md);">
-              <button type="button" class="btn btn-primary" onclick="playCurrentCarAudio()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <div>
+              <span class="label">音声速度</span>
+              <div class="flex-row">
+                <button type="button" class="btn btn-sm car-speed-btn btn-primary" id="car-spd-10" onclick="setSpeed(1.0)">1.0x（標準）</button>
+                <button type="button" class="btn btn-sm car-speed-btn" id="car-spd-08" onclick="setSpeed(0.8)">0.8x（ややゆっくり）</button>
+                <button type="button" class="btn btn-sm car-speed-btn" id="car-spd-06" onclick="setSpeed(0.6)">0.6x（じっくり）</button>
+              </div>
+            </div>
+            <div class="status-msg">
+              問題画面では4択タップでも口頭でも解答できます。「分からない」「次に進んで」「ネクスト」「スタート」「ストップ」の音声操作に対応しています。設定に戻るときは画面下部の「車内」タブを押してください。
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" onclick="enterCarPlayStage()">この条件で車内モードを開始</button>
+          </div>
+
+          <!-- 車内モード 問題画面（設定画面を閉じて表示） -->
+          <div id="car-play-stage" class="grid-gap-md hidden">
+            <div class="panel">
+              <div class="car-control-bar">
+                <button type="button" class="btn btn-primary car-control-btn" id="car-start-btn" onclick="startCarPlayback()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg> スタート
+                </button>
+                <button type="button" class="btn btn-danger car-control-btn" id="car-stop-btn" onclick="stopCarMode()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                  </svg> ストップ
+                </button>
+              </div>
+              <div class="car-status-row">
+                <div class="flex-row">
+                  <span class="badge" id="car-session-badge">1 / 12</span>
+                  <span class="badge" id="car-state-badge">待機中</span>
+                </div>
+                <button type="button" class="btn btn-sm" onclick="finishSessionEarly('car')">ここまでの記録を送信</button>
+              </div>
+              <div class="car-mic-transcript" id="car-mic-transcript" style="margin-top: var(--space-sm);">
+                <span id="car-mic-text">「スタート」を押すか話しかけて開始します</span>
+                <span class="badge" id="car-mic-lang-badge">待機</span>
+              </div>
+            </div>
+
+            <div id="car-question-area" class="panel quiz-card"></div>
+
+            <!-- 両手親指操作ドック（左：もう1回 / 右：マイク） -->
+            <div class="car-thumb-dock" id="car-thumb-dock" role="region" aria-label="親指クイック操作">
+              <button type="button" class="car-thumb-btn car-thumb-repeat" id="car-thumb-repeat-btn" onclick="playCurrentCarAudio(true)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                   <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                   <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                </svg> もう1回聞く
+                </svg>
+                <span>もう1回</span>
+                <small>左手親指</small>
               </button>
-              <button type="button" class="btn btn-sm car-speed-btn btn-primary" id="car-spd-10" onclick="setSpeed(1.0)">1.0x</button>
-              <button type="button" class="btn btn-sm car-speed-btn" id="car-spd-08" onclick="setSpeed(0.8)">0.8x</button>
-              <button type="button" class="btn btn-sm car-speed-btn" id="car-spd-06" onclick="setSpeed(0.6)">0.6x</button>
-              <button type="button" class="btn btn-sm" onclick="finishSessionEarly('car')">ここまでの記録を送信</button>
+              <button type="button" class="car-thumb-btn car-thumb-mic" id="car-thumb-mic-btn" onclick="toggleCarMic()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                <span id="car-thumb-mic-label">マイク</span>
+                <small id="car-thumb-mic-sub">右手親指</small>
+              </button>
             </div>
           </div>
-          <div id="car-question-area" class="panel quiz-card"></div>
         </section>
 
         <!-- TAB 2: 学習タブ -->
@@ -2042,17 +2194,24 @@ async function loadInitialState() {
 /* =========================================================
 3. SPEECH SYNTHESIS & VOICE NORMALIZATION
    ========================================================= */
+let pendingSpeechTimer = null;
+let speechFallbackTimer = null;
+let speechSessionToken = 0;
+
 function stopSpeech() {
-  if (typeof pendingSpeechTimer !== `undefined` && pendingSpeechTimer) {
+  speechSessionToken += 1;
+  if (pendingSpeechTimer) {
     clearTimeout(pendingSpeechTimer);
     pendingSpeechTimer = null;
+  }
+  if (speechFallbackTimer) {
+    clearTimeout(speechFallbackTimer);
+    speechFallbackTimer = null;
   }
   if (`speechSynthesis` in window) {
     window.speechSynthesis.cancel();
   }
 }
-
-let pendingSpeechTimer = null;
 
 function cleanTextForSpeech(text) {
   return String(text || ``)
@@ -2063,10 +2222,27 @@ function cleanTextForSpeech(text) {
     .trim();
 }
 
+function cleanJapaneseForSpeech(text) {
+  return String(text || ``)
+    .replace(/→\s*.*$/g, ``)
+    .replace(/_{2,}/g, `、`)
+    .replace(/\[類題\]\s*/g, ``)
+    .replace(/次の日本語に合うように語を並べ替えなさい：\s*/g, ``)
+    .replace(/次の日本語を英語にしなさい：\s*/g, ``)
+    .replace(/次の英文の意味として最も適切なものを選びなさい：\s*/g, ``)
+    .replace(/を表す英語を選びなさい／書きなさい。/g, ``)
+    .replace(/を英語にしなさい。/g, ``)
+    .replace(/を関係代名詞を省略して書きなさい。/g, ``)
+    .replace(/をSVOCを意識して英語にしなさい。/g, ``)
+    .replace(/[「」]/g, ``)
+    .replace(/\s+/g, ` `)
+    .trim();
+}
+
 function pickNaturalEnglishVoice(enVoices, genderPref) {
   if (!enVoices || !enVoices.length) return null;
-  const preferredFemale = [/samantha/i, /ava/i, /nicky/i, /allison/i, /victoria/i, /karen/i, /moira/i, /fiona/i, /zira/i, /aria/i, /jenny/i, /female/i];
-  const preferredMale = [/daniel/i, /aaron/i, /evan/i, /alex/i, /fred/i, /david/i, /guy/i, /ryan/i, /male/i];
+  const preferredFemale = [/samantha/i, /ava/i, /nicky/i, /allison/i, /victoria/i, /karen/i, /moira/i, /fiona/i, /zira/i, /aria/i, /jenny/i, /enhanced|premium|natural/i, /female/i];
+  const preferredMale = [/daniel/i, /aaron/i, /evan/i, /alex/i, /fred/i, /david/i, /guy/i, /ryan/i, /enhanced|premium|natural/i, /male/i];
   const preferredAny = [/samantha/i, /ava/i, /nicky/i, /daniel/i, /aaron/i, /allison/i, /victoria/i, /karen/i, /enhanced|premium|natural/i];
 
   const pool = genderPref === `female`
@@ -2081,30 +2257,82 @@ function pickNaturalEnglishVoice(enVoices, genderPref) {
   return usVoice || enVoices[0];
 }
 
-function speakEnglish(text, overrideRate) {
-  if (!(`speechSynthesis` in window) || !text) return;
-  const cleaned = cleanTextForSpeech(text);
-  if (!cleaned) return;
-  stopSpeech();
-  if (pendingSpeechTimer) {
-    clearTimeout(pendingSpeechTimer);
-    pendingSpeechTimer = null;
+function pickNaturalJapaneseVoice(jaVoices) {
+  if (!jaVoices || !jaVoices.length) return null;
+  const preferredJa = [
+    /o-ren|oren/i,
+    /kyoko.*(enhanced|premium)/i,
+    /hattori/i,
+    /otoya/i,
+    /kyoko/i,
+    /nanami/i,
+    /keita/i,
+    /google 日本語/i,
+    /haruka/i,
+    /ayumi/i,
+    /sayaka/i,
+    /enhanced|premium|natural/i
+  ];
+  for (const pat of preferredJa) {
+    const found = jaVoices.find(v => pat.test(v.name || ``));
+    if (found) return found;
+  }
+  return jaVoices[0];
+}
+
+function speakUtteranceCore(langType, text, overrideRate, onEnd, token) {
+  if (!(`speechSynthesis` in window) || !text) {
+    if (typeof onEnd === `function`) onEnd();
+    return;
+  }
+  const cleaned = langType === `ja` ? cleanTextForSpeech(text) : cleanTextForSpeech(text);
+  if (!cleaned) {
+    if (typeof onEnd === `function`) onEnd();
+    return;
   }
 
   const dispatchUtterance = () => {
+    if (token !== speechSessionToken) return;
     const uttr = new SpeechSynthesisUtterance(cleaned);
-    uttr.lang = `en-US`;
     const baseRate = overrideRate || appState.voiceRate || 1.0;
-    // Slight natural pacing adjustment while respecting 1.0x / 0.8x / 0.6x buttons
-    uttr.rate = Math.max(0.5, Math.min(1.3, Number((baseRate * 0.96).toFixed(2))));
-    uttr.pitch = 1.0;
 
     const voices = window.speechSynthesis.getVoices() || [];
-    const enVoices = voices.filter(v => (v.lang || ``).toLowerCase().startsWith(`en`));
-    const chosen = pickNaturalEnglishVoice(enVoices, appState.voiceGender);
-    if (chosen) uttr.voice = chosen;
+    if (langType === `ja`) {
+      uttr.lang = `ja-JP`;
+      uttr.rate = Math.max(0.65, Math.min(1.25, Number((baseRate * 0.98).toFixed(2))));
+      uttr.pitch = 1.02;
+      const jaVoices = voices.filter(v => (v.lang || ``).toLowerCase().startsWith(`ja`));
+      const chosenJa = pickNaturalJapaneseVoice(jaVoices);
+      if (chosenJa) uttr.voice = chosenJa;
+    } else {
+      uttr.lang = `en-US`;
+      uttr.rate = Math.max(0.5, Math.min(1.3, Number((baseRate * 0.96).toFixed(2))));
+      uttr.pitch = 1.0;
+      const enVoices = voices.filter(v => (v.lang || ``).toLowerCase().startsWith(`en`));
+      const chosenEn = pickNaturalEnglishVoice(enVoices, appState.voiceGender);
+      if (chosenEn) uttr.voice = chosenEn;
+    }
 
-    uttr.onerror = () => {};
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      if (speechFallbackTimer) {
+        clearTimeout(speechFallbackTimer);
+        speechFallbackTimer = null;
+      }
+      if (token === speechSessionToken && typeof onEnd === `function`) {
+        onEnd();
+      }
+    };
+
+    uttr.onend = done;
+    uttr.onerror = done;
+
+    // Fallback safety timer in case iOS Safari omits onend
+    const estMs = Math.max(2500, Math.min(18000, cleaned.length * (langType === `ja` ? 210 : 120) / Math.max(0.5, baseRate) + 1800));
+    speechFallbackTimer = setTimeout(done, estMs);
+
     window.speechSynthesis.speak(uttr);
   };
 
@@ -2112,7 +2340,7 @@ function speakEnglish(text, overrideRate) {
   if (currentVoices.length === 0) {
     let spoken = false;
     const onVoicesReady = () => {
-      if (spoken) return;
+      if (spoken || token !== speechSessionToken) return;
       spoken = true;
       if (pendingSpeechTimer) {
         clearTimeout(pendingSpeechTimer);
@@ -2123,8 +2351,49 @@ function speakEnglish(text, overrideRate) {
     window.speechSynthesis.addEventListener(`voiceschanged`, onVoicesReady, { once: true });
     pendingSpeechTimer = setTimeout(onVoicesReady, 180);
   } else {
-    pendingSpeechTimer = setTimeout(dispatchUtterance, 30);
+    pendingSpeechTimer = setTimeout(dispatchUtterance, 25);
   }
+}
+
+function speakEnglish(text, overrideRate, onEnd) {
+  if (!(`speechSynthesis` in window) || !text) {
+    if (typeof onEnd === `function`) onEnd();
+    return;
+  }
+  stopSpeech();
+  const token = speechSessionToken;
+  speakUtteranceCore(`en`, text, overrideRate, onEnd, token);
+}
+
+function speakJapanese(text, overrideRate, onEnd) {
+  if (!(`speechSynthesis` in window) || !text) {
+    if (typeof onEnd === `function`) onEnd();
+    return;
+  }
+  stopSpeech();
+  const token = speechSessionToken;
+  speakUtteranceCore(`ja`, text, overrideRate, onEnd, token);
+}
+
+function speakSequence(segments, overrideRate, onAllEnd) {
+  const valid = (segments || []).filter(s => s && s.text && String(s.text).trim());
+  if (!valid.length || !(`speechSynthesis` in window)) {
+    if (typeof onAllEnd === `function`) onAllEnd();
+    return;
+  }
+  stopSpeech();
+  const token = speechSessionToken;
+  let idx = 0;
+  const runNext = () => {
+    if (token !== speechSessionToken) return;
+    if (idx >= valid.length) {
+      if (typeof onAllEnd === `function`) onAllEnd();
+      return;
+    }
+    const seg = valid[idx++];
+    speakUtteranceCore(seg.lang === `ja` ? `ja` : `en`, seg.text, overrideRate, runNext, token);
+  };
+  runNext();
 }
 
 function setSpeed(rate) {
@@ -2283,8 +2552,18 @@ function updateCountdownAndTopBars() {
 5. TAB NAVIGATION & FILTERS
    ========================================================= */
 function switchTab(tab) {
+  const prevTab = currentTab;
   currentTab = tab;
   stopSpeech();
+  if (typeof stopCarRecognition === `function`) stopCarRecognition();
+  if (tab !== `car` && carSession && carSession.timerId) {
+    clearInterval(carSession.timerId);
+    carSession.timerId = null;
+  }
+  if (tab !== `car`) {
+    document.body.classList.remove(`car-play-active`);
+  }
+
   [`car`, `study`, `print`, `record`].forEach(t => {
     const view = document.getElementById(`view-${t}`);
     const pcBtn = document.getElementById(`pc-tab-${t}`);
@@ -2303,8 +2582,11 @@ function switchTab(tab) {
     renderSelectedDayLogs();
   } else if (tab === `study` && studySession.list.length === 0) {
     onStudyConfigChange();
-  } else if (tab === `car` && carSession.list.length === 0) {
-    startCarSession();
+  } else if (tab === `car`) {
+    // 車内タブを押したときは設定画面へ遷移する（問題画面からもワンタップで戻る）
+    if (typeof showCarSetupScreen === `function`) {
+      showCarSetupScreen(prevTab === `car`);
+    }
   }
 }
 
@@ -2344,11 +2626,46 @@ function shuffleArray(arr) {
 }
 
 /* =========================================================
-6. TAB 1: CAR MODE (Audio + Large 4-Choice + Listening A & B)
+6. TAB 1: CAR MODE (Thumb Dock + Voice Recognition + Instant Auto-Next)
    ========================================================= */
-function startCarSession() {
+let carUiMode = `setup`; // 'setup' | 'play'
+let carRecognition = null;
+let carMicActive = false;
+let carMicDesired = false;
+let carMicRestartTimer = null;
+let carIsSpeaking = false;
+
+function showCarSetupScreen(commitIfResults) {
+  stopCarMode(false);
+  if (commitIfResults && carSession.results && carSession.results.length > 0) {
+    const genreSel = document.getElementById(`car-genre`);
+    const label = `[車内] ${genreSel ? genreSel.selectedOptions[0].text : `演習`}（途中終了）`;
+    commitSessionLog(`car`, label, carSession.results);
+    carSession.results = [];
+  }
+  carUiMode = `setup`;
+  document.body.classList.remove(`car-play-active`);
+  const setupEl = document.getElementById(`car-setup-panel`);
+  const playEl = document.getElementById(`car-play-stage`);
+  if (setupEl) setupEl.classList.remove(`hidden`);
+  if (playEl) playEl.classList.add(`hidden`);
+  syncSettingsUi();
+}
+
+function enterCarPlayStage() {
+  carUiMode = `play`;
+  const setupEl = document.getElementById(`car-setup-panel`);
+  const playEl = document.getElementById(`car-play-stage`);
+  if (setupEl) setupEl.classList.add(`hidden`);
+  if (playEl) playEl.classList.remove(`hidden`);
+  document.body.classList.add(`car-play-active`);
+  startCarSession(true);
+}
+
+function startCarSession(autoBegin) {
   clearInterval(carSession.timerId);
   stopSpeech();
+  stopCarRecognition();
   const genre = document.getElementById(`car-genre`).value;
   const dir = document.getElementById(`car-direction`).value;
   const masteryFilter = document.getElementById(`car-mastery-filter`).value;
@@ -2387,15 +2704,24 @@ function startCarSession() {
     pool = shuffleArray(pool).slice(0, 12);
   }
 
-  carSession = { list: pool, idx: 0, results: [], startMs: Date.now(), timerId: null, answered: false };
-  renderCarQuestion();
-}
+  carSession = {
+    list: pool,
+    idx: 0,
+    results: [],
+    startMs: 0,
+    timerId: null,
+    answered: false,
+    running: false,
+    currentChoices: [],
+    currentAns: ``
+  };
 
-function playCurrentCarAudio() {
-  const q = carSession.list[carSession.idx];
-  if (!q) return;
-  const textToSpeak = q.isListening ? q.script : q.en;
-  speakEnglish(textToSpeak, appState.voiceRate);
+  if (carUiMode === `play`) {
+    renderCarQuestion();
+    if (autoBegin && pool.length > 0) {
+      startCarPlayback();
+    }
+  }
 }
 
 function getEffectiveQuizData(q, dir, ansType) {
@@ -2403,9 +2729,7 @@ function getEffectiveQuizData(q, dir, ansType) {
     return {
       promptHtml: q && q.isListening
         ? `<p class="quiz-prompt-ja">${escapeHtml(q.promptText)}</p>`
-        : (q && q.dir === `en2ja`
-          ? `<p class="quiz-prompt-ja">${escapeHtml(q.ja)}</p>`
-          : `<p class="quiz-prompt-ja">${escapeHtml(q.ja)}</p>`),
+        : `<p class="quiz-prompt-ja">${escapeHtml(q ? q.ja : ``)}</p>`,
       ans: q ? q.ans : ``,
       choices: q ? q.choices : [],
       speakText: q ? (q.isListening ? q.script : q.en) : ``,
@@ -2437,33 +2761,163 @@ function getEffectiveQuizData(q, dir, ansType) {
   };
 }
 
+function isCarAnswerEnglish(q) {
+  if (!q) return false;
+  if (q.isListening) return q.lType === `A`;
+  const dir = document.getElementById(`car-direction`).value;
+  if (q.unit === `U1`) return q.dir !== `en2ja`;
+  return dir !== `en2ja`;
+}
+
+function getCarQuestionSpeechSegments(q) {
+  if (!q) return [];
+  if (q.isListening) {
+    if (q.lType === `B`) {
+      const qOnly = String(q.promptText || ``).replace(/^英文を聞き、質問に答えなさい：\s*/, ``);
+      return [
+        { lang: `en`, text: q.script },
+        { lang: `ja`, text: qOnly }
+      ];
+    }
+    return [{ lang: `en`, text: q.script }];
+  }
+  const dir = document.getElementById(`car-direction`).value;
+  if (dir === `en2ja`) {
+    return [{ lang: `en`, text: q.en }];
+  }
+  // 日→英: 日本語の問題文を自然に読み上げる
+  const jaSpeak = cleanJapaneseForSpeech(q.rawJa || q.promptDisplay || q.ja);
+  return [{ lang: `ja`, text: jaSpeak || q.ja }];
+}
+
+function updateCarStatusUi(stateText, micText, langLabel) {
+  const stEl = document.getElementById(`car-state-badge`);
+  if (stEl && stateText !== undefined) stEl.textContent = stateText;
+  const mtEl = document.getElementById(`car-mic-text`);
+  if (mtEl && micText !== undefined) mtEl.textContent = micText;
+  const lbEl = document.getElementById(`car-mic-lang-badge`);
+  if (lbEl && langLabel !== undefined) lbEl.textContent = langLabel;
+
+  const micBtn = document.getElementById(`car-thumb-mic-btn`);
+  const micLbl = document.getElementById(`car-thumb-mic-label`);
+  const micSub = document.getElementById(`car-thumb-mic-sub`);
+  if (micBtn) micBtn.classList.toggle(`is-listening`, !!carMicActive);
+  if (micLbl) micLbl.textContent = carMicActive ? `聞き取り中` : `マイク`;
+  if (micSub) micSub.textContent = carMicActive ? `話して解答・操作` : `押して起動（右親指）`;
+}
+
+function startCarTimer() {
+  clearInterval(carSession.timerId);
+  carSession.startMs = Date.now();
+  const bar = document.getElementById(`car-timer-bar`);
+  const elEl = document.getElementById(`car-elapsed`);
+  const tt = document.getElementById(`car-timer-text`);
+  if (elEl) elEl.textContent = `0.0`;
+  if (bar) bar.style.width = `100%`;
+  if (tt) tt.textContent = `10秒以内正解で ★+1（上限★2）`;
+
+  carSession.timerId = setInterval(() => {
+    if (!carSession.running || carSession.answered) {
+      clearInterval(carSession.timerId);
+      carSession.timerId = null;
+      return;
+    }
+    const rawSec = (Date.now() - carSession.startMs) / 1000;
+    const displaySec = Math.min(10, rawSec);
+    const barNow = document.getElementById(`car-timer-bar`);
+    const elNow = document.getElementById(`car-elapsed`);
+    if (elNow) elNow.textContent = displaySec.toFixed(1);
+    if (barNow) {
+      const remPct = Math.max(0, 100 - (displaySec / 10) * 100);
+      barNow.style.width = `${remPct}%`;
+    }
+    if (rawSec >= 10) {
+      const ttNow = document.getElementById(`car-timer-text`);
+      if (ttNow) ttNow.textContent = `10秒経過（時計停止・正解しても ★+0）`;
+      clearInterval(carSession.timerId);
+      carSession.timerId = null;
+    }
+  }, 150);
+}
+
+function startCarPlayback() {
+  if (carSession.list.length === 0 || carSession.idx >= carSession.list.length) {
+    startCarSession(true);
+    return;
+  }
+  carSession.running = true;
+  if (!carSession.startMs || carSession.answered) {
+    startCarTimer();
+  } else {
+    startCarTimer();
+  }
+  playCurrentCarAudio(true);
+}
+
+function stopCarMode(announce) {
+  carSession.running = false;
+  carIsSpeaking = false;
+  clearInterval(carSession.timerId);
+  carSession.timerId = null;
+  stopSpeech();
+  stopCarRecognition();
+  updateCarStatusUi(`停止中`, `停止しました。「スタート」を押すか、マイクを押して「スタート」と話してください`, `停止`);
+  if (announce) {
+    speakJapanese(`ストップしました`, appState.voiceRate);
+  }
+}
+
+function playCurrentCarAudio(activateMicAfter) {
+  const q = carSession.list[carSession.idx];
+  if (!q) return;
+  const shouldActivateMic = activateMicAfter !== false;
+  stopCarRecognition();
+  carIsSpeaking = true;
+  updateCarStatusUi(`読み上げ中`, `問題を読み上げています...`, `読み上げ`);
+  const segments = getCarQuestionSpeechSegments(q);
+  speakSequence(segments, appState.voiceRate, () => {
+    carIsSpeaking = false;
+    if (!carSession.running || carSession.answered || currentTab !== `car` || carUiMode !== `play`) return;
+    if (shouldActivateMic) {
+      startCarRecognition();
+    } else {
+      updateCarStatusUi(`解答待ち`, `4択タップ、または「マイク」ボタンで口頭解答できます`, `待機`);
+    }
+  });
+}
+
 function renderCarQuestion() {
   clearInterval(carSession.timerId);
+  carSession.timerId = null;
   const box = document.getElementById(`car-question-area`);
   const badge = document.getElementById(`car-session-badge`);
   if (!box) return;
 
   if (carSession.list.length === 0) {
-    box.innerHTML = `<p>条件に一致する問題がありません。習熟度フィルターを変更してください。</p>`;
+    box.innerHTML = `<p>条件に一致する問題がありません。画面下部の「車内」タブから習熟度フィルターを変更してください。</p>`;
     if (badge) badge.textContent = `0 / 0`;
+    updateCarStatusUi(`問題なし`, `条件に一致する問題がありません`, `待機`);
     return;
   }
   if (carSession.idx >= carSession.list.length) {
+    carSession.running = false;
+    stopCarRecognition();
     const correctN = carSession.results.filter(r => r.ok).length;
     box.innerHTML = `
       <div class="grid-gap-md">
         <h3 style="margin:0;">車内セット完了（${correctN} / ${carSession.results.length} 正解）</h3>
-        <p style="margin:0;color:var(--on-surface-variant);">学習記録の保存とGAS同期を実行しました。</p>
-        <button type="button" class="btn btn-primary btn-lg" onclick="startCarSession()">次のセットを始める</button>
+        <p style="margin:0;color:var(--on-surface-variant);">学習記録の保存とGAS同期を実行しました。設定を変える場合は下の「車内」タブを押してください。</p>
+        <button type="button" class="btn btn-primary btn-lg" onclick="startCarSession(true)">次のセットを始める</button>
       </div>
     `;
+    updateCarStatusUi(`セット完了`, `完了しました（${correctN}/${carSession.results.length}正解）`, `完了`);
+    speakJapanese(`セット完了です。${carSession.results.length}問中、${correctN}問正解でした。`, appState.voiceRate);
     return;
   }
 
   const q = carSession.list[carSession.idx];
   if (badge) badge.textContent = `${carSession.idx + 1} / ${carSession.list.length}`;
   carSession.answered = false;
-  carSession.startMs = Date.now();
 
   const dir = document.getElementById(`car-direction`).value;
   const eff = getEffectiveQuizData(q, dir, `choice`);
@@ -2477,8 +2931,9 @@ function renderCarQuestion() {
   const mInfo = masteryMap[q.id] || { level: 0 };
   const starBadge = q.isListening ? `リスニング` : `現在 ★${mInfo.level}`;
   const shuffledChoices = shuffleArray(eff.choices);
+  carSession.currentChoices = shuffledChoices;
+  carSession.currentAns = eff.ans;
 
-  // Listening script/translation toggles (strictly hidden initially)
   const listeningTools = q.isListening ? `
     <div class="flex-row">
       <button type="button" class="btn btn-sm" onclick="toggleRevealBox('car-script-box', this, '英文スクリプトを表示', '英文スクリプトを隠す')">英文スクリプトを表示</button>
@@ -2509,24 +2964,304 @@ function renderCarQuestion() {
     <div id="car-feedback-area"></div>
   `;
 
-  carSession.timerId = setInterval(() => {
-    const sec = (Date.now() - carSession.startMs) / 1000;
-    const bar = document.getElementById(`car-timer-bar`);
-    const elEl = document.getElementById(`car-elapsed`);
-    if (elEl) elEl.textContent = sec.toFixed(1);
-    if (bar) {
-      const remPct = Math.max(0, 100 - (sec / 10) * 100);
-      bar.style.width = `${remPct}%`;
-    }
-    if (sec > 10) {
-      const tt = document.getElementById(`car-timer-text`);
-      if (tt) tt.textContent = `10秒超過（正解しても ★+0）`;
-    }
-  }, 150);
-
-  if (q.isListening || dir === `en2ja`) {
-    setTimeout(() => playCurrentCarAudio(), 250);
+  if (carSession.running) {
+    startCarTimer();
+    playCurrentCarAudio(true);
+  } else {
+    updateCarStatusUi(`待機中`, `「スタート」を押すか、マイクを押して開始してください`, `待機`);
   }
+}
+
+/* --- Web Speech API (Car Voice Recognition & Commands) --- */
+function getSpeechRecognitionCtor() {
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
+
+function stopCarRecognition() {
+  carMicDesired = false;
+  carMicActive = false;
+  if (carMicRestartTimer) {
+    clearTimeout(carMicRestartTimer);
+    carMicRestartTimer = null;
+  }
+  if (carRecognition) {
+    try {
+      carRecognition.onend = null;
+      carRecognition.onresult = null;
+      carRecognition.onerror = null;
+      carRecognition.abort();
+    } catch (e) {}
+    carRecognition = null;
+  }
+  updateCarStatusUi(undefined, undefined, undefined);
+}
+
+function toggleCarMic() {
+  const Ctor = getSpeechRecognitionCtor();
+  if (!Ctor) {
+    updateCarStatusUi(`音声認識非対応`, `このブラウザでは音声認識が使えません。4択ボタンで解答してください`, `非対応`);
+    return;
+  }
+  if (carMicActive) {
+    stopCarRecognition();
+    updateCarStatusUi(carSession.running ? `解答待ち` : `停止中`, `マイクをオフにしました`, `オフ`);
+    return;
+  }
+  // 読み上げ中に押された場合は読み上げを止めてすぐ聞き取り開始
+  if (carIsSpeaking) {
+    stopSpeech();
+    carIsSpeaking = false;
+  }
+  startCarRecognition();
+}
+
+function startCarRecognition() {
+  const Ctor = getSpeechRecognitionCtor();
+  if (!Ctor) {
+    updateCarStatusUi(carSession.running ? `解答待ち` : `停止中`, `このブラウザは音声認識非対応です（4択タップで解答できます）`, `非対応`);
+    return;
+  }
+  stopCarRecognition();
+  if (carIsSpeaking) return;
+
+  const q = carSession.list[carSession.idx];
+  const expectEnglish = carSession.running && q && isCarAnswerEnglish(q);
+  const recLang = expectEnglish ? `en-US` : `ja-JP`;
+
+  try {
+    const rec = new Ctor();
+    rec.lang = recLang;
+    rec.interimResults = false;
+    rec.continuous = false;
+    rec.maxAlternatives = 3;
+    carRecognition = rec;
+    carMicDesired = true;
+
+    rec.onstart = () => {
+      carMicActive = true;
+      const hint = carSession.running
+        ? (expectEnglish ? `英語で解答（または「ネクスト」「ストップ」）` : `日本語で解答（または「分からない」「ネクスト」「ストップ」）`)
+        : `「スタート」と言うと開始します`;
+      updateCarStatusUi(carSession.running ? `マイク待機中` : `音声コマンド待ち`, hint, expectEnglish ? `英語` : `日本語`);
+    };
+
+    rec.onresult = (ev) => {
+      if (!ev.results || !ev.results.length) return;
+      const alts = [];
+      const lastRes = ev.results[ev.results.length - 1];
+      for (let i = 0; i < lastRes.length; i++) {
+        if (lastRes[i] && lastRes[i].transcript) alts.push(lastRes[i].transcript.trim());
+      }
+      if (alts.length > 0) {
+        handleCarVoiceTranscript(alts);
+      }
+    };
+
+    rec.onerror = (ev) => {
+      carMicActive = false;
+      const errCode = ev && ev.error ? ev.error : ``;
+      if (errCode === `not-allowed` || errCode === `service-not-allowed`) {
+        carMicDesired = false;
+        updateCarStatusUi(`マイク権限オフ`, `Safariの設定でマイクを許可してください（4択タップは使えます）`, `権限なし`);
+        return;
+      }
+      updateCarStatusUi(undefined, undefined, undefined);
+    };
+
+    rec.onend = () => {
+      carMicActive = false;
+      updateCarStatusUi(undefined, undefined, undefined);
+      if (carMicDesired && !carIsSpeaking && !carSession.answered && currentTab === `car` && carUiMode === `play`) {
+        carMicRestartTimer = setTimeout(() => {
+          if (carMicDesired && !carIsSpeaking && !carSession.answered && currentTab === `car` && carUiMode === `play`) {
+            startCarRecognition();
+          }
+        }, 350);
+      }
+    };
+
+    rec.start();
+  } catch (e) {
+    carMicActive = false;
+    carMicDesired = false;
+    updateCarStatusUi(`マイク待機`, `マイクを押してもう一度話してください`, `待機`);
+  }
+}
+
+function normalizeJapaneseText(s) {
+  return String(s || ``)
+    .toLowerCase()
+    .replace(/[。、，,.・！!？?「」『』（）()〜～\s]/g, ``)
+    .trim();
+}
+
+function calcJaSimilarity(spokenNorm, targetNorm) {
+  if (!spokenNorm || !targetNorm) return 0;
+  if (spokenNorm === targetNorm) return 1.0;
+  if (targetNorm.includes(spokenNorm) && spokenNorm.length >= 2) {
+    return Math.min(0.95, spokenNorm.length / targetNorm.length + 0.35);
+  }
+  if (spokenNorm.includes(targetNorm) && targetNorm.length >= 2) {
+    return Math.min(0.95, targetNorm.length / spokenNorm.length + 0.35);
+  }
+  // Character overlap (Dice coefficient on bigrams / chars)
+  const getBigrams = (str) => {
+    if (str.length < 2) return [str];
+    const out = [];
+    for (let i = 0; i < str.length - 1; i++) out.push(str.slice(i, i + 2));
+    return out;
+  };
+  const b1 = getBigrams(spokenNorm);
+  const b2 = getBigrams(targetNorm);
+  const map2 = {};
+  b2.forEach(g => { map2[g] = (map2[g] || 0) + 1; });
+  let hits = 0;
+  b1.forEach(g => {
+    if (map2[g] > 0) { hits += 1; map2[g] -= 1; }
+  });
+  return (2 * hits) / (b1.length + b2.length);
+}
+
+function calcEnWordSimilarity(spokenNorm, targetNorm) {
+  if (!spokenNorm || !targetNorm) return 0;
+  if (spokenNorm === targetNorm) return 1.0;
+  const w1 = spokenNorm.split(` `).filter(Boolean);
+  const w2 = targetNorm.split(` `).filter(Boolean);
+  if (!w1.length || !w2.length) return 0;
+  if (w2.length === 1) {
+    if (w1.includes(w2[0])) return 0.95;
+    // Allow 1-char tolerance for single word speech recognition
+    const s = w1[0];
+    const t = w2[0];
+    if (Math.abs(s.length - t.length) <= 1 && (s.startsWith(t.slice(0, -1)) || t.startsWith(s.slice(0, -1)))) return 0.85;
+    return 0;
+  }
+  const set2 = {};
+  w2.forEach(w => { set2[w] = (set2[w] || 0) + 1; });
+  let hits = 0;
+  w1.forEach(w => {
+    if (set2[w] > 0) { hits += 1; set2[w] -= 1; }
+  });
+  return (2 * hits) / (w1.length + w2.length);
+}
+
+function handleCarVoiceTranscript(alts) {
+  const primary = alts[0] || ``;
+  updateCarStatusUi(undefined, `聞き取り: 「${primary}」`, undefined);
+
+  const joinedLower = alts.map(a => a.toLowerCase()).join(` `);
+  const joinedJa = alts.map(a => normalizeJapaneseText(a)).join(` `);
+
+  // 1. ストップコマンド（最優先）
+  if (/(ストップ|すとっぷ|止めて|とめて|やめて|停止)/.test(joinedJa) || /\b(stop|pause)\b/.test(joinedLower)) {
+    stopCarMode(true);
+    return;
+  }
+
+  // 2. 停止中のスタートコマンド
+  if (!carSession.running) {
+    if (/(スタート|すたーと|始めて|はじめて|再開|開始)/.test(joinedJa) || /\b(start|begin|resume|go)\b/.test(joinedLower)) {
+      startCarPlayback();
+    }
+    return;
+  }
+
+  if (carSession.answered) return;
+
+  // 3. 「分からない」「次に進んで」「ネクスト」→ わからない（誤答）扱い
+  if (
+    /(分からない|わからない|わかんない|次に進んで|つぎにすすんで|次へ|つぎへ|ネクスト|ねくすと|パス|ぱす|スキップ)/.test(joinedJa) ||
+    /\b(next|skip|pass|don't know|dont know|i don't know|wakaranai)\b/.test(joinedLower)
+  ) {
+    submitCarDontKnow();
+    return;
+  }
+
+  // 4. 「もう1回」コマンド
+  if (/(もう1回|もう一回|もういちど|もう一度)/.test(joinedJa) || /\b(repeat|again)\b/.test(joinedLower)) {
+    playCurrentCarAudio(true);
+    return;
+  }
+
+  // 5. 解答判定（英語または日本語で直接回答）
+  const q = carSession.list[carSession.idx];
+  if (!q) return;
+  const expectEnglish = isCarAnswerEnglish(q);
+  const targetAns = carSession.currentAns;
+  const choices = carSession.currentChoices || [];
+
+  if (expectEnglish) {
+    const targetNorm = normalizeEnglishForSpeech(targetAns);
+    let bestAnsScore = 0;
+    alts.forEach(a => {
+      const sc = calcEnWordSimilarity(normalizeEnglishForSpeech(a), targetNorm);
+      if (sc > bestAnsScore) bestAnsScore = sc;
+    });
+    if (bestAnsScore >= 0.72) {
+      submitCarVoiceAnswer(true, primary, targetAns);
+      return;
+    }
+    // Check if spoken text matches one of the 4 choices closely
+    let bestChoice = ``;
+    let bestChoiceScore = 0;
+    choices.forEach(ch => {
+      const chNorm = normalizeEnglishForSpeech(ch);
+      alts.forEach(a => {
+        const sc = calcEnWordSimilarity(normalizeEnglishForSpeech(a), chNorm);
+        if (sc > bestChoiceScore) { bestChoiceScore = sc; bestChoice = ch; }
+      });
+    });
+    if (bestChoiceScore >= 0.70) {
+      submitCarVoiceAnswer(bestChoice === targetAns, bestChoice, targetAns);
+    }
+  } else {
+    // 日本語解答の照合（読点区切りの複数訳にも対応）
+    const ansParts = String(targetAns || ``).split(/[，,、\/／]/).map(normalizeJapaneseText).filter(Boolean);
+    const fullTargetNorm = normalizeJapaneseText(targetAns);
+    let bestAnsScore = 0;
+    alts.forEach(a => {
+      const spNorm = normalizeJapaneseText(a);
+      const scFull = calcJaSimilarity(spNorm, fullTargetNorm);
+      if (scFull > bestAnsScore) bestAnsScore = scFull;
+      ansParts.forEach(part => {
+        const scPart = calcJaSimilarity(spNorm, part);
+        if (scPart > bestAnsScore) bestAnsScore = scPart;
+      });
+    });
+    if (bestAnsScore >= 0.58) {
+      submitCarVoiceAnswer(true, primary, targetAns);
+      return;
+    }
+    // 4択の誤答選択肢との明確な一致
+    let bestChoice = ``;
+    let bestChoiceScore = 0;
+    choices.forEach(ch => {
+      const chParts = String(ch || ``).split(/[，,、\/／]/).map(normalizeJapaneseText).filter(Boolean);
+      const chFull = normalizeJapaneseText(ch);
+      alts.forEach(a => {
+        const spNorm = normalizeJapaneseText(a);
+        const sc1 = calcJaSimilarity(spNorm, chFull);
+        if (sc1 > bestChoiceScore) { bestChoiceScore = sc1; bestChoice = ch; }
+        chParts.forEach(p => {
+          const sc2 = calcJaSimilarity(spNorm, p);
+          if (sc2 > bestChoiceScore) { bestChoiceScore = sc2; bestChoice = ch; }
+        });
+      });
+    });
+    if (bestChoiceScore >= 0.65) {
+      submitCarVoiceAnswer(bestChoice === targetAns, bestChoice, targetAns);
+    }
+  }
+}
+
+function submitCarVoiceAnswer(ok, spokenText, targetAns) {
+  if (carSession.answered) return;
+  carSession.answered = true;
+  clearInterval(carSession.timerId);
+  carSession.timerId = null;
+  stopCarRecognition();
+  const sec = carSession.startMs ? (Date.now() - carSession.startMs) / 1000 : 11;
+  finalizeCarAnswer(ok, `[口頭] ${spokenText}`, sec, null, targetAns);
 }
 
 function toggleRevealBox(id, btn, showLabel, hideLabel) {
@@ -2540,9 +3275,12 @@ function submitCarChoice(btnEl, _idx) {
   if (carSession.answered || !btnEl) return;
   const q = carSession.list[carSession.idx];
   if (!q) return;
+  carSession.running = true;
   carSession.answered = true;
   clearInterval(carSession.timerId);
-  const sec = (Date.now() - carSession.startMs) / 1000;
+  carSession.timerId = null;
+  stopCarRecognition();
+  const sec = carSession.startMs ? (Date.now() - carSession.startMs) / 1000 : 0;
   const picked = btnEl.dataset.ans;
   const dir = document.getElementById(`car-direction`).value;
   const eff = getEffectiveQuizData(q, dir, `choice`);
@@ -2554,9 +3292,12 @@ function submitCarDontKnow() {
   if (carSession.answered) return;
   const q = carSession.list[carSession.idx];
   if (!q) return;
+  carSession.running = true;
   carSession.answered = true;
   clearInterval(carSession.timerId);
-  const sec = (Date.now() - carSession.startMs) / 1000;
+  carSession.timerId = null;
+  stopCarRecognition();
+  const sec = carSession.startMs ? (Date.now() - carSession.startMs) / 1000 : 11;
   finalizeCarAnswer(false, `(わからない)`, sec, null);
 }
 
@@ -2588,7 +3329,7 @@ function finalizeCarAnswer(ok, userAns, sec, clickedBtn, explicitAns) {
     type: `choice`
   });
 
-  const timeNote = ok ? (sec <= 10 ? `10秒以内正解（${sec.toFixed(1)}秒）：★+1（上限★2）` : `10秒超過正解（${sec.toFixed(1)}秒）：★+0`) : `誤答：★0へリセット（分類: ${mistag}）`;
+  const timeNote = ok ? (sec <= 10 ? `10秒以内正解（${Math.min(10, sec).toFixed(1)}秒）：★+1（上限★2）` : `10秒経過正解：★+0`) : `誤答：★0へリセット（分類: ${mistag}）`;
   const fb = document.getElementById(`car-feedback-area`);
   if (fb) {
     fb.innerHTML = `
@@ -2597,14 +3338,24 @@ function finalizeCarAnswer(ok, userAns, sec, clickedBtn, explicitAns) {
         <span>${timeNote}</span>
         <div><strong>模範解答:</strong> ${escapeHtml(targetAns)}</div>
         <div>${escapeHtml(q.exp)}</div>
-        <div class="flex-row">
-          <button type="button" class="btn btn-primary" onclick="nextCarQuestion()">次の問題へ</button>
-          <button type="button" class="btn btn-sm" onclick="playCurrentCarAudio()">音声を再生</button>
-        </div>
       </div>
     `;
   }
-  if (!q.isListening) speakEnglish(q.en, appState.voiceRate);
+
+  // 状態案内＋「答えは〇〇です」を読み上げ後、2秒待たずにすぐ次の問題へ自動進行
+  carIsSpeaking = true;
+  updateCarStatusUi(ok ? `正解` : `不正解`, `答えを読み上げています...`, `判定`);
+  const ansIsEn = isCarAnswerEnglish(q);
+  const verdictPrefix = ok ? `正解。答えは、` : `残念。答えは、`;
+  const seq = ansIsEn
+    ? [{ lang: `ja`, text: verdictPrefix }, { lang: `en`, text: targetAns }]
+    : [{ lang: `ja`, text: `${verdictPrefix}${targetAns}、です。` }];
+
+  speakSequence(seq, appState.voiceRate, () => {
+    carIsSpeaking = false;
+    if (!carSession.running || currentTab !== `car` || carUiMode !== `play`) return;
+    nextCarQuestion();
+  });
 }
 
 function nextCarQuestion() {
@@ -2823,14 +3574,17 @@ function renderStudyQuestion() {
 
   if (ansType === `choice`) {
     studySession.timerId = setInterval(() => {
-      const sec = (Date.now() - studySession.startMs) / 1000;
+      const rawSec = (Date.now() - studySession.startMs) / 1000;
+      const displaySec = Math.min(10, rawSec);
       const bar = document.getElementById(`study-timer-bar`);
       const elEl = document.getElementById(`study-elapsed`);
-      if (elEl) elEl.textContent = sec.toFixed(1);
-      if (bar) bar.style.width = `${Math.max(0, 100 - (sec / 10) * 100)}%`;
-      if (sec > 10) {
+      if (elEl) elEl.textContent = displaySec.toFixed(1);
+      if (bar) bar.style.width = `${Math.max(0, 100 - (displaySec / 10) * 100)}%`;
+      if (rawSec >= 10) {
         const tt = document.getElementById(`study-timer-text`);
-        if (tt) tt.textContent = `10秒超過（正解しても ★+0）`;
+        if (tt) tt.textContent = `10秒経過（時計停止・正解しても ★+0）`;
+        clearInterval(studySession.timerId);
+        studySession.timerId = null;
       }
     }, 150);
   }
@@ -3016,8 +3770,12 @@ function finishSessionEarly(which) {
     ? `[車内] ${document.getElementById(`car-genre`).selectedOptions[0].text}（途中終了）`
     : `[自宅] ${document.getElementById(`study-mode`).selectedOptions[0].text}（途中終了）`;
   commitSessionLog(which, label, sess.results);
-  if (which === `car`) startCarSession();
-  else onStudyConfigChange();
+  if (which === `car`) {
+    carSession.results = [];
+    showCarSetupScreen(false);
+  } else {
+    onStudyConfigChange();
+  }
 }
 
 /* =========================================================
@@ -3954,7 +4712,7 @@ window.addEventListener(`online`, () => { flushUnsentQueue(); });
 document.addEventListener(`DOMContentLoaded`, async () => {
   initMasteryMap();
   await loadInitialState();
-  startCarSession();
+  showCarSetupScreen(false);
   if (appState.gasUrl) {
     syncFromGas(false);
   }
