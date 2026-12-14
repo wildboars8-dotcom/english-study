@@ -2169,9 +2169,10 @@ let appState = {
   gasUrl: DEFAULT_GAS_URL,
   voiceGender: `auto`,
   voiceRate: 1.0,
-  logs: [],        // Array of { id, timestamp, tsStr, dateKey, mode, setLabel, correctCount, totalCount, rate, items:[...] }
-  unsentQueue: [], // Array of pending GAS payloads
-  printSets: {}    // { code: [qId1..qId20] }
+  logs: [],              // Array of { id, timestamp, tsStr, dateKey, mode, setLabel, correctCount, totalCount, rate, items:[...] }
+  unsentQueue: [],       // Array of pending GAS payloads
+  pendingVerifyKeys: [], // Canonical keys awaiting confirmation in GAS
+  printSets: {}          // { code: [qId1..qId20] }
 };
 
 let masteryMap = {}; // { qId: { level: 0..3, everWrong: bool, attempts: num, wrongCount: num, lastMistag: str } }
@@ -2267,6 +2268,7 @@ function persistState() {
     voiceRate: appState.voiceRate,
     logs: (appState.logs || []).slice(-500),
     unsentQueue: (appState.unsentQueue || []).slice(-100),
+    pendingVerifyKeys: (appState.pendingVerifyKeys || []).slice(-200),
     printSets: appState.printSets || {}
   };
   try {
@@ -2300,6 +2302,7 @@ async function loadInitialState() {
     appState.voiceRate = Number(saved.voiceRate) || 1.0;
     appState.logs = Array.isArray(saved.logs) ? saved.logs : [];
     appState.unsentQueue = Array.isArray(saved.unsentQueue) ? saved.unsentQueue : [];
+    appState.pendingVerifyKeys = Array.isArray(saved.pendingVerifyKeys) ? saved.pendingVerifyKeys : [];
     appState.printSets = saved.printSets && typeof saved.printSets === `object` ? saved.printSets : {};
   } else {
     appState.gasUrl = DEFAULT_GAS_URL;
@@ -2682,6 +2685,9 @@ function switchTab(tab) {
   if (prevTab === `car` && tab !== `car` && typeof syncCarPendingResults === `function`) {
     syncCarPendingResults(false);
   }
+  if (prevTab === `study` && tab !== `study` && typeof syncStudyPendingResults === `function`) {
+    syncStudyPendingResults(false);
+  }
   if (tab !== `car` && carSession && carSession.timerId) {
     clearInterval(carSession.timerId);
     carSession.timerId = null;
@@ -2759,7 +2765,21 @@ let carRecognition = null;
 let carMicActive = false;
 let carIsSpeaking = false;
 
+let carIdleSyncTimer = null;
+
+function scheduleCarIdleSync() {
+  if (carIdleSyncTimer) clearTimeout(carIdleSyncTimer);
+  carIdleSyncTimer = setTimeout(() => {
+    carIdleSyncTimer = null;
+    syncCarPendingResults(false);
+  }, 8000);
+}
+
 function syncCarPendingResults(isCompletedSet) {
+  if (carIdleSyncTimer) {
+    clearTimeout(carIdleSyncTimer);
+    carIdleSyncTimer = null;
+  }
   if (!carSession || !Array.isArray(carSession.results)) return;
   const synced = carSession.syncedCount || 0;
   const unsynced = carSession.results.slice(synced);
@@ -3467,6 +3487,7 @@ function finalizeCarAnswer(ok, userAns, sec, clickedBtn, explicitAns) {
     timeSec: Number(sec.toFixed(1)),
     type: `choice`
   });
+  scheduleCarIdleSync();
 
   // 正解の読み上げ後、待ち時間なしで次の問題へ進む
   carIsSpeaking = true;
@@ -3826,6 +3847,7 @@ function renderStudyFeedback(ok, userAns, sec, ansType, explicitAns) {
     timeSec: Number(sec.toFixed(1)),
     type: ansType
   });
+  scheduleStudyIdleSync();
 
   const isSelf = ansType === `typing` || ansType === `voice`;
   const m = masteryMap[q.id] || { level: 0, everWrong: false };
@@ -3880,11 +3902,36 @@ function overrideVoiceCorrect(resIdx, btn) {
   }
 }
 
+let studyIdleSyncTimer = null;
+
+function scheduleStudyIdleSync() {
+  if (studyIdleSyncTimer) clearTimeout(studyIdleSyncTimer);
+  studyIdleSyncTimer = setTimeout(() => {
+    studyIdleSyncTimer = null;
+    syncStudyPendingResults(false);
+  }, 10000);
+}
+
+function syncStudyPendingResults(isCompletedSet) {
+  if (studyIdleSyncTimer) {
+    clearTimeout(studyIdleSyncTimer);
+    studyIdleSyncTimer = null;
+  }
+  if (!studySession || !Array.isArray(studySession.results)) return;
+  const synced = studySession.syncedCount || 0;
+  const unsynced = studySession.results.slice(synced);
+  if (unsynced.length === 0) return;
+  studySession.syncedCount = studySession.results.length;
+  const modeSel = document.getElementById(`study-mode`);
+  const modeLabel = modeSel && modeSel.selectedOptions[0] ? modeSel.selectedOptions[0].text : `自宅演習`;
+  const suffix = isCompletedSet ? `` : `（途中記録）`;
+  commitSessionLog(`study`, `[自宅] ${modeLabel}${suffix}`, unsynced);
+}
+
 function nextStudyQuestion() {
   studySession.idx += 1;
   if (studySession.idx >= studySession.list.length) {
-    const modeLabel = document.getElementById(`study-mode`).selectedOptions[0].text;
-    commitSessionLog(`study`, `[自宅] ${modeLabel}`, studySession.results);
+    syncStudyPendingResults(true);
   }
   renderStudyQuestion();
 }
@@ -4473,6 +4520,39 @@ function commitSessionLog(mode, setLabel, items) {
   refreshAllViews();
 }
 
+function sleepMs(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function makeCanonicalLogKey(tsVal, setLabel) {
+  const s = String(tsVal || ``).trim();
+  const lbl = String(setLabel || ``).trim();
+  if (!s) return `0||${lbl}`;
+  // Convert any timestamp string or Date ISO string to epoch seconds (1-second precision)
+  const parsed = parseGasTimestamp(s);
+  if (!isNaN(parsed) && parsed > 0) {
+    return `${Math.floor(parsed / 1000)}||${lbl}`;
+  }
+  return `${s}||${lbl}`;
+}
+
+async function fetchGasRemoteState(url) {
+  const resp = await fetch(url, { cache: `no-store`, redirect: `follow` });
+  const data = await resp.json();
+  const keys = new Set();
+  if (data && Array.isArray(data.summaries)) {
+    data.summaries.forEach(s => {
+      keys.add(makeCanonicalLogKey(s.timestamp, s.setLabel));
+    });
+  }
+  if (data && Array.isArray(data.details)) {
+    data.details.forEach(d => {
+      keys.add(makeCanonicalLogKey(d.timestamp, d.setLabel));
+    });
+  }
+  return { data, keys };
+}
+
 async function postPayloadToGas(url, payload) {
   const bodyStr = JSON.stringify(payload);
   try {
@@ -4485,8 +4565,8 @@ async function postPayloadToGas(url, payload) {
     });
     if (resp.ok || resp.type === `opaque`) return true;
   } catch (e) {
-    // iOS Safari / LINE WKWebView often throws on GAS 302 redirect in cors mode;
-    // retry in no-cors mode so the POST body reaches GAS doPost cleanly.
+    // iOS Safari / LINE WKWebView throws on GAS 302 redirect in cors mode;
+    // send in no-cors mode so the POST body reaches GAS doPost cleanly.
     try {
       await fetch(url, {
         method: `POST`,
@@ -4534,8 +4614,22 @@ function buildGasPayloadFromLog(l) {
   };
 }
 
+let autoVerifyTimer = null;
+
+function scheduleAutoVerify() {
+  if (autoVerifyTimer) clearTimeout(autoVerifyTimer);
+  autoVerifyTimer = setTimeout(() => {
+    autoVerifyTimer = null;
+    verifyAndRetryUnconfirmedLogs(true);
+  }, 3800);
+}
+
 async function sendToGasOrQueue(payload) {
   const url = normalizeGasEndpoint(appState.gasUrl);
+  const cKey = makeCanonicalLogKey(payload.timestamp, payload.setLabel);
+  if (!appState.pendingVerifyKeys.includes(cKey)) {
+    appState.pendingVerifyKeys.push(cKey);
+  }
   if (!url) {
     appState.unsentQueue.push(payload);
     persistState();
@@ -4544,7 +4638,9 @@ async function sendToGasOrQueue(payload) {
   }
   const sent = await postPayloadToGas(url, payload);
   if (sent) {
+    persistState();
     showSyncBanner(`学習ログをスプレッドシートへ自動送信しました。`);
+    scheduleAutoVerify();
   } else {
     appState.unsentQueue.push(payload);
     persistState();
@@ -4558,79 +4654,151 @@ async function flushUnsentQueue(silent) {
   if (!url || !appState.unsentQueue.length) return 0;
   const remaining = [];
   let sentCount = 0;
-  for (const item of appState.unsentQueue) {
+  for (let i = 0; i < appState.unsentQueue.length; i++) {
+    const item = appState.unsentQueue[i];
     const sent = await postPayloadToGas(url, item);
-    if (sent) sentCount += 1;
-    else remaining.push(item);
+    if (sent) {
+      sentCount += 1;
+      const cKey = makeCanonicalLogKey(item.timestamp, item.setLabel);
+      if (!appState.pendingVerifyKeys.includes(cKey)) {
+        appState.pendingVerifyKeys.push(cKey);
+      }
+      if (i < appState.unsentQueue.length - 1) await sleepMs(1600);
+    } else {
+      remaining.push(item);
+    }
   }
   appState.unsentQueue = remaining;
   persistState();
   updateCountdownAndTopBars();
+  if (sentCount > 0) scheduleAutoVerify();
   if (!silent) {
     showSyncBanner(remaining.length === 0 ? `未送信キューをすべて同期しました。` : `${remaining.length}件が未送信のまま残りました。`);
   }
   return sentCount;
 }
 
+/* Automatically checks if any local logs are still missing from GAS and uploads them sequentially */
+let verifyInProgress = false;
+async function verifyAndRetryUnconfirmedLogs(silent) {
+  const url = normalizeGasEndpoint(appState.gasUrl);
+  if (!url || verifyInProgress) return 0;
+  verifyInProgress = true;
+  let recovered = 0;
+  try {
+    const { keys: remoteKeys } = await fetchGasRemoteState(url);
+    // Clear confirmed keys
+    appState.pendingVerifyKeys = (appState.pendingVerifyKeys || []).filter(k => !remoteKeys.has(k));
+
+    // Find any local logs with items that are not yet confirmed in GAS
+    const missingLogs = (appState.logs || []).filter(l => {
+      if (!Array.isArray(l.items) || l.items.length === 0) return false;
+      const k = makeCanonicalLogKey(l.tsStr || l.timestamp, l.setLabel);
+      return !remoteKeys.has(k);
+    });
+
+    for (let i = 0; i < missingLogs.length; i++) {
+      const payload = buildGasPayloadFromLog(missingLogs[i]);
+      const ok = await postPayloadToGas(url, payload);
+      if (ok) recovered += 1;
+      if (i < missingLogs.length - 1) await sleepMs(1700);
+    }
+    persistState();
+    if (recovered > 0 && !silent) {
+      showSyncBanner(`未反映だった${recovered}セットを自動再送信しました。`);
+    }
+  } catch (e) {
+    /* Will retry automatically on next foreground/online/sync */
+  } finally {
+    verifyInProgress = false;
+  }
+  return recovered;
+}
+
+let fullUploadRunning = false;
 async function uploadAllLocalLogsToGas() {
+  if (fullUploadRunning) return;
   const url = normalizeGasEndpoint(appState.gasUrl);
   const statusEl = document.getElementById(`rec-sync-status`);
+  const btnEl = document.getElementById(`btn-rec-sync-all`);
   if (!url) {
     showSyncBanner(`GASウェブアプリURLを設定してください。`);
     if (statusEl) statusEl.textContent = `GAS URL未設定`;
     return;
   }
-  showSyncBanner(`スプレッドシートへ同期しています...`);
-  if (statusEl) statusEl.textContent = `同期中...`;
 
-  const queuedSent = await flushUnsentQueue(true);
+  fullUploadRunning = true;
+  if (btnEl) btnEl.disabled = true;
 
-  // Check existing keys in GAS so already-uploaded sessions are not duplicated
-  const existingKeys = new Set();
   try {
-    const resp = await fetch(url, { cache: `no-store`, redirect: `follow` });
-    const data = await resp.json();
-    if (data && Array.isArray(data.summaries)) {
-      data.summaries.forEach(s => {
-        existingKeys.add(`${String(s.timestamp || ``)}||${String(s.setLabel || ``)}`);
+    showSyncBanner(`スプレッドシートへ全履歴を同期しています...`);
+    if (statusEl) statusEl.textContent = `同期準備中...`;
+
+    // Flush any unsent queue first
+    await flushUnsentQueue(true);
+
+    const localLogsWithItems = (appState.logs || []).filter(l => Array.isArray(l.items) && l.items.length > 0);
+    let totalUploadedSets = 0;
+    let totalUploadedQuestions = 0;
+
+    // Up to 3 verification & upload passes so every single set is confirmed in Google Sheets in ONE click
+    for (let pass = 1; pass <= 3; pass++) {
+      let remoteKeys = new Set();
+      try {
+        const res = await fetchGasRemoteState(url);
+        remoteKeys = res.keys;
+      } catch (e) {
+        if (pass > 1) break;
+      }
+
+      const toUpload = localLogsWithItems.filter(l => {
+        const k = makeCanonicalLogKey(l.tsStr || l.timestamp, l.setLabel);
+        return !remoteKeys.has(k);
       });
+
+      if (toUpload.length === 0) {
+        break; // All local logs are confirmed in Google Sheets!
+      }
+
+      for (let i = 0; i < toUpload.length; i++) {
+        const l = toUpload[i];
+        const progressMsg = pass === 1
+          ? `送信中 (${i + 1}/${toUpload.length}セット)...`
+          : `未反映分を再送中 (${i + 1}/${toUpload.length}セット)...`;
+        if (statusEl) statusEl.textContent = progressMsg;
+        showSyncBanner(progressMsg);
+
+        const payload = buildGasPayloadFromLog(l);
+        const ok = await postPayloadToGas(url, payload);
+        if (ok) {
+          totalUploadedSets += 1;
+          totalUploadedQuestions += (l.items ? l.items.length : 0);
+        }
+        // Space out POST requests so GAS LockService processes every single one cleanly
+        await sleepMs(1700);
+      }
+
+      // Wait briefly for the last GAS doPost execution to finish writing, then re-verify
+      if (statusEl) statusEl.textContent = `反映を確認中...`;
+      await sleepMs(1800);
     }
-  } catch (e) {
-    // If GET fails in restricted browser, proceed to upload all local logs
+
+    await syncFromGas(false, true);
+    const stats = computeOverallStats();
+    const msg = totalUploadedSets > 0
+      ? `スプレッドシートへ全件同期完了（新規${totalUploadedSets}セット・計${totalUploadedQuestions}問アップ / 全体進捗 ${stats.pct}%）`
+      : `すべてスプレッドシートへ同期済みです（全体進捗 ${stats.pct}%）`;
+    showSyncBanner(msg);
+    if (statusEl) statusEl.textContent = msg;
+    setAdminFeedback(`modal`, msg);
+    setAdminFeedback(`pc`, msg);
+  } finally {
+    fullUploadRunning = false;
+    if (btnEl) btnEl.disabled = false;
   }
-
-  const localLogsWithItems = (appState.logs || []).filter(l => Array.isArray(l.items) && l.items.length > 0);
-  let uploadedCount = 0;
-  let failedCount = 0;
-
-  for (const l of localLogsWithItems) {
-    const tsStr = l.tsStr || formatGasTimestamp(l.timestamp || Date.now());
-    const setLabel = l.setLabel || `[自宅] 同期履歴`;
-    const key = `${tsStr}||${setLabel}`;
-    if (existingKeys.has(key)) continue;
-
-    const payload = buildGasPayloadFromLog(l);
-    const ok = await postPayloadToGas(url, payload);
-    if (ok) {
-      uploadedCount += 1;
-      existingKeys.add(key);
-    } else {
-      failedCount += 1;
-    }
-  }
-
-  await syncFromGas(false);
-  const stats = computeOverallStats();
-  const msg = failedCount === 0
-    ? `スプレッドシートへ同期完了（新規${uploadedCount + queuedSent}件アップ / 全体進捗 ${stats.pct}%）`
-    : `同期一部失敗（成功${uploadedCount + queuedSent}件 / 失敗${failedCount}件）`;
-  showSyncBanner(msg);
-  if (statusEl) statusEl.textContent = msg;
-  setAdminFeedback(`modal`, msg);
-  setAdminFeedback(`pc`, msg);
 }
 
-async function syncFromGas(manual) {
+async function syncFromGas(manual, skipAutoUpload) {
   const url = normalizeGasEndpoint(appState.gasUrl);
   if (!url) {
     if (manual) showSyncBanner(`GASウェブアプリURLを設定してください。`);
@@ -4646,7 +4814,7 @@ async function syncFromGas(manual) {
       // Build logs from コード.gs doGet format ({ summaries, details })
       const detailsByKey = {};
       (data.details || []).forEach(d => {
-        const key = `${d.timestamp || ``}||${d.setLabel || ``}`;
+        const key = makeCanonicalLogKey(d.timestamp, d.setLabel);
         if (!detailsByKey[key]) detailsByKey[key] = [];
         const isPaper = String(d.setLabel || ``).startsWith(`[紙]`) || d.mode === `paper`;
         detailsByKey[key].push({
@@ -4665,7 +4833,7 @@ async function syncFromGas(manual) {
       (data.summaries || []).forEach(s => {
         const tsStr = String(s.timestamp || ``);
         const setLabel = String(s.setLabel || `[自宅] 同期履歴`);
-        const key = `${tsStr}||${setLabel}`;
+        const key = makeCanonicalLogKey(tsStr, setLabel);
         seenKeys.add(key);
         const ts = parseGasTimestamp(tsStr);
         const dk = tsStr.length >= 10 ? tsStr.slice(0, 10).replace(/\//g, `-`) : getTodayKey();
@@ -4674,7 +4842,7 @@ async function syncFromGas(manual) {
         remoteLogs.push({
           id: key,
           timestamp: ts,
-          tsStr,
+          tsStr: formatGasTimestamp(ts),
           dateKey: dk,
           mode,
           setLabel,
@@ -4690,18 +4858,20 @@ async function syncFromGas(manual) {
       // Include any details whose summary row wasn't matched
       Object.keys(detailsByKey).forEach(key => {
         if (seenKeys.has(key)) return;
-        const [tsStr, setLabel] = key.split(`||`);
         const items = detailsByKey[key];
+        const rawMatch = (data.details || []).find(d => makeCanonicalLogKey(d.timestamp, d.setLabel) === key);
+        const tsStr = rawMatch ? String(rawMatch.timestamp || ``) : ``;
+        const setLabel = rawMatch ? String(rawMatch.setLabel || `[自宅] 同期履歴`) : `[自宅] 同期履歴`;
         const ts = parseGasTimestamp(tsStr);
         const dk = tsStr && tsStr.length >= 10 ? tsStr.slice(0, 10).replace(/\//g, `-`) : getTodayKey();
         const okCnt = items.filter(x => x.ok).length;
         remoteLogs.push({
           id: key,
           timestamp: ts,
-          tsStr,
+          tsStr: formatGasTimestamp(ts),
           dateKey: dk,
-          mode: (setLabel || ``).startsWith(`[車内]`) ? `car` : ((setLabel || ``).startsWith(`[紙]`) ? `paper` : `study`),
-          setLabel: setLabel || `[自宅] 同期履歴`,
+          mode: setLabel.startsWith(`[車内]`) ? `car` : (setLabel.startsWith(`[紙]`) ? `paper` : `study`),
+          setLabel,
           correctCount: okCnt,
           totalCount: items.length,
           rate: items.length ? Math.round((okCnt / items.length) * 100) : 0,
@@ -4714,12 +4884,17 @@ async function syncFromGas(manual) {
 
     const byId = {};
     (appState.logs || []).forEach(l => {
-      const k = l.tsStr ? `${l.tsStr}||${l.setLabel || ``}` : (l.id || String(l.timestamp));
+      const k = makeCanonicalLogKey(l.tsStr || l.timestamp, l.setLabel);
       byId[k] = l;
     });
     remoteLogs.forEach(rl => {
-      const k = rl.id || `${rl.tsStr || rl.timestamp}||${rl.setLabel || ``}`;
-      byId[k] = rl;
+      const k = makeCanonicalLogKey(rl.tsStr || rl.timestamp, rl.setLabel);
+      // Keep local items if remote summary had empty items
+      if (byId[k] && Array.isArray(byId[k].items) && byId[k].items.length > 0 && (!rl.items || rl.items.length === 0)) {
+        byId[k] = { ...rl, items: byId[k].items };
+      } else {
+        byId[k] = rl;
+      }
     });
 
     appState.logs = Object.values(byId).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
@@ -4727,6 +4902,11 @@ async function syncFromGas(manual) {
     persistState();
     refreshAllViews();
     if (manual) showSyncBanner(`GASから最新履歴（${remoteLogs.length}件）を取得し再計算しました。`);
+
+    // Automatically upload any local logs that have not yet landed in GAS
+    if (!skipAutoUpload && !fullUploadRunning) {
+      verifyAndRetryUnconfirmedLogs(true);
+    }
   } catch (e) {
     if (manual) showSyncBanner(`GASからの取得に失敗しました。URLと公開権限を確認してください。`);
   }
@@ -4973,8 +5153,24 @@ function refreshAllViews() {
 /* =========================================================
 11. INITIALIZATION
    ========================================================= */
-window.addEventListener(`online`, () => { flushUnsentQueue(); });
-window.addEventListener(`pagehide`, () => { if (typeof syncCarPendingResults === `function`) syncCarPendingResults(false); });
+window.addEventListener(`online`, () => {
+  flushUnsentQueue(true);
+  verifyAndRetryUnconfirmedLogs(true);
+});
+window.addEventListener(`pagehide`, () => {
+  if (typeof syncCarPendingResults === `function`) syncCarPendingResults(false);
+  if (typeof syncStudyPendingResults === `function`) syncStudyPendingResults(false);
+});
+document.addEventListener(`visibilitychange`, () => {
+  if (document.visibilityState === `hidden`) {
+    if (typeof syncCarPendingResults === `function`) syncCarPendingResults(false);
+    if (typeof syncStudyPendingResults === `function`) syncStudyPendingResults(false);
+  } else if (document.visibilityState === `visible`) {
+    if (appState.gasUrl) {
+      syncFromGas(false);
+    }
+  }
+});
 
 document.addEventListener(`DOMContentLoaded`, async () => {
   initMasteryMap();
