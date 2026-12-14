@@ -1330,6 +1330,11 @@ table.data-table th {
               </div>
             </div>
             <div id="rec-overall-bar" style="margin-top: var(--space-md);"></div>
+            <div class="flex-row" style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline);">
+              <button type="button" class="btn btn-primary" id="btn-rec-sync-all" onclick="uploadAllLocalLogsToGas()">スプレッドシートへ同期（全履歴アップ）</button>
+              <button type="button" class="btn btn-soft" onclick="syncFromGas(true)">最新を取得</button>
+              <span class="label" id="rec-sync-status" style="margin:0;"></span>
+            </div>
           </div>
 
           <div class="panel">
@@ -1394,7 +1399,8 @@ table.data-table th {
               <span class="badge" id="pc-aside-queue">0件</span>
             </div>
             <div class="flex-row">
-              <button type="button" class="btn btn-sm btn-primary" onclick="flushUnsentQueue()">キューを再送信</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="uploadAllLocalLogsToGas()">スプレッドシートへ一括同期</button>
+              <button type="button" class="btn btn-sm" onclick="flushUnsentQueue()">キュー再送信</button>
               <button type="button" class="btn btn-sm" onclick="copyNotebookLmLog()">NotebookLM用ログコピー</button>
             </div>
             <div id="pc-aside-msg" class="label" style="margin:0;"></div>
@@ -1587,8 +1593,12 @@ table.data-table th {
       <div class="panel grid-gap-sm">
         <span class="label">NotebookLM追記用ログ出力 / 手動ログ取り込み</span>
         <div class="flex-row">
-          <button type="button" class="btn btn-sm btn-primary" onclick="copyNotebookLmLog()">NotebookLM追記用ログをコピー</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="uploadAllLocalLogsToGas()">スプレッドシートへ一括同期（全履歴アップ）</button>
           <button type="button" class="btn btn-sm" onclick="flushUnsentQueue()">未送信キュー再送信</button>
+        </div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-sm btn-soft" onclick="copyNotebookLmLog()">NotebookLM追記用ログをコピー</button>
+          <button type="button" class="btn btn-sm" onclick="copyFullBackupJson()">全履歴データ(JSON)をコピー</button>
         </div>
         <label class="label" for="modal-manual-import">手動採点ログ取り込み（JSON / TSV）</label>
         <textarea class="textarea" id="modal-manual-import" placeholder="Q001	1&#10;Q002	0"></textarea>
@@ -4463,6 +4473,67 @@ function commitSessionLog(mode, setLabel, items) {
   refreshAllViews();
 }
 
+async function postPayloadToGas(url, payload) {
+  const bodyStr = JSON.stringify(payload);
+  try {
+    const resp = await fetch(url, {
+      method: `POST`,
+      mode: `cors`,
+      redirect: `follow`,
+      headers: { 'Content-Type': `text/plain;charset=utf-8` },
+      body: bodyStr
+    });
+    if (resp.ok || resp.type === `opaque`) return true;
+  } catch (e) {
+    // iOS Safari / LINE WKWebView often throws on GAS 302 redirect in cors mode;
+    // retry in no-cors mode so the POST body reaches GAS doPost cleanly.
+    try {
+      await fetch(url, {
+        method: `POST`,
+        mode: `no-cors`,
+        headers: { 'Content-Type': `text/plain;charset=utf-8` },
+        body: bodyStr
+      });
+      return true;
+    } catch (e2) {
+      return false;
+    }
+  }
+  return false;
+}
+
+function buildGasPayloadFromLog(l) {
+  const tsStr = l.tsStr || formatGasTimestamp(l.timestamp || Date.now());
+  const setLabel = l.setLabel || `[自宅] 同期履歴`;
+  const gasItems = (l.items || []).map(it => {
+    const q = QUESTIONS.find(x => x.id === it.qId);
+    return {
+      qId: it.qId,
+      result: it.ok ? `〇` : `×`,
+      ok: !!it.ok,
+      mistakeTag: it.ok ? `` : (it.mistag || it.mistakeTag || ``),
+      userAns: it.userAns || ``,
+      correctAns: it.correctAns || (q ? q.ans : ``),
+      reason: it.reason || ``,
+      mode: it.type || it.mode || `choice`,
+      elapsedSec: it.timeSec !== undefined ? it.timeSec : (it.elapsedSec !== undefined ? it.elapsedSec : ``)
+    };
+  });
+  const okCnt = gasItems.filter(x => x.ok).length;
+  const totCnt = gasItems.length;
+  return {
+    action: `save_study_log`,
+    timestamp: tsStr,
+    setLabel,
+    correctCount: l.correctCount !== undefined ? l.correctCount : okCnt,
+    totalCount: l.totalCount !== undefined ? l.totalCount : totCnt,
+    rate: l.rate !== undefined ? l.rate : (totCnt ? Math.round((okCnt / totCnt) * 100) : 0),
+    praise: l.praise || `着実に積み上がっています。`,
+    advice: l.advice || `この調子で続けましょう。`,
+    items: gasItems
+  };
+}
+
 async function sendToGasOrQueue(payload) {
   const url = normalizeGasEndpoint(appState.gasUrl);
   if (!url) {
@@ -4471,15 +4542,10 @@ async function sendToGasOrQueue(payload) {
     updateCountdownAndTopBars();
     return;
   }
-  try {
-    const resp = await fetch(url, {
-      method: `POST`,
-      headers: { 'Content-Type': `text/plain;charset=utf-8` },
-      body: JSON.stringify(payload)
-    });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const sent = await postPayloadToGas(url, payload);
+  if (sent) {
     showSyncBanner(`学習ログをスプレッドシートへ自動送信しました。`);
-  } catch (e) {
+  } else {
     appState.unsentQueue.push(payload);
     persistState();
     updateCountdownAndTopBars();
@@ -4487,26 +4553,81 @@ async function sendToGasOrQueue(payload) {
   }
 }
 
-async function flushUnsentQueue() {
+async function flushUnsentQueue(silent) {
   const url = normalizeGasEndpoint(appState.gasUrl);
-  if (!url || !appState.unsentQueue.length) return;
+  if (!url || !appState.unsentQueue.length) return 0;
   const remaining = [];
+  let sentCount = 0;
   for (const item of appState.unsentQueue) {
-    try {
-      const resp = await fetch(url, {
-        method: `POST`,
-        headers: { 'Content-Type': `text/plain;charset=utf-8` },
-        body: JSON.stringify(item)
-      });
-      if (!resp.ok) remaining.push(item);
-    } catch (e) {
-      remaining.push(item);
-    }
+    const sent = await postPayloadToGas(url, item);
+    if (sent) sentCount += 1;
+    else remaining.push(item);
   }
   appState.unsentQueue = remaining;
   persistState();
   updateCountdownAndTopBars();
-  showSyncBanner(remaining.length === 0 ? `未送信キューをすべて同期しました。` : `${remaining.length}件が未送信のまま残りました。`);
+  if (!silent) {
+    showSyncBanner(remaining.length === 0 ? `未送信キューをすべて同期しました。` : `${remaining.length}件が未送信のまま残りました。`);
+  }
+  return sentCount;
+}
+
+async function uploadAllLocalLogsToGas() {
+  const url = normalizeGasEndpoint(appState.gasUrl);
+  const statusEl = document.getElementById(`rec-sync-status`);
+  if (!url) {
+    showSyncBanner(`GASウェブアプリURLを設定してください。`);
+    if (statusEl) statusEl.textContent = `GAS URL未設定`;
+    return;
+  }
+  showSyncBanner(`スプレッドシートへ同期しています...`);
+  if (statusEl) statusEl.textContent = `同期中...`;
+
+  const queuedSent = await flushUnsentQueue(true);
+
+  // Check existing keys in GAS so already-uploaded sessions are not duplicated
+  const existingKeys = new Set();
+  try {
+    const resp = await fetch(url, { cache: `no-store`, redirect: `follow` });
+    const data = await resp.json();
+    if (data && Array.isArray(data.summaries)) {
+      data.summaries.forEach(s => {
+        existingKeys.add(`${String(s.timestamp || ``)}||${String(s.setLabel || ``)}`);
+      });
+    }
+  } catch (e) {
+    // If GET fails in restricted browser, proceed to upload all local logs
+  }
+
+  const localLogsWithItems = (appState.logs || []).filter(l => Array.isArray(l.items) && l.items.length > 0);
+  let uploadedCount = 0;
+  let failedCount = 0;
+
+  for (const l of localLogsWithItems) {
+    const tsStr = l.tsStr || formatGasTimestamp(l.timestamp || Date.now());
+    const setLabel = l.setLabel || `[自宅] 同期履歴`;
+    const key = `${tsStr}||${setLabel}`;
+    if (existingKeys.has(key)) continue;
+
+    const payload = buildGasPayloadFromLog(l);
+    const ok = await postPayloadToGas(url, payload);
+    if (ok) {
+      uploadedCount += 1;
+      existingKeys.add(key);
+    } else {
+      failedCount += 1;
+    }
+  }
+
+  await syncFromGas(false);
+  const stats = computeOverallStats();
+  const msg = failedCount === 0
+    ? `スプレッドシートへ同期完了（新規${uploadedCount + queuedSent}件アップ / 全体進捗 ${stats.pct}%）`
+    : `同期一部失敗（成功${uploadedCount + queuedSent}件 / 失敗${failedCount}件）`;
+  showSyncBanner(msg);
+  if (statusEl) statusEl.textContent = msg;
+  setAdminFeedback(`modal`, msg);
+  setAdminFeedback(`pc`, msg);
 }
 
 async function syncFromGas(manual) {
@@ -4515,9 +4636,9 @@ async function syncFromGas(manual) {
     if (manual) showSyncBanner(`GASウェブアプリURLを設定してください。`);
     return;
   }
-  await flushUnsentQueue();
+  await flushUnsentQueue(true);
   try {
-    const resp = await fetch(url);
+    const resp = await fetch(url, { cache: `no-store`, redirect: `follow` });
     const data = await resp.json();
 
     let remoteLogs = [];
@@ -4732,6 +4853,15 @@ function copyNotebookLmLog() {
   copyTextToClipboard(text, `NotebookLM追記用ログをコピーしました。`);
 }
 
+function copyFullBackupJson() {
+  const backup = {
+    logs: appState.logs || [],
+    unsentQueue: appState.unsentQueue || [],
+    printSets: appState.printSets || {}
+  };
+  copyTextToClipboard(JSON.stringify(backup), `全学習履歴データ(JSON)をコピーしました。Safariの「手動採点ログ取り込み」に貼り付けて復元できます。`);
+}
+
 function importManualLog(src) {
   const ta = document.getElementById(`${src}-manual-import`);
   if (!ta || !ta.value.trim()) return;
@@ -4740,6 +4870,26 @@ function importManualLog(src) {
   if (raw.startsWith(`[`) || raw.startsWith(`{`)) {
     try {
       const parsed = JSON.parse(raw);
+      if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.logs)) {
+        const byId = {};
+        (appState.logs || []).forEach(l => {
+          const k = l.tsStr ? `${l.tsStr}||${l.setLabel || ``}` : (l.id || String(l.timestamp));
+          byId[k] = l;
+        });
+        parsed.logs.forEach(l => {
+          const k = l.tsStr ? `${l.tsStr}||${l.setLabel || ``}` : (l.id || String(l.timestamp));
+          byId[k] = l;
+        });
+        appState.logs = Object.values(byId).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+        recomputeMasteryFromHistory();
+        persistState();
+        refreshAllViews();
+        ta.value = ``;
+        const stats = computeOverallStats();
+        setAdminFeedback(src, `全履歴バックアップを復元しました（全体進捗 ${stats.pct}%）。`);
+        showSyncBanner(`学習履歴を復元しました（全体進捗 ${stats.pct}%）。`);
+        return;
+      }
       const arr = Array.isArray(parsed) ? parsed : (parsed.items || []);
       arr.forEach(it => {
         if (it.qId) items.push({ qId: it.qId, ok: !!it.ok, mistag: it.mistag || it.mistakeTag || ``, type: it.type || `paper` });
