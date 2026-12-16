@@ -10,20 +10,20 @@
   <style>
 :root {
   color-scheme: light;
-  --background: #f2f8fc;
+  --background: #f3f6fc;
   --surface-container-low: #ffffff;
-  --surface-container: #eaf4fa;
-  --surface-container-high: #dcedf7;
-  --on-surface: #1e2a35;
-  --on-surface-variant: #526677;
-  --outline: #bdd5e6;
-  --outline-variant: #d6e7f3;
-  --primary: #2b7cb3;
+  --surface-container: #ebf0fa;
+  --surface-container-high: #dde6f7;
+  --on-surface: #1d2536;
+  --on-surface-variant: #4f5e7a;
+  --outline: #bcc9e6;
+  --outline-variant: #d6e0f5;
+  --primary: #3366cc;
   --on-primary: #ffffff;
-  --primary-container: #e1f0fa;
-  --on-primary-container: #1b557d;
-  --secondary: #3c6e91;
-  --tertiary: #4ea1d3;
+  --primary-container: #e0e9fa;
+  --on-primary-container: #1d3f85;
+  --secondary: #446699;
+  --tertiary: #5584db;
   --error: #b43b49;
   --on-error: #ffffff;
   --positive: #3b7a57;
@@ -31,19 +31,19 @@
   --warning: #a66a2c;
   --warning-bg: #fcf4e8;
   --error-bg: #fbecee;
-  --focus: #2b7cb3;
+  --focus: #3366cc;
 
   /* 4-stage mastery bar colors */
-  --m3-color: #2b7cb3;
-  --m2-color: #4ea1d3;
-  --m1-color: #a9d6f0;
-  --m0-color: #e1e8ed;
+  --m3-color: #2956b2;
+  --m2-color: #5584db;
+  --m1-color: #adc6f5;
+  --m0-color: #e2e6ef;
 
-  --data-1: #2b7cb3;
-  --data-2: #4ea1d3;
-  --data-3: #3c6e91;
-  --data-4: #7ec0e6;
-  --data-context: #e1e8ed;
+  --data-1: #3366cc;
+  --data-2: #5584db;
+  --data-3: #446699;
+  --data-4: #85a8eb;
+  --data-context: #e2e6ef;
 
   --font-headline: 'Noto Sans JP', 'Outfit', sans-serif;
   --font-body: 'Noto Sans JP', 'Outfit', sans-serif;
@@ -598,7 +598,7 @@ table.data-table th {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(30, 42, 53, 0.45);
+  background: rgba(29, 37, 54, 0.45);
   z-index: 90;
   display: none;
   align-items: center;
@@ -918,7 +918,7 @@ table.data-table th {
   background: var(--primary);
   border-color: var(--on-primary-container);
   color: var(--on-primary);
-  box-shadow: 0 0 0 3px rgba(43, 124, 179, 0.28);
+  box-shadow: 0 0 0 3px rgba(51, 102, 204, 0.28);
 }
 .car-listening-tools {
   display: flex;
@@ -975,6 +975,98 @@ table.data-table th {
     min-height: 58px;
     height: 58px;
   }
+}
+
+
+/* Drag-and-Drop Word/Idiom Ordering Zone (PC & iPhone Touch) */
+.dnd-area-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin-bottom: 4px;
+}
+.dnd-dropzone {
+  min-height: 76px;
+  padding: 10px;
+  border: 2px dashed var(--outline);
+  border-radius: var(--rounded-lg);
+  background: var(--surface-container);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  align-content: flex-start;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.dnd-dropzone.is-drag-over {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  border-style: solid;
+}
+.dnd-poolzone {
+  min-height: 68px;
+  padding: 10px;
+  border: var(--hairline-control);
+  border-radius: var(--rounded-lg);
+  background: var(--surface-container-low);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  align-content: flex-start;
+}
+.dnd-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: var(--rounded);
+  border: 2px solid var(--primary);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-en);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: transform 80ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+.dnd-tile:active {
+  cursor: grabbing;
+}
+.dnd-tile.in-answer {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+}
+.dnd-tile.is-dragging {
+  opacity: 0.4;
+}
+.dnd-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  padding: 8px 16px;
+  border-radius: var(--rounded);
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-en);
+  font-size: 1.08rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(29, 37, 54, 0.25);
+  transform: translate(-50%, -55%) scale(1.05);
+}
+.dnd-placeholder {
+  color: var(--on-surface-variant);
+  font-size: 0.88rem;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1141,79 +1233,90 @@ table.data-table th {
 
         <!-- TAB 2: 学習タブ -->
         <section id="view-study" class="grid-gap-md hidden">
-          <div class="panel">
+          <!-- 学習モード 設定画面 -->
+          <div id="study-setup-panel" class="panel grid-gap-md">
             <div class="panel-title">
-              <span>自宅演習・本文・弱点補強</span>
-              <button type="button" class="btn btn-sm mobile-filter-toggle" onclick="toggleMobileFilters()">条件を変更</button>
+              <span>学習モード 設定</span>
+              <span class="badge">4択・穴埋め・並べ替え・作文</span>
             </div>
-            <div id="study-filters-box" class="mobile-collapsible-filters">
-              <div class="field-grid">
-                <div>
-                  <label class="label" for="study-mode">学習メニュー</label>
-                  <select class="select" id="study-mode" onchange="onStudyConfigChange()">
-                    <option value="pattern">パターン演習（7分野650問＋条件英作文50問）</option>
-                    <option value="vocab">単語・熟語（一覧カード＆テスト）</option>
-                    <option value="passage">本文全訳・文法（1文ごと解説）</option>
-                    <option value="weak">苦手復習（★0優先・ミスタグ別）</option>
-                    <option value="mock">直前予想テスト（20問）</option>
-                  </select>
-                </div>
-                <div id="study-unit-wrap">
-                  <label class="label" for="study-unit">単元・分野</label>
-                  <select class="select" id="study-unit" onchange="onStudyConfigChange()">
-                    <option value="all">すべて（全700問）</option>
-                    <option value="U1">単語・熟語マスター（130問）</option>
-                    <option value="U2">分詞の形容詞的用法（90問）</option>
-                    <option value="U3">関係代名詞・接触節（120問）</option>
-                    <option value="U4">間接疑問文（80問）</option>
-                    <option value="U5">原形不定詞・使役・知覚・SVOC（80問）</option>
-                    <option value="U6">仮定法 I wish / If I were（80問）</option>
-                    <option value="U7">学年末総合・読解・会話（70問）</option>
-                    <option value="U8">条件英作文・書き換え（50問）</option>
-                  </select>
-                </div>
-                <div id="study-mastery-wrap">
-                  <label class="label" for="study-mastery">習熟度フィルター</label>
-                  <select class="select" id="study-mastery" onchange="onStudyConfigChange()">
-                    <option value="exclude3">★3（卒業済み）を除外</option>
-                    <option value="only0">★0優先</option>
-                    <option value="1to2">★1〜2仕上げ</option>
-                    <option value="all">すべて</option>
-                  </select>
-                </div>
-                <div id="study-mistag-wrap">
-                  <label class="label" for="study-mistag">ミスタグ絞り込み</label>
-                  <select class="select" id="study-mistag" onchange="onStudyConfigChange()">
-                    <option value="all">すべてのミスタグ</option>
-                    <option value="時制・三単現">時制・三単現</option>
-                    <option value="語順・語法">語順・語法</option>
-                    <option value="スペル・つづり">スペル・つづり</option>
-                    <option value="読解・ひっかけ">読解・ひっかけ</option>
-                  </select>
-                </div>
-                <div id="study-answer-type-wrap">
-                  <label class="label" for="study-answer-type">解答方式</label>
-                  <select class="select" id="study-answer-type" onchange="onStudyConfigChange()">
-                    <option value="choice">選択式（4択／10秒判定）</option>
-                    <option value="typing">タイピング（自力・整序チップ対応）</option>
-                    <option value="voice">音声入力（iPhoneマイク最適化）</option>
-                  </select>
-                </div>
-                <div id="study-dir-wrap">
-                  <label class="label" for="study-dir">出題方向</label>
-                  <select class="select" id="study-dir" onchange="onStudyConfigChange()">
-                    <option value="ja2en">日 → 英（アウトプット）</option>
-                    <option value="en2ja">英 → 日（意味・読解）</option>
-                  </select>
-                </div>
+            <div class="field-grid">
+              <div>
+                <label class="label" for="study-mode">学習メニュー</label>
+                <select class="select" id="study-mode" onchange="onStudySetupFieldChange()">
+                  <option value="pattern">パターン演習（7分野650問＋条件英作文50問）</option>
+                  <option value="vocab">単語・熟語（一覧カード＆テスト）</option>
+                  <option value="passage">本文全訳・文法（1文ごと解説）</option>
+                  <option value="weak">苦手復習（★0優先・ミスタグ別）</option>
+                  <option value="mock">直前予想テスト（20問）</option>
+                </select>
+              </div>
+              <div id="study-unit-wrap">
+                <label class="label" for="study-unit">単元・分野</label>
+                <select class="select" id="study-unit">
+                  <option value="all">すべて（全700問）</option>
+                  <option value="U1">単語・熟語マスター（130問）</option>
+                  <option value="U2">分詞の形容詞的用法（90問）</option>
+                  <option value="U3">関係代名詞・接触節（120問）</option>
+                  <option value="U4">間接疑問文（80問）</option>
+                  <option value="U5">原形不定詞・使役・知覚・SVOC（80問）</option>
+                  <option value="U6">仮定法 I wish / If I were（80問）</option>
+                  <option value="U7">学年末総合・読解・会話（70問）</option>
+                  <option value="U8">条件英作文・書き換え（50問）</option>
+                </select>
+              </div>
+              <div id="study-mastery-wrap">
+                <label class="label" for="study-mastery">習熟度フィルター</label>
+                <select class="select" id="study-mastery">
+                  <option value="exclude3">★3（卒業済み）を除外</option>
+                  <option value="only0">★0優先</option>
+                  <option value="1to2">★1〜2仕上げ</option>
+                  <option value="all">すべて</option>
+                </select>
+              </div>
+              <div id="study-mistag-wrap" class="hidden">
+                <label class="label" for="study-mistag">ミスタグ絞り込み</label>
+                <select class="select" id="study-mistag">
+                  <option value="all">すべてのミスタグ</option>
+                  <option value="時制・三単現">時制・三単現</option>
+                  <option value="語順・語法">語順・語法</option>
+                  <option value="スペル・つづり">スペル・つづり</option>
+                  <option value="読解・ひっかけ">読解・ひっかけ</option>
+                </select>
+              </div>
+              <div id="study-answer-type-wrap">
+                <label class="label" for="study-answer-type">解答方式</label>
+                <select class="select" id="study-answer-type">
+                  <option value="choice">4択</option>
+                  <option value="fill">穴埋め（4択で単語・熟語を選択）</option>
+                  <option value="order">並べ替え（ドラッグ＆ドロップ）</option>
+                  <option value="writing">作文（タイピング）</option>
+                </select>
+              </div>
+              <div id="study-dir-wrap">
+                <label class="label" for="study-dir">出題方向</label>
+                <select class="select" id="study-dir">
+                  <option value="ja2en">日 → 英（アウトプット）</option>
+                  <option value="en2ja">英 → 日（意味・読解）</option>
+                </select>
               </div>
             </div>
-            <div id="study-vocab-view-toggle" class="flex-row hidden" style="margin-top: var(--space-sm);">
-              <button type="button" class="btn btn-sm btn-soft" onclick="setVocabSubMode('cards')">単語カード一覧</button>
-              <button type="button" class="btn btn-sm btn-primary" onclick="setVocabSubMode('test')">単語テスト開始</button>
+            <div id="study-vocab-view-toggle" class="hidden">
+              <span class="label">単語・熟語メニューの表示形式</span>
+              <div class="flex-row">
+                <button type="button" class="btn btn-sm btn-primary" id="btn-vocab-sub-test" onclick="setVocabSubMode('test')">単語テスト</button>
+                <button type="button" class="btn btn-sm" id="btn-vocab-sub-cards" onclick="setVocabSubMode('cards')">単語カード一覧</button>
+              </div>
             </div>
+            <div class="status-msg">
+              時間計測なしでじっくり演習できます。問題文の音声は「問題文を読み上げる」ボタンを押したときだけ再生されます。設定に戻るときは画面下部の「学習」タブを押してください。
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" onclick="enterStudyPlayStage()">この条件で学習モードを開始</button>
           </div>
-          <div id="study-stage-area" class="grid-gap-md"></div>
+
+          <!-- 学習モード 問題・学習ステージ（設定画面を閉じて表示） -->
+          <div id="study-play-stage" class="grid-gap-md hidden">
+            <div id="study-stage-area" class="grid-gap-md"></div>
+          </div>
         </section>
 
         <!-- TAB 3: プリントタブ -->
@@ -1822,6 +1925,84 @@ const WRITING_CORES = [
 ];
 
 /* Build deterministic 700-question database (Q001 - Q700) */
+const IDIOM_PHRASE_PATTERNS = [
+  `prevent A from B`, `take care of`, `make an effort`, `make a big difference`, `make a difference`,
+  `be proud of`, `throw away`, `pass away`, `never again`, `in need`,
+  `over there`, `in English`, `the piano`, `in Japan`, `under the tree`,
+  `by Bob`, `on the bench`, `around the world`, `from Tokyo`, `with snow`,
+  `at me`, `this morning`, `in the classroom`, `by my father`, `in Australia`,
+  `by many people`, `very well`, `last week`, `very kind`, `to Kyoto`,
+  `from Track 2`, `many old books`, `like best`, `what time`, `how old`,
+  `to the station`, `in this box`, `a short rest`, `my homework`, `in the park`,
+  `the street`, `wait quietly`, `If I were`, `I wish`, `to school`,
+  `the shelf`, `for five years`, `one hundred years ago`, `something to drink`,
+  `get up early`, `for you`, `to be helped`, `by him`, `our own bags`,
+  `agree with`, `in the sky`, `that hat`, `in French`, `with a dog`,
+  `listen to`, `how to make`, `this dish`, `get to`, `in front of`,
+  `more money`, `a new camera`, `plastic garbage`, `sea creatures`,
+  `Have you ever`, `work together`, `to protect`
+];
+
+function buildOrderChunks(enText) {
+  let clean = String(enText || ``).trim();
+  let endPunct = ``;
+  if (/[.?!]$/.test(clean)) {
+    endPunct = clean.slice(-1);
+    clean = clean.slice(0, -1).trim();
+  }
+  const tokens = clean.split(/\s+/).filter(Boolean);
+  if (tokens.length <= 1) return tokens.map(t => t + endPunct);
+
+  // Merge well-known 2-3 word idioms/phrases so learners drag both words and idioms
+  const chunks = [];
+  let i = 0;
+  while (i < tokens.length) {
+    let matchedLen = 1;
+    for (let len = Math.min(3, tokens.length - i); len >= 2; len--) {
+      const candidate = tokens.slice(i, i + len).join(` `);
+      const candLower = candidate.toLowerCase();
+      if (IDIOM_PHRASE_PATTERNS.some(p => p.toLowerCase() === candLower)) {
+        matchedLen = len;
+        break;
+      }
+    }
+    chunks.push(tokens.slice(i, i + matchedLen).join(` `));
+    i += matchedLen;
+  }
+  if (chunks.length > 0 && endPunct) {
+    chunks[chunks.length - 1] = chunks[chunks.length - 1] + endPunct;
+  }
+  return chunks;
+}
+
+const WRITING_FILL_SPECS = [
+  [`singing over there`, [`sang over there`, `sings over there`, `to sing over there`]],
+  [`made by`, [`making by`, `makes by`, `make by`]],
+  [`who plays`, [`which plays`, `who play`, `playing`]],
+  [`I read`, [`read I`, `who read`, `reading`]],
+  [`when he will return`, [`when will he return`, `when he returns will`, `will when he return`]],
+  [`why she is crying`, [`why is she crying`, `why she crying is`, `is why she crying`]],
+  [`made us surprised`, [`made us surprisingly`, `make us surprised`, `made surprised us`]],
+  [`stand`, [`to stand`, `stood`, `standing`]],
+  [`I wish I could`, [`I wish I can`, `If I could`, `I hope I could`]],
+  [`If I were you`, [`If I am you`, `If I was you`, `I wish I were you`]],
+  [`written in`, [`writing in`, `wrote in`, `writes in`]],
+  [`playing with`, [`played with`, `plays with`, `play with`]],
+  [`who visited`, [`which visited`, `who visits`, `visited who`]],
+  [`want to listen to`, [`want to listen`, `want listening to`, `wanted listen to`]],
+  [`how to make`, [`how making`, `what to make`, `how make`]],
+  [`how I can get`, [`how can I get`, `how get I can`, `what I can get`]],
+  [`let me watch`, [`let me to watch`, `let me watched`, `lets me watch`]],
+  [`keep the door open`, [`keep the door opened`, `keep open the door`, `keeping the door open`]],
+  [`If I had`, [`If I have`, `If I having`, `I wish I had`]],
+  [`were kinder`, [`is kinder`, `was kinder`, `will be kinder`]],
+  [`kept the room clean`, [`kept the room cleanly`, `kept clean the room`, `keep the room clean`]],
+  [`reduce`, [`reduces`, `reduced`, `reducing`]],
+  [`protect`, [`protects`, `protected`, `protecting`]],
+  [`Have you ever visited`, [`Did you ever visited`, `Has you ever visited`, `Do you ever visit`]],
+  [`to protect`, [`protect`, `protected`, `protecting`]]
+];
+
 function buildMasterQuestions() {
   const list = [];
   let qNum = 1;
@@ -1845,6 +2026,11 @@ function buildMasterQuestions() {
       promptDisplay: ja,
       ans: en,
       choices: [en, ...dEn],
+      fillPrompt: `次の意味に合う単語・熟語を選びなさい： 「${ja}」`,
+      fillBlankLine: `(　　　　　)`,
+      fillAns: en,
+      fillChoices: [en, ...dEn],
+      orderChunks: buildOrderChunks(en),
       exp: `【${page}】${en} ＝「${ja}」`
     });
   });
@@ -1855,6 +2041,11 @@ function buildMasterQuestions() {
       jaPool[(idx + 19) % jaPool.length],
       jaPool[(idx + 31) % jaPool.length]
     ];
+    const dEn = [
+      enPool[(idx + 6) % enPool.length],
+      enPool[(idx + 18) % enPool.length],
+      enPool[(idx + 30) % enPool.length]
+    ];
     list.push({
       id: padId(qNum++), unit: `U1`, unitName: `単語・熟語マスター`, page, mistag,
       kind: `vocab`, dir: `en2ja`,
@@ -1863,6 +2054,11 @@ function buildMasterQuestions() {
       promptDisplay: en,
       ans: ja,
       choices: [ja, ...dJa],
+      fillPrompt: `次の意味に合う単語・熟語を選びなさい： 「${ja}」`,
+      fillBlankLine: `(　　　　　)`,
+      fillAns: en,
+      fillChoices: [en, ...dEn],
+      orderChunks: buildOrderChunks(en),
       exp: `【${page}】${en} の意味は「${ja}」です。`
     });
   });
@@ -1958,6 +2154,9 @@ function buildMasterQuestions() {
         ? rawJa2EnChoices
         : [isFill ? targetToken : enText, `${isFill ? targetToken : enText} (誤1)`, `${isFill ? targetToken : enText} (誤2)`, `${isFill ? targetToken : enText} (誤3)`];
 
+      const fillChoices = [targetToken, ...distractors].slice(0, 4);
+      const fillBlankLine = enText.replace(targetToken, `(　　　　)`);
+
       list.push({
         id: padId(qNum++),
         unit: uKey,
@@ -1974,6 +2173,11 @@ function buildMasterQuestions() {
         en2jaChoices,
         ja2enChoices,
         blankEn,
+        fillPrompt: `空欄に入る単語・熟語を選びなさい： ${jaText}`,
+        fillBlankLine,
+        fillAns: targetToken,
+        fillChoices,
+        orderChunks: buildOrderChunks(enText),
         words,
         ans,
         choices: Array.from(new Set(choices)).length === 4 ? choices : [ans, `${ans} (誤1)`, `${ans} (誤2)`, `${ans} (誤3)`],
@@ -1984,7 +2188,8 @@ function buildMasterQuestions() {
 
   // 3. U8: 50 Conditional Writing questions (25 base + 25 review/variation)
   for (let i = 0; i < 50; i++) {
-    const c = WRITING_CORES[i % WRITING_CORES.length];
+    const coreIdx = i % WRITING_CORES.length;
+    const c = WRITING_CORES[coreIdx];
     const round = Math.floor(i / WRITING_CORES.length);
     const [, page, mistag, jaText, enText, exp] = c;
     const words = enText.replace(/[.?!]$/, ``).split(/\s+/);
@@ -2003,6 +2208,11 @@ function buildMasterQuestions() {
     }
     const wEn2JaChoices = [cleanWJa, ...wDistractors.slice(0, 3)];
 
+    const [wFillTarget, wFillDistractors] = WRITING_FILL_SPECS[coreIdx];
+    const wFillBlank = enText.includes(wFillTarget)
+      ? enText.replace(wFillTarget, `(　　　　)`)
+      : `${enText} → (　　　　)`;
+
     list.push({
       id: padId(qNum++),
       unit: `U8`,
@@ -2016,6 +2226,11 @@ function buildMasterQuestions() {
       en: enText,
       rawEn: enText,
       en2jaChoices: wEn2JaChoices,
+      fillPrompt: `空欄に入る単語・熟語を選びなさい： ${cleanWJa}`,
+      fillBlankLine: wFillBlank,
+      fillAns: wFillTarget,
+      fillChoices: [wFillTarget, ...wFillDistractors],
+      orderChunks: buildOrderChunks(enText),
       words,
       ans: enText,
       choices: altChoices,
@@ -2241,15 +2456,19 @@ function recomputeMasteryFromHistory() {
         if (mt) m.lastMistag = mt;
       } else {
         const modeType = it.type || it.mode || `choice`;
-        const isSelfOutput = modeType === `typing` || modeType === `voice` || modeType === `paper` || modeType === `writing`;
+        const isSelfOutput = modeType === `typing` || modeType === `voice` || modeType === `paper` || modeType === `writing` || modeType === `order`;
+        const isUntimedStudyChoice = modeType === `study_choice` || modeType === `fill`;
         if (isSelfOutput) {
           if (!m.everWrong && m.attempts === 1) {
             m.level = 3; // First-try self-output mastery!
           } else {
             m.level = Math.min(3, m.level + 1);
           }
+        } else if (isUntimedStudyChoice) {
+          // Study Mode 4-choice / fill-in-the-blank (no timer): gains +1 up to max 2
+          m.level = Math.min(2, m.level + 1);
         } else {
-          // 4-choice rule: <= 10s gains +1 up to max 2
+          // Car Mode 4-choice rule: <= 10s gains +1 up to max 2
           const rawSec = it.timeSec !== undefined && it.timeSec !== null ? it.timeSec : it.elapsedSec;
           const t = (rawSec !== undefined && rawSec !== null && rawSec !== `` && !isNaN(Number(rawSec))) ? Number(rawSec) : 99;
           if (t <= 10) {
@@ -2712,8 +2931,10 @@ function switchTab(tab) {
     updateCountdownAndTopBars();
     renderCalendar();
     renderSelectedDayLogs();
-  } else if (tab === `study` && studySession.list.length === 0) {
-    onStudyConfigChange();
+  } else if (tab === `study`) {
+    if (typeof showStudySetupScreen === `function`) {
+      showStudySetupScreen(prevTab === `study`);
+    }
   } else if (tab === `car`) {
     // 車内タブを押したときは設定画面へ遷移する（問題画面からもワンタップで戻る）
     if (typeof showCarSetupScreen === `function`) {
@@ -3514,11 +3735,30 @@ function nextCarQuestion() {
 }
 
 /* =========================================================
-7. TAB 2: STUDY MODE (Vocab Cards, Patterns, Passage, Weak, Mock)
+7. TAB 2: STUDY MODE (Setup -> Play, No Timer, 4 Modes + Drag & Drop, Manual Audio)
    ========================================================= */
-function onStudyConfigChange() {
-  clearInterval(studySession.timerId);
+let studyUiMode = `setup`; // 'setup' | 'play'
+let studyDndState = {
+  poolItems: [],   // [{ id, text, used }]
+  answerItems: [], // [{ id, text }]
+  dragItem: null,  // { source: 'pool'|'answer', id, text, fromIndex }
+  ghostEl: null
+};
+
+function showStudySetupScreen(commitIfResults) {
   stopSpeech();
+  if (commitIfResults && typeof syncStudyPendingResults === `function`) {
+    syncStudyPendingResults(false);
+  }
+  studyUiMode = `setup`;
+  const setupEl = document.getElementById(`study-setup-panel`);
+  const playEl = document.getElementById(`study-play-stage`);
+  if (setupEl) setupEl.classList.remove(`hidden`);
+  if (playEl) playEl.classList.add(`hidden`);
+  onStudySetupFieldChange();
+}
+
+function onStudySetupFieldChange() {
   const mode = document.getElementById(`study-mode`).value;
   const unitWrap = document.getElementById(`study-unit-wrap`);
   const masteryWrap = document.getElementById(`study-mastery-wrap`);
@@ -3531,45 +3771,88 @@ function onStudyConfigChange() {
   const isMock = mode === `mock`;
   const isVocab = mode === `vocab`;
   const isWeak = mode === `weak`;
+  const isCards = isVocab && studySession.vocabSubMode === `cards`;
 
   if (unitWrap) unitWrap.classList.toggle(`hidden`, isPassage || isVocab || isMock);
-  if (masteryWrap) masteryWrap.classList.toggle(`hidden`, isPassage || isMock || isWeak);
+  if (masteryWrap) masteryWrap.classList.toggle(`hidden`, isPassage || isMock || isWeak || isCards);
   if (mistagWrap) mistagWrap.classList.toggle(`hidden`, !isWeak);
-  if (ansTypeWrap) ansTypeWrap.classList.toggle(`hidden`, isPassage);
+  if (ansTypeWrap) ansTypeWrap.classList.toggle(`hidden`, isPassage || isCards);
   if (dirWrap) dirWrap.classList.toggle(`hidden`, isPassage || isMock);
   if (vocabToggle) vocabToggle.classList.toggle(`hidden`, !isVocab);
-
-  if (isPassage) {
-    renderPassages();
-    return;
-  }
-  if (isVocab && studySession.vocabSubMode === `cards`) {
-    renderVocabCards();
-    return;
-  }
-
-  let pool = [];
-  const masteryFilter = isWeak ? `only0` : document.getElementById(`study-mastery`).value;
-  const unit = isVocab ? `U1` : (isWeak || isMock ? `all` : document.getElementById(`study-unit`).value);
-  const mistag = isWeak ? document.getElementById(`study-mistag`).value : `all`;
-  const dir = document.getElementById(`study-dir`).value;
-
-  pool = filterQuestions({ unit, masteryFilter: isMock ? `exclude3` : masteryFilter, mistag, dir: isVocab ? dir : `all` });
-  if (isWeak && pool.length === 0) {
-    pool = filterQuestions({ unit: `all`, masteryFilter: `1to2`, mistag, dir: `all` });
-  }
-  pool = shuffleArray(pool).slice(0, isMock ? 20 : 15);
-
-  studySession = {
-    list: pool, idx: 0, results: [], startMs: Date.now(), timerId: null, answered: false,
-    vocabSubMode: studySession.vocabSubMode, chipsSelected: []
-  };
-  renderStudyQuestion();
 }
 
 function setVocabSubMode(sub) {
   studySession.vocabSubMode = sub;
-  onStudyConfigChange();
+  const btnTest = document.getElementById(`btn-vocab-sub-test`);
+  const btnCards = document.getElementById(`btn-vocab-sub-cards`);
+  if (btnTest) btnTest.classList.toggle(`btn-primary`, sub === `test`);
+  if (btnCards) btnCards.classList.toggle(`btn-primary`, sub === `cards`);
+  onStudySetupFieldChange();
+}
+
+function enterStudyPlayStage(customPool) {
+  stopSpeech();
+  studyUiMode = `play`;
+  const setupEl = document.getElementById(`study-setup-panel`);
+  const playEl = document.getElementById(`study-play-stage`);
+  if (setupEl) setupEl.classList.add(`hidden`);
+  if (playEl) playEl.classList.remove(`hidden`);
+
+  if (Array.isArray(customPool)) {
+    studySession = {
+      list: customPool,
+      idx: 0,
+      results: [],
+      syncedCount: 0,
+      answered: false,
+      vocabSubMode: studySession.vocabSubMode || `test`,
+      currentPromptSpeak: null,
+      currentAnsSpeak: null
+    };
+    renderStudyQuestion();
+    return;
+  }
+
+  const mode = document.getElementById(`study-mode`).value;
+  if (mode === `passage`) {
+    renderPassages();
+    return;
+  }
+  if (mode === `vocab` && studySession.vocabSubMode === `cards`) {
+    renderVocabCards();
+    return;
+  }
+
+  const isMock = mode === `mock`;
+  const isVocab = mode === `vocab`;
+  const isWeak = mode === `weak`;
+  const masteryFilter = isWeak ? `only0` : document.getElementById(`study-mastery`).value;
+  const unit = isVocab ? `U1` : (isWeak || isMock ? `all` : document.getElementById(`study-unit`).value);
+  const mistag = isWeak ? document.getElementById(`study-mistag`).value : `all`;
+  const dir = document.getElementById(`study-dir`).value;
+  const ansType = document.getElementById(`study-answer-type`).value;
+
+  let pool = filterQuestions({ unit, masteryFilter: isMock ? `exclude3` : masteryFilter, mistag, dir: isVocab ? dir : `all` });
+  if (isWeak && pool.length === 0) {
+    pool = filterQuestions({ unit: `all`, masteryFilter: `1to2`, mistag, dir: `all` });
+  }
+  if (ansType === `order`) {
+    const multiChunkPool = pool.filter(q => Array.isArray(q.orderChunks) && q.orderChunks.length >= 2);
+    if (multiChunkPool.length > 0) pool = multiChunkPool;
+  }
+  pool = shuffleArray(pool).slice(0, isMock ? 20 : 15);
+
+  studySession = {
+    list: pool,
+    idx: 0,
+    results: [],
+    syncedCount: 0,
+    answered: false,
+    vocabSubMode: studySession.vocabSubMode || `test`,
+    currentPromptSpeak: null,
+    currentAnsSpeak: null
+  };
+  renderStudyQuestion();
 }
 
 function renderVocabCards() {
@@ -3622,13 +3905,31 @@ function renderPassages() {
   `).join(``);
 }
 
+function playStudyPromptAudio() {
+  const info = studySession.currentPromptSpeak;
+  if (!info || !info.text) return;
+  if (info.lang === `en`) speakEnglish(info.text, appState.voiceRate);
+  else speakJapanese(info.text, appState.voiceRate);
+}
+
+function playStudyAnswerAudio() {
+  const info = studySession.currentAnsSpeak;
+  if (!info || !info.text) return;
+  if (info.lang === `en`) speakEnglish(info.text, appState.voiceRate);
+  else speakJapanese(info.text, appState.voiceRate);
+}
+
 function renderStudyQuestion() {
-  clearInterval(studySession.timerId);
   const stage = document.getElementById(`study-stage-area`);
   if (!stage) return;
 
   if (studySession.list.length === 0) {
-    stage.innerHTML = `<div class="panel"><p>該当する問題がありません。単元や習熟度フィルターを変更してください。</p></div>`;
+    stage.innerHTML = `
+      <div class="panel grid-gap-md">
+        <p style="margin:0;">該当する問題がありません。画面下部の「学習」タブから単元や条件を変更してください。</p>
+        <button type="button" class="btn btn-primary" onclick="showStudySetupScreen(false)">設定画面へ戻る</button>
+      </div>
+    `;
     return;
   }
   if (studySession.idx >= studySession.list.length) {
@@ -3638,8 +3939,9 @@ function renderStudyQuestion() {
         <h3 style="margin:0;">演習完了：${okCount} / ${studySession.results.length} 問正解</h3>
         <p style="margin:0;color:var(--on-surface-variant);">結果は進捗マップ・カレンダーに自動反映され、GASへ送信されました。</p>
         <div class="flex-row">
-          <button type="button" class="btn btn-primary" onclick="onStudyConfigChange()">もう一度演習する</button>
-          <button type="button" class="btn" onclick="switchTab('record')">きろく・進捗を見る</button>
+          <button type="button" class="btn btn-primary" onclick="enterStudyPlayStage()">同じ条件でもう一度</button>
+          <button type="button" class="btn" onclick="showStudySetupScreen(false)">条件を変更する</button>
+          <button type="button" class="btn btn-soft" onclick="switchTab('record')">きろく・進捗を見る</button>
         </div>
       </div>
     `;
@@ -3647,71 +3949,122 @@ function renderStudyQuestion() {
   }
 
   const q = studySession.list[studySession.idx];
-  const ansType = document.getElementById(`study-answer-type`).value;
+  const ansType = document.getElementById(`study-answer-type`).value; // 'choice' | 'fill' | 'order' | 'writing'
   const dir = document.getElementById(`study-dir`).value;
   const mInfo = masteryMap[q.id] || { level: 0 };
   studySession.answered = false;
-  studySession.startMs = Date.now();
-  studySession.chipsSelected = [];
 
   const eff = getEffectiveQuizData(q, dir, ansType);
-  const promptHtml = eff.promptHtml;
+  let promptHtml = eff.promptHtml;
+  let promptSpeak = dir === `en2ja`
+    ? { lang: `en`, text: q.en }
+    : { lang: `ja`, text: cleanJapaneseForSpeech(q.rawJa || q.promptDisplay || q.ja) };
+  let ansSpeak = dir === `en2ja`
+    ? { lang: `ja`, text: eff.ans }
+    : { lang: `en`, text: q.en };
 
   let inputAreaHtml = ``;
+
   if (ansType === `choice`) {
+    // 1. 4択
     const chList = shuffleArray(eff.choices);
     inputAreaHtml = `
-      <div class="timer-bar-outer"><div class="timer-bar-inner" id="study-timer-bar" style="width:100%;"></div></div>
-      <div class="flex-between" style="font-size:0.82rem;color:var(--on-surface-variant);">
-        <span id="study-timer-text">10秒以内正解で ★+1（上限★2）</span>
-        <span>経過: <strong id="study-elapsed">0.0</strong>秒</span>
-      </div>
       <div class="choices-grid" id="study-choices-wrap">
         ${chList.map(ch => `<button type="button" class="btn choice-btn" data-ans="${escapeAttr(ch)}" onclick="submitStudyChoice(this)">${escapeHtml(ch)}</button>`).join(``)}
       </div>
       <button type="button" class="btn btn-soft" id="study-dontknow-btn" onclick="submitStudyDontKnow()">わからない（答えを見る）</button>
     `;
-  } else {
-    const isVoice = ansType === `voice`;
-    const voiceGuide = isVoice
-      ? `<div class="status-msg">iPhoneキーボードのマイクボタンを押して英語で話してください（入力欄をタップすると読み上げを自動停止します）</div>`
-      : ``;
-    const chipTokens = q.words && q.words.length > 1 ? shuffleArray(q.words) : [];
-    const chipHtml = chipTokens.length > 0 ? `
-      <div class="grid-gap-sm">
-        <span class="label">単語チップタップ組み立て（任意・入力欄へ自動反映）</span>
-        <div class="chip-zone" id="study-chip-built"></div>
-        <div class="flex-row" id="study-chip-pool">
-          ${chipTokens.map((w, i) => `<button type="button" class="word-chip" data-idx="${i}" data-word="${escapeAttr(w)}" onclick="tapWordChip(this)">${escapeHtml(w)}</button>`).join(``)}
-          <button type="button" class="btn btn-sm" onclick="clearWordChips()">並べ直し</button>
-        </div>
-      </div>
-    ` : ``;
+  } else if (ansType === `fill`) {
+    // 2. 穴埋め（4択で単語・熟語を選択）
+    const fillPromptText = q.fillPrompt || `空欄に入る単語・熟語を選びなさい： ${q.rawJa || q.ja}`;
+    const fillBlankText = q.fillBlankLine || q.blankEn || `(　　　　)`;
+    const fillChoices = shuffleArray(q.fillChoices && q.fillChoices.length === 4 ? q.fillChoices : eff.choices);
+    promptHtml = `
+      <p class="quiz-prompt-ja">${escapeHtml(fillPromptText)}</p>
+      <p class="quiz-prompt-en" style="margin-top:8px;color:var(--on-primary-container);">${escapeHtml(fillBlankText)}</p>
+    `;
+    promptSpeak = { lang: `ja`, text: cleanJapaneseForSpeech(fillPromptText) };
+    ansSpeak = { lang: `en`, text: q.fillAns || q.en };
 
     inputAreaHtml = `
-      ${voiceGuide}
-      ${chipHtml}
-      <div>
-        <label class="label" for="study-text-input">${isVoice ? `音声入力欄（英語）` : `タイピング解答欄`}</label>
-        <textarea id="study-text-input" class="textarea input-lg-en" lang="en" autocapitalize="off" autocorrect="off" spellcheck="false" onfocus="stopSpeech()" placeholder="ここに英語を入力..."></textarea>
+      <div class="choices-grid" id="study-choices-wrap">
+        ${fillChoices.map(ch => `<button type="button" class="btn choice-btn" data-ans="${escapeAttr(ch)}" onclick="submitStudyFillChoice(this)">${escapeHtml(ch)}</button>`).join(``)}
+      </div>
+      <button type="button" class="btn btn-soft" id="study-dontknow-btn" onclick="submitStudyDontKnow()">わからない（答えを見る）</button>
+    `;
+  } else if (ansType === `order`) {
+    // 3. 並べ替え（単語・熟語をドラッグ＆ドロップで組み立て）
+    const rawChunks = Array.isArray(q.orderChunks) && q.orderChunks.length >= 2
+      ? q.orderChunks
+      : buildOrderChunks(q.en);
+    const shuffledTiles = shuffleArray(rawChunks.map((txt, idx) => ({ id: `t_${idx}`, text: txt })));
+    studyDndState = {
+      poolItems: shuffledTiles.map(t => ({ ...t, used: false })),
+      answerItems: [],
+      dragItem: null,
+      ghostEl: null
+    };
+    const jaOrderPrompt = `次の日本語に合うように単語・熟語をドラッグ＆ドロップで並べ替えなさい： ${q.rawJa || q.promptDisplay || q.ja}`;
+    promptHtml = `<p class="quiz-prompt-ja">${escapeHtml(jaOrderPrompt)}</p>`;
+    promptSpeak = { lang: `ja`, text: cleanJapaneseForSpeech(q.rawJa || q.promptDisplay || q.ja) };
+    ansSpeak = { lang: `en`, text: q.en };
+
+    inputAreaHtml = `
+      <div class="grid-gap-sm" id="study-dnd-root">
+        <div>
+          <div class="dnd-area-label">
+            <span>解答エリア（ここに単語・熟語をドラッグ＆ドロップ）</span>
+            <button type="button" class="btn btn-sm" style="min-height:30px;padding:0 8px;font-size:0.78rem;" onclick="resetStudyDnd()">並べ直し</button>
+          </div>
+          <div class="dnd-dropzone" id="dnd-answer-zone"
+               ondragover="onDndZoneDragOver(event, 'answer')"
+               ondragleave="onDndZoneDragLeave(event)"
+               ondrop="onDndZoneDrop(event, 'answer')"></div>
+        </div>
+        <div>
+          <div class="dnd-area-label"><span>単語・熟語パーツ</span></div>
+          <div class="dnd-poolzone" id="dnd-pool-zone"
+               ondragover="onDndZoneDragOver(event, 'pool')"
+               ondragleave="onDndZoneDragLeave(event)"
+               ondrop="onDndZoneDrop(event, 'pool')"></div>
+        </div>
       </div>
       <div class="flex-row">
-        <button type="button" class="btn btn-primary btn-lg" onclick="submitStudyText()">解答を判定する</button>
+        <button type="button" class="btn btn-primary btn-lg" id="study-order-submit-btn" onclick="submitStudyOrder()">解答を判定する</button>
+        <button type="button" class="btn btn-soft" id="study-dontknow-btn" onclick="submitStudyDontKnow()">わからない（答えを見る）</button>
+      </div>
+    `;
+  } else {
+    // 4. 作文（タイピング・口頭解答なし）
+    const isEn2Ja = dir === `en2ja` && q.unit !== `U1`;
+    const guideText = isEn2Ja ? `日本語訳を入力してください` : `英語を入力してください`;
+    ansSpeak = isEn2Ja ? { lang: `ja`, text: q.rawJa || q.ja } : { lang: `en`, text: q.en };
+    inputAreaHtml = `
+      <div>
+        <label class="label" for="study-text-input">作文解答欄（${guideText}）</label>
+        <textarea id="study-text-input" class="textarea input-lg-en" lang="${isEn2Ja ? `ja` : `en`}" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${guideText}..."></textarea>
+      </div>
+      <div class="flex-row">
+        <button type="button" class="btn btn-primary btn-lg" id="study-writing-submit-btn" onclick="submitStudyWriting()">解答を判定する</button>
         <button type="button" class="btn" onclick="clearStudyInput()">クリア</button>
-        <button type="button" class="btn btn-soft" onclick="submitStudyDontKnow()">わからない</button>
+        <button type="button" class="btn btn-soft" id="study-dontknow-btn" onclick="submitStudyDontKnow()">わからない（答えを見る）</button>
       </div>
     `;
   }
 
+  studySession.currentPromptSpeak = promptSpeak;
+  studySession.currentAnsSpeak = ansSpeak;
+
+  const ansTypeLabels = { choice: `4択`, fill: `穴埋め`, order: `並べ替え`, writing: `作文` };
   stage.innerHTML = `
     <div class="panel quiz-card">
       <div class="quiz-meta-row">
         <span>${q.id} ・ ${q.unitName} ・ ${q.page}</span>
-        <span>${studySession.idx + 1} / ${studySession.list.length} ・ <span class="badge">★${mInfo.level}</span></span>
+        <span>${ansTypeLabels[ansType] || ``} ・ ${studySession.idx + 1} / ${studySession.list.length} ・ <span class="badge">★${mInfo.level}</span></span>
       </div>
       <div class="quiz-prompt-box">${promptHtml}</div>
       <div class="flex-row">
-        <button type="button" class="btn btn-sm" onclick="speakEnglish('${escapeAttr(q.en)}')">模範音声を聞く</button>
+        <button type="button" class="btn btn-sm btn-soft" onclick="playStudyPromptAudio()">問題文を読み上げる</button>
         <button type="button" class="btn btn-sm" onclick="finishSessionEarly('study')">途中終了して記録</button>
       </div>
       ${inputAreaHtml}
@@ -3719,69 +4072,268 @@ function renderStudyQuestion() {
     </div>
   `;
 
-  if (ansType === `choice`) {
-    studySession.timerId = setInterval(() => {
-      const rawSec = (Date.now() - studySession.startMs) / 1000;
-      const displaySec = Math.min(10, rawSec);
-      const bar = document.getElementById(`study-timer-bar`);
-      const elEl = document.getElementById(`study-elapsed`);
-      if (elEl) elEl.textContent = displaySec.toFixed(1);
-      if (bar) bar.style.width = `${Math.max(0, 100 - (displaySec / 10) * 100)}%`;
-      if (rawSec >= 10) {
-        const tt = document.getElementById(`study-timer-text`);
-        if (tt) tt.textContent = `10秒経過（時計停止・正解しても ★+0）`;
-        clearInterval(studySession.timerId);
-        studySession.timerId = null;
+  if (ansType === `order`) {
+    renderStudyDndZones();
+  }
+}
+
+/* --- Drag & Drop Ordering Engine (Desktop HTML5 DnD + iOS Touch Drag) --- */
+function renderStudyDndZones() {
+  const ansZone = document.getElementById(`dnd-answer-zone`);
+  const poolZone = document.getElementById(`dnd-pool-zone`);
+  if (!ansZone || !poolZone) return;
+
+  if (studyDndState.answerItems.length === 0) {
+    ansZone.innerHTML = `<span class="dnd-placeholder">下の単語・熟語をここにドラッグ＆ドロップ（またはタップ）して並べてください</span>`;
+  } else {
+    ansZone.innerHTML = studyDndState.answerItems.map((it, idx) => `
+      <div class="dnd-tile in-answer"
+           draggable="${!studySession.answered}"
+           data-source="answer"
+           data-index="${idx}"
+           data-id="${escapeAttr(it.id)}"
+           ondragstart="onDndTileDragStart(event, 'answer', ${idx})"
+           ondragend="onDndTileDragEnd(event)"
+           ontouchstart="onDndTouchStart(event, 'answer', ${idx})"
+           onclick="onDndTileClick('answer', ${idx})">${escapeHtml(it.text)}</div>
+    `).join(``);
+  }
+
+  poolZone.innerHTML = studyDndState.poolItems.map((it, idx) => {
+    if (it.used) return ``;
+    return `
+      <div class="dnd-tile"
+           draggable="${!studySession.answered}"
+           data-source="pool"
+           data-index="${idx}"
+           data-id="${escapeAttr(it.id)}"
+           ondragstart="onDndTileDragStart(event, 'pool', ${idx})"
+           ondragend="onDndTileDragEnd(event)"
+           ontouchstart="onDndTouchStart(event, 'pool', ${idx})"
+           onclick="onDndTileClick('pool', ${idx})">${escapeHtml(it.text)}</div>
+    `;
+  }).join(``);
+}
+
+function moveDndPoolToAnswer(poolIdx, insertAt) {
+  if (studySession.answered) return;
+  const item = studyDndState.poolItems[poolIdx];
+  if (!item || item.used) return;
+  item.used = true;
+  const entry = { id: item.id, text: item.text };
+  if (typeof insertAt === `number` && insertAt >= 0 && insertAt <= studyDndState.answerItems.length) {
+    studyDndState.answerItems.splice(insertAt, 0, entry);
+  } else {
+    studyDndState.answerItems.push(entry);
+  }
+  renderStudyDndZones();
+}
+
+function moveDndAnswerToPool(ansIdx) {
+  if (studySession.answered) return;
+  const removed = studyDndState.answerItems.splice(ansIdx, 1)[0];
+  if (!removed) return;
+  const poolMatch = studyDndState.poolItems.find(p => p.id === removed.id);
+  if (poolMatch) poolMatch.used = false;
+  renderStudyDndZones();
+}
+
+function reorderDndAnswer(fromIdx, toIdx) {
+  if (studySession.answered) return;
+  if (fromIdx === toIdx || fromIdx < 0 || fromIdx >= studyDndState.answerItems.length) return;
+  const [moved] = studyDndState.answerItems.splice(fromIdx, 1);
+  const target = Math.max(0, Math.min(studyDndState.answerItems.length, toIdx));
+  studyDndState.answerItems.splice(target, 0, moved);
+  renderStudyDndZones();
+}
+
+function resetStudyDnd() {
+  if (studySession.answered) return;
+  studyDndState.answerItems = [];
+  studyDndState.poolItems.forEach(p => { p.used = false; });
+  renderStudyDndZones();
+}
+
+function computeAnswerInsertIndex(clientX, clientY) {
+  const ansZone = document.getElementById(`dnd-answer-zone`);
+  if (!ansZone) return studyDndState.answerItems.length;
+  const tiles = Array.from(ansZone.querySelectorAll(`.dnd-tile`));
+  for (let i = 0; i < tiles.length; i++) {
+    const r = tiles[i].getBoundingClientRect();
+    const midX = r.left + r.width / 2;
+    if (clientY < r.bottom && clientX < midX) {
+      return i;
+    }
+  }
+  return tiles.length;
+}
+
+/* HTML5 Drag & Drop (PC Mouse) */
+function onDndTileDragStart(ev, source, idx) {
+  if (studySession.answered) { ev.preventDefault(); return; }
+  studyDndState.dragItem = { source, index: idx };
+  if (ev.target) ev.target.classList.add(`is-dragging`);
+  if (ev.dataTransfer) {
+    ev.dataTransfer.effectAllowed = `move`;
+    ev.dataTransfer.setData(`text/plain`, `${source}:${idx}`);
+  }
+}
+
+function onDndTileDragEnd(ev) {
+  if (ev.target) ev.target.classList.remove(`is-dragging`);
+  document.querySelectorAll(`.dnd-dropzone`).forEach(z => z.classList.remove(`is-drag-over`));
+}
+
+function onDndZoneDragOver(ev, zoneName) {
+  ev.preventDefault();
+  if (ev.dataTransfer) ev.dataTransfer.dropEffect = `move`;
+  if (zoneName === `answer`) {
+    const az = document.getElementById(`dnd-answer-zone`);
+    if (az) az.classList.add(`is-drag-over`);
+  }
+}
+
+function onDndZoneDragLeave(ev) {
+  if (ev.currentTarget) ev.currentTarget.classList.remove(`is-drag-over`);
+}
+
+function onDndZoneDrop(ev, zoneName) {
+  ev.preventDefault();
+  if (ev.currentTarget) ev.currentTarget.classList.remove(`is-drag-over`);
+  const drag = studyDndState.dragItem;
+  studyDndState.dragItem = null;
+  if (!drag || studySession.answered) return;
+
+  if (zoneName === `answer`) {
+    const insertIdx = computeAnswerInsertIndex(ev.clientX, ev.clientY);
+    if (drag.source === `pool`) {
+      moveDndPoolToAnswer(drag.index, insertIdx);
+    } else if (drag.source === `answer`) {
+      const adjusted = drag.index < insertIdx ? insertIdx - 1 : insertIdx;
+      reorderDndAnswer(drag.index, adjusted);
+    }
+  } else if (zoneName === `pool` && drag.source === `answer`) {
+    moveDndAnswerToPool(drag.index);
+  }
+}
+
+/* Touch Drag & Drop (iPhone / iPad Safari) */
+let touchDragCtx = null;
+
+function onDndTouchStart(ev, source, idx) {
+  if (studySession.answered || !ev.touches || ev.touches.length !== 1) return;
+  const touch = ev.touches[0];
+  const tileEl = ev.currentTarget;
+  const text = source === `pool`
+    ? (studyDndState.poolItems[idx] ? studyDndState.poolItems[idx].text : ``)
+    : (studyDndState.answerItems[idx] ? studyDndState.answerItems[idx].text : ``);
+
+  touchDragCtx = {
+    source,
+    index: idx,
+    text,
+    startX: touch.clientX,
+    startY: touch.clientY,
+    moved: false,
+    tileEl,
+    ghostEl: null
+  };
+
+  const onTouchMove = (moveEv) => {
+    if (!touchDragCtx || !moveEv.touches || !moveEv.touches.length) return;
+    const t = moveEv.touches[0];
+    const dx = t.clientX - touchDragCtx.startX;
+    const dy = t.clientY - touchDragCtx.startY;
+    if (!touchDragCtx.moved && Math.hypot(dx, dy) > 8) {
+      touchDragCtx.moved = true;
+      if (touchDragCtx.tileEl) touchDragCtx.tileEl.classList.add(`is-dragging`);
+      const ghost = document.createElement(`div`);
+      ghost.className = `dnd-ghost`;
+      ghost.textContent = touchDragCtx.text;
+      document.body.appendChild(ghost);
+      touchDragCtx.ghostEl = ghost;
+    }
+    if (touchDragCtx.moved) {
+      moveEv.preventDefault();
+      if (touchDragCtx.ghostEl) {
+        touchDragCtx.ghostEl.style.left = `${t.clientX}px`;
+        touchDragCtx.ghostEl.style.top = `${t.clientY}px`;
       }
-    }, 150);
-  }
+      const ansZone = document.getElementById(`dnd-answer-zone`);
+      if (ansZone) {
+        const r = ansZone.getBoundingClientRect();
+        const over = t.clientX >= r.left - 12 && t.clientX <= r.right + 12 && t.clientY >= r.top - 16 && t.clientY <= r.bottom + 16;
+        ansZone.classList.toggle(`is-drag-over`, over);
+      }
+    }
+  };
+
+  const onTouchEnd = (endEv) => {
+    document.removeEventListener(`touchmove`, onTouchMove);
+    document.removeEventListener(`touchend`, onTouchEnd);
+    document.removeEventListener(`touchcancel`, onTouchEnd);
+    const ctx = touchDragCtx;
+    touchDragCtx = null;
+    if (!ctx) return;
+
+    if (ctx.tileEl) ctx.tileEl.classList.remove(`is-dragging`);
+    if (ctx.ghostEl && ctx.ghostEl.parentNode) ctx.ghostEl.parentNode.removeChild(ctx.ghostEl);
+    const ansZone = document.getElementById(`dnd-answer-zone`);
+    const poolZone = document.getElementById(`dnd-pool-zone`);
+    if (ansZone) ansZone.classList.remove(`is-drag-over`);
+
+    if (!ctx.moved) {
+      // Tap fallback without drag
+      if (ctx.source === `pool`) moveDndPoolToAnswer(ctx.index);
+      else moveDndAnswerToPool(ctx.index);
+      return;
+    }
+
+    const changed = endEv.changedTouches && endEv.changedTouches[0];
+    if (!changed) return;
+    const x = changed.clientX;
+    const y = changed.clientY;
+
+    if (ansZone) {
+      const r = ansZone.getBoundingClientRect();
+      if (x >= r.left - 16 && x <= r.right + 16 && y >= r.top - 20 && y <= r.bottom + 20) {
+        const insertIdx = computeAnswerInsertIndex(x, y);
+        if (ctx.source === `pool`) {
+          moveDndPoolToAnswer(ctx.index, insertIdx);
+        } else {
+          const adjusted = ctx.index < insertIdx ? insertIdx - 1 : insertIdx;
+          reorderDndAnswer(ctx.index, adjusted);
+        }
+        return;
+      }
+    }
+    if (poolZone && ctx.source === `answer`) {
+      const pr = poolZone.getBoundingClientRect();
+      if (x >= pr.left - 16 && x <= pr.right + 16 && y >= pr.top - 20 && y <= pr.bottom + 20) {
+        moveDndAnswerToPool(ctx.index);
+      }
+    }
+  };
+
+  document.addEventListener(`touchmove`, onTouchMove, { passive: false });
+  document.addEventListener(`touchend`, onTouchEnd);
+  document.addEventListener(`touchcancel`, onTouchEnd);
 }
 
-function tapWordChip(btn) {
-  if (btn.classList.contains(`used`)) return;
-  btn.classList.add(`used`);
-  studySession.chipsSelected.push({ idx: btn.dataset.idx, word: btn.dataset.word });
-  syncChipsToInput();
-}
-
-function clearWordChips() {
-  studySession.chipsSelected = [];
-  document.querySelectorAll(`#study-chip-pool .word-chip`).forEach(b => b.classList.remove(`used`));
-  syncChipsToInput();
-}
-
-function syncChipsToInput() {
-  const built = document.getElementById(`study-chip-built`);
-  const inp = document.getElementById(`study-text-input`);
-  const words = studySession.chipsSelected.map(x => x.word);
-  if (built) {
-    built.innerHTML = words.map((w, pos) => `<button type="button" class="word-chip" onclick="removeBuiltChip(${pos})">${escapeHtml(w)}</button>`).join(``);
-  }
-  if (inp) {
-    inp.value = words.length ? `${words.join(` `)}.` : ``;
-  }
-}
-
-function removeBuiltChip(pos) {
-  const removed = studySession.chipsSelected.splice(pos, 1)[0];
-  if (removed) {
-    const poolBtn = document.querySelector(`#study-chip-pool .word-chip[data-idx="${removed.idx}"]`);
-    if (poolBtn) poolBtn.classList.remove(`used`);
-  }
-  syncChipsToInput();
+function onDndTileClick(source, idx) {
+  if (studySession.answered || touchDragCtx) return;
+  if (source === `pool`) moveDndPoolToAnswer(idx);
+  else moveDndAnswerToPool(idx);
 }
 
 function clearStudyInput() {
   const inp = document.getElementById(`study-text-input`);
   if (inp) inp.value = ``;
-  clearWordChips();
 }
 
 function submitStudyChoice(btnEl) {
   if (studySession.answered) return;
   studySession.answered = true;
-  clearInterval(studySession.timerId);
-  const sec = (Date.now() - studySession.startMs) / 1000;
   const q = studySession.list[studySession.idx];
   const dir = document.getElementById(`study-dir`).value;
   const eff = getEffectiveQuizData(q, dir, `choice`);
@@ -3794,45 +4346,84 @@ function submitStudyChoice(btnEl) {
   });
   const dk = document.getElementById(`study-dontknow-btn`);
   if (dk) dk.disabled = true;
-  renderStudyFeedback(ok, picked, sec, `choice`, eff.ans);
+  renderStudyFeedback(ok, picked, `study_choice`, eff.ans);
 }
 
-function submitStudyText() {
+function submitStudyFillChoice(btnEl) {
+  if (studySession.answered) return;
+  studySession.answered = true;
+  const q = studySession.list[studySession.idx];
+  const targetAns = q.fillAns || q.ans;
+  const picked = btnEl.dataset.ans;
+  const ok = picked === targetAns;
+  document.querySelectorAll(`#study-choices-wrap .choice-btn`).forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ans === targetAns) b.classList.add(`is-correct`);
+    else if (b === btnEl && !ok) b.classList.add(`is-wrong`);
+  });
+  const dk = document.getElementById(`study-dontknow-btn`);
+  if (dk) dk.disabled = true;
+  renderStudyFeedback(ok, picked, `fill`, targetAns);
+}
+
+function submitStudyOrder() {
+  if (studySession.answered) return;
+  if (studyDndState.answerItems.length === 0) return;
+  studySession.answered = true;
+  const q = studySession.list[studySession.idx];
+  const assembled = studyDndState.answerItems.map(it => it.text).join(` `);
+  const targetStr = q.en;
+  const ok = normalizeEnglishForSpeech(assembled) === normalizeEnglishForSpeech(targetStr);
+  const subBtn = document.getElementById(`study-order-submit-btn`);
+  if (subBtn) subBtn.disabled = true;
+  const dk = document.getElementById(`study-dontknow-btn`);
+  if (dk) dk.disabled = true;
+  renderStudyDndZones();
+  renderStudyFeedback(ok, assembled, `order`, targetStr);
+}
+
+function submitStudyWriting() {
   if (studySession.answered) return;
   const inp = document.getElementById(`study-text-input`);
   const raw = inp ? inp.value.trim() : ``;
   if (!raw) return;
   studySession.answered = true;
-  const sec = (Date.now() - studySession.startMs) / 1000;
   const q = studySession.list[studySession.idx];
-  const ansType = document.getElementById(`study-answer-type`).value;
   const dir = document.getElementById(`study-dir`).value;
+  const subBtn = document.getElementById(`study-writing-submit-btn`);
+  if (subBtn) subBtn.disabled = true;
+  const dk = document.getElementById(`study-dontknow-btn`);
+  if (dk) dk.disabled = true;
+
   if (dir === `en2ja` && q.unit !== `U1`) {
     const jaTarget = q.rawJa || q.ja;
     const normR = raw.replace(/[。、！!？?\s]/g, ``);
     const normT = jaTarget.replace(/[。、！!？?\s]/g, ``);
     const ok = normR === normT || jaTarget.includes(raw);
-    renderStudyFeedback(ok, raw, sec, ansType, jaTarget);
+    renderStudyFeedback(ok, raw, `writing`, jaTarget);
     return;
   }
   const targetStr = q.unit === `U1` && dir === `en2ja` ? q.ans : q.en;
   const ok = normalizeEnglishForSpeech(raw) === normalizeEnglishForSpeech(targetStr);
-  renderStudyFeedback(ok, raw, sec, ansType, targetStr);
+  renderStudyFeedback(ok, raw, `writing`, targetStr);
 }
 
 function submitStudyDontKnow() {
   if (studySession.answered) return;
   studySession.answered = true;
-  clearInterval(studySession.timerId);
-  const sec = (Date.now() - studySession.startMs) / 1000;
   const ansType = document.getElementById(`study-answer-type`).value;
-  renderStudyFeedback(false, `(わからない)`, sec, ansType);
-}
-
-function renderStudyFeedback(ok, userAns, sec, ansType, explicitAns) {
   const q = studySession.list[studySession.idx];
   const dir = document.getElementById(`study-dir`).value;
   const eff = getEffectiveQuizData(q, dir, ansType);
+  const modeKey = ansType === `choice` ? `study_choice` : ansType;
+  const targetAns = ansType === `fill` ? (q.fillAns || eff.ans) : (ansType === `order` ? q.en : eff.ans);
+  renderStudyFeedback(false, `(わからない)`, modeKey, targetAns);
+}
+
+function renderStudyFeedback(ok, userAns, modeKey, explicitAns) {
+  const q = studySession.list[studySession.idx];
+  const dir = document.getElementById(`study-dir`).value;
+  const eff = getEffectiveQuizData(q, dir, modeKey);
   const displayAns = explicitAns !== undefined ? explicitAns : eff.ans;
 
   const mistag = ok ? `` : detectMistag({ ...q, ans: displayAns }, userAns, q.mistag);
@@ -3844,19 +4435,18 @@ function renderStudyFeedback(ok, userAns, sec, ansType, explicitAns) {
     correctAns: displayAns,
     mistag,
     reason: ok ? `` : (q.exp || ``),
-    timeSec: Number(sec.toFixed(1)),
-    type: ansType
+    type: modeKey
   });
   scheduleStudyIdleSync();
 
-  const isSelf = ansType === `typing` || ansType === `voice`;
+  const isSelf = modeKey === `order` || modeKey === `writing`;
   const m = masteryMap[q.id] || { level: 0, everWrong: false };
   let masteryNote = ``;
   if (ok) {
     if (isSelf) {
       masteryNote = !m.everWrong && m.attempts === 0 ? `初見自力正解：一気に ★3（卒業）！` : `自力正解：★+1`;
     } else {
-      masteryNote = sec <= 10 ? `10秒以内正解（${sec.toFixed(1)}秒）：★+1（上限★2）` : `10秒超過正解：★+0`;
+      masteryNote = `正解：★+1（上限★2）`;
     }
   } else {
     masteryNote = `誤答：★0（ミスタグ: ${mistag}）`;
@@ -3870,19 +4460,18 @@ function renderStudyFeedback(ok, userAns, sec, ansType, explicitAns) {
       <span>${masteryNote}</span>
       ${isSelf ? `
         <div class="compare-block">
-          <div><span class="label" style="margin:0;">あなたの入力</span><div style="font-family:var(--font-en);">${escapeHtml(userAns)}</div></div>
+          <div><span class="label" style="margin:0;">あなたの解答</span><div style="font-family:var(--font-en);">${escapeHtml(userAns)}</div></div>
           <div><span class="label" style="margin:0;">模範解答</span><div style="font-family:var(--font-en);font-weight:700;">${escapeHtml(displayAns)}</div></div>
         </div>
       ` : `<div><strong>模範解答:</strong> ${escapeHtml(displayAns)}</div>`}
       <div>${escapeHtml(q.exp)}</div>
       <div class="flex-row">
         <button type="button" class="btn btn-primary" onclick="nextStudyQuestion()">次の問題へ</button>
+        <button type="button" class="btn btn-sm" onclick="playStudyAnswerAudio()">模範解答を読み上げる</button>
         ${ok ? `<button type="button" class="btn btn-sm" onclick="markForceMaster(${resIdx}, this)">完璧（卒業にする）</button>` : ``}
-        ${!ok && ansType === `voice` ? `<button type="button" class="btn btn-sm btn-soft" onclick="overrideVoiceCorrect(${resIdx}, this)">音声認識の誤変換なので正解にする</button>` : ``}
       </div>
     </div>
   `;
-  speakEnglish(q.en, appState.voiceRate);
 }
 
 function markForceMaster(resIdx, btn) {
@@ -3890,15 +4479,6 @@ function markForceMaster(resIdx, btn) {
     studySession.results[resIdx].forceMaster = true;
     btn.disabled = true;
     btn.textContent = `★3 卒業に設定済み`;
-  }
-}
-
-function overrideVoiceCorrect(resIdx, btn) {
-  if (studySession.results[resIdx]) {
-    studySession.results[resIdx].ok = true;
-    studySession.results[resIdx].mistag = ``;
-    btn.disabled = true;
-    btn.textContent = `正解に修正しました`;
   }
 }
 
@@ -3947,7 +4527,9 @@ function finishSessionEarly(which) {
     carSession.results = [];
     showCarSetupScreen(false);
   } else {
-    onStudyConfigChange();
+    studySession.results = [];
+    studySession.syncedCount = 0;
+    showStudySetupScreen(false);
   }
 }
 
@@ -4414,11 +4996,7 @@ function retrySelectedDayWrong() {
     return;
   }
   switchTab(`study`);
-  studySession = {
-    list: shuffleArray(pool), idx: 0, results: [], startMs: Date.now(), timerId: null, answered: false,
-    vocabSubMode: `test`, chipsSelected: []
-  };
-  renderStudyQuestion();
+  enterStudyPlayStage(shuffleArray(pool));
 }
 
 /* =========================================================
@@ -5176,6 +5754,7 @@ document.addEventListener(`DOMContentLoaded`, async () => {
   initMasteryMap();
   await loadInitialState();
   showCarSetupScreen(false);
+  showStudySetupScreen(false);
   if (appState.gasUrl) {
     syncFromGas(false);
   }
